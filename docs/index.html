@@ -1,75 +1,1375 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>D&D 5e: Аркуш персонажа</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 20px; }
-        table { border-collapse: collapse; width: 50%; margin-bottom: 20px; }
-        th, td { border: 1px solid black; padding: 10px; text-align: left; }
-        th { background-color: #f2f2f2; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Звіти з лабораторних робіт з дисципліни «WEB-орієнтовані технології. Frontend розробка». Карпець Мирослав, ІО-45.">
+  <title>Звіти з лабораторних робіт — Карпець Мирослав, ІО-45</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/report.js" defer></script>
 </head>
 <body>
 
-    <!-- Заголовок 1 рівня -->
-    <h1>Цифровий помічник гравця D&D 5e</h1>
-    
-    <!-- Посилання на окрему сторінку з описом, як вимагає завдання -->
-    <p><a href="description.html">Перейти до опису предметної галузі та бізнес-логіки</a></p>
+  <header class="report-header wrap">
+    <div class="report-header__text">
+      <h1>Звіти з лабораторних робіт<br>з дисципліни «WEB-орієнтовані технології. Frontend розробка»</h1>
+      <p class="report-header__author">Виконавець: студент групи ІО-45 Карпець Мирослав</p>
+    </div>
+    <figure class="student-photo">
+      <img src="images/student.jpg" alt="Фото студента Карпця Мирослава" width="130" height="162">
+    </figure>
+  </header>
 
-    <!-- Заголовок 2 рівня та зображення -->
-    <h2>Профіль героя</h2>
-    <img src="images/character-avatar.jpg" alt="Аватар персонажа" width="250">
-    <p><i>*Тут буде відображатися портрет вашого героя*</i></p>
-
-    <!-- Заголовок 3 рівня та маркований список -->
-    <h3>Популярні збірки та підкласи</h3>
-    <ul>
-        <li>Відроджений чарівник клинкового співу (Bladesinger)</li>
-        <li>Проклятий воїтель (Hexblade Warlock)</li>
-        <li>Воїн майстер бойових мистецтв (Battle Master)</li>
+  <nav class="wrap" aria-label="Лабораторні роботи">
+    <ul class="lab-tabs" role="tablist">
+      <li><button type="button" role="tab" data-lab="1">Лабораторна<br>робота №1</button></li>
+      <li><button type="button" role="tab" data-lab="2">Лабораторна<br>робота №2</button></li>
+      <li><button type="button" role="tab" data-lab="3">Лабораторна<br>робота №3</button></li>
+      <li><button type="button" role="tab" data-lab="4">Лабораторна<br>робота №4</button></li>
+      <li><button type="button" role="tab" data-lab="5">Лабораторна<br>робота №5</button></li>
+      <li><button type="button" role="tab" data-lab="6" class="is-empty">Лабораторна<br>робота №6</button></li>
+      <li><button type="button" role="tab" data-lab="7" class="is-empty">Лабораторна<br>робота №7</button></li>
+      <li><button type="button" role="tab" data-lab="8" class="is-empty">Лабораторна<br>робота №8</button></li>
+      <li><button type="button" role="tab" data-lab="9" class="is-empty">Лабораторна<br>робота №9</button></li>
     </ul>
+  </nav>
 
-    <!-- Таблиця -->
-    <h3>Арсенал та здібності</h3>
-    <table>
-        <tr>
-            <th>Назва</th>
-            <th>Тип</th>
-            <th>Шкода / Ефект</th>
-        </tr>
-        <tr>
-            <td>Довгий меч (Longsword)</td>
-            <td>Зброя</td>
-            <td>1d8 рубаюча</td>
-        </tr>
-        <tr>
-            <td>Містичний постріл (Eldritch Blast)</td>
-            <td>Заклинання</td>
-            <td>1d10 силова</td>
-        </tr>
-    </table>
+  <main class="wrap">
 
-    <!-- Форма -->
-    <h3>Створити нового персонажа</h3>
-    <form action="#" method="post">
-        <label for="charName">Ім'я персонажа:</label><br>
-        <input type="text" id="charName" name="charName" placeholder="Введіть ім'я" required><br><br>
-        
-        <label for="race">Раса:</label><br>
-        <select id="race" name="race">
-            <option value="reborn">Відроджений (Reborn)</option>
-            <option value="human">Людина (Human)</option>
-            <option value="elf">Ельф (Elf)</option>
-        </select><br><br>
+    <!-- =============================================================
+         ЛАБОРАТОРНА РОБОТА №1
+         ============================================================= -->
+    <section class="lab" data-lab="1" aria-label="Лабораторна робота №1">
+      <div class="lab-layout">
+        <nav class="lab-menu" aria-label="Розділи ЛР №1">
+          <button type="button" data-panel="lab1-tema">Тема, мета, місце розташування сайту, звіту</button>
+          <button type="button" data-panel="lab1-domain">Опис предметного середовища. Опис бізнес-логіки</button>
+          <button type="button" data-panel="lab1-structure">Структура документа</button>
+          <button type="button" class="sub" data-panel="lab1-table">HTML-код ТАБЛИЦІ</button>
+          <button type="button" class="sub" data-panel="lab1-image">HTML-код ЗОБРАЖЕННЯ</button>
+          <button type="button" class="sub" data-panel="lab1-form">HTML-код ФОРМИ</button>
+          <button type="button" class="sub" data-panel="lab1-lists">HTML-код СПИСКІВ</button>
+          <button type="button" data-panel="lab1-home">Головна сторінка WEB-застосунку</button>
+          <button type="button" data-panel="lab1-code">Код головної сторінки WEB-застосунку</button>
+          <button type="button" data-panel="lab1-conclusions">ВИСНОВКИ</button>
+        </nav>
 
-        <label for="level">Рівень:</label><br>
-        <input type="number" id="level" name="level" min="1" max="20" value="1"><br><br>
+        <div>
+          <article class="panel output" id="lab1-tema">
+            <span class="label">ЛР №1</span>
+            <h2>Тема, мета, місце розташування</h2>
+            <ul class="meta-list">
+              <li><b>Тема:</b> Теги та атрибути HTML-документа. Структурна розмітка. Git. GitHub. Робота з репозиторіями. Опис логіки власного WEB-застосунку.</li>
+              <li><b>Мета:</b> набути практичних навичок роботи з GitHub, репозиторіями, HTML-документом, таблицями, зображеннями, посиланнями, списками, формами; створити шаблон звітного HTML-документа для відображення результатів усіх лабораторних робіт.</li>
+            </ul>
+            <h3>Місце розташування</h3>
+            <div class="links" data-links></div>
+          </article>
 
-        <input type="submit" value="Зберегти героя">
-    </form>
+          <article class="panel output" id="lab1-domain">
+            <span class="label">ЛР №1</span>
+            <h2>Опис предметного середовища. Опис бізнес-логіки</h2>
+            <h3>Предметне середовище</h3>
+            <p>
+              Обрана предметна галузь — настільна рольова гра <b>Dungeons &amp; Dragons</b> за оновленими правилами
+              2024 року (Книга гравця 2024). Гравці керують вигаданими героями, а результат дій визначає кидок
+              двадцятигранного кубика (d20) з модифікаторами характеристик.
+            </p>
+            <p>
+              WEB-застосунок <b>«D20 Хроніки»</b> — цифровий помічник гравця. Він замінює паперовий аркуш персонажа:
+              містить довідку про класи, характеристики, заклинання та зброю, симулятор кидків кубиків і конструктор
+              героя, який сам розраховує хіти, клас захисту, ініціативу, швидкість і бонус майстерності.
+            </p>
+            <h3>Бізнес-логіка (сценарій)</h3>
+            <ol>
+              <li>Користувач відкриває головну сторінку й ознайомлюється з кроками «Як почати гру».</li>
+              <li>Переглядає картки класів і фільтрує їх за роллю.</li>
+              <li>Вивчає таблиці характеристик і модифікаторів.</li>
+              <li>Кидає кубики (кількість, модифікатор, перевага/завада) і бачить історію кидків.</li>
+              <li>Створює героя: клас, рівень, передісторія та вид, характеристики (стандартний набір або 4d6), бонуси передісторії +2/+1 чи +1/+1/+1.</li>
+              <li>Система перевіряє дані; коректний герой зберігається у «Мій загін».</li>
+              <li>Користувач реєструється або входить в акаунт через вікно авторизації з валідацією.</li>
+              <li>У довіднику шукає заклинання, переглядає зброю з майстерністю, підкласи та стани.</li>
+            </ol>
+            <h3>Вимоги</h3>
+            <p><b>Функціональні:</b> картки класів із фільтром; таблиці; симулятор кубиків; форма створення героя з автоматичними розрахунками; валідація форм; збереження героїв; реєстрація та вхід; пошук у довіднику.</p>
+            <p><b>Нефункціональні:</b> адаптивність (десктоп / планшет / смартфон), відносні одиниці, доступність (семантика, підписи полів, фокус), швидкодія без фреймворків, підтримка сучасних браузерів, логічна файлова структура.</p>
+            <p>Повний опис розміщено на окремій сторінці застосунку:
+              <a href="https://karpetsmyroslav-arch.github.io/IO-45_appWEB-KarpetsMyroslav-FIOT-2026/pages/description.html" target="_blank" rel="noopener">pages/description.html</a>.</p>
+            <figure class="shot">
+              <a href="images/screens/description.png" target="_blank"><img src="images/screens/description.png" alt="Сторінка опису предметної галузі" loading="lazy" width="1280" height="900"></a>
+              <figcaption>Рис. 1.1 — Сторінка «Про застосунок» з описом предметної галузі та бізнес-логіки</figcaption>
+            </figure>
+          </article>
+
+          <article class="panel output" id="lab1-structure">
+            <span class="label">ЛР №1</span>
+            <h2>Структура документа</h2>
+            <p>Головна сторінка побудована на семантичних тегах HTML5. Кожен змістовий блок — окрема секція з власним <code>id</code>, на який посилається навігаційне меню.</p>
+            <script type="text/plain" data-code="html">
+              <!DOCTYPE html>
+              <html lang="uk">
+              <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>D20 Хроніки — помічник гравця D&amp;D 2024</title>
+                <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+                <link rel="stylesheet" href="css/style.css">
+                <link rel="stylesheet" href="css/responsive.css">
+                <!-- + підключення js/data.js, main.js, auth.js, home.js з атрибутом defer -->
+              </head>
+              <body>
+                <header class="site-header">        <!-- логотип + навігаційне меню + кнопка «Увійти» -->
+                  <a href="index.html" class="logo">…</a>
+                  <button class="burger" id="burger">…</button>
+                  <nav class="nav" id="main-nav">…</nav>
+                </header>
+
+                <main>
+                  <section id="hero">…</section>      <!-- головний банер, зображення d20 -->
+                  <section id="how">…</section>       <!-- нумерований список кроків -->
+                  <section id="classes">…</section>   <!-- картки класів -->
+                  <section id="abilities">…</section> <!-- таблиці -->
+                  <section id="dice">…</section>      <!-- кидки кубиків -->
+                  <section id="creator">…</section>   <!-- форма створення героя -->
+                </main>
+
+                <footer class="site-footer">…</footer> <!-- контакти, посилання на репозиторії -->
+              </body>
+              </html>
+            </script>
+            <div class="table-wrap">
+              <table>
+                <caption>Семантичні теги, використані у застосунку</caption>
+                <thead><tr><th scope="col">Тег</th><th scope="col">Призначення</th></tr></thead>
+                <tbody>
+                  <tr><td><code>&lt;header&gt;</code></td><td>Шапка сайту: логотип і навігація</td></tr>
+                  <tr><td><code>&lt;nav&gt;</code></td><td>Блок навігаційних посилань (головне меню, зміст, меню у підвалі)</td></tr>
+                  <tr><td><code>&lt;main&gt;</code></td><td>Основний вміст сторінки (один на сторінку)</td></tr>
+                  <tr><td><code>&lt;section&gt;</code></td><td>Тематичний розділ із заголовком</td></tr>
+                  <tr><td><code>&lt;article&gt;</code></td><td>Самостійний блок — картка класу</td></tr>
+                  <tr><td><code>&lt;aside&gt;</code></td><td>Супровідний блок — аркуш персонажа поруч із формою</td></tr>
+                  <tr><td><code>&lt;footer&gt;</code></td><td>Підвал: контакти й довідкові посилання</td></tr>
+                  <tr><td><code>&lt;address&gt;</code></td><td>Контактна інформація автора</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Файлова структура проєкту: <code>index.html</code>, папки <code>pages/</code> (додаткові сторінки), <code>css/</code>, <code>js/</code>, <code>images/</code>.</p>
+          </article>
+
+          <article class="panel output" id="lab1-table">
+            <span class="label">ЛР №1</span>
+            <h2>HTML-код таблиці</h2>
+            <script type="text/plain" data-code="html">
+              <div class="table-wrap">
+                <table>
+                  <caption>Характеристики та навички</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Характеристика</th>
+                      <th scope="col">Скорочення</th>
+                      <th scope="col">Що визначає</th>
+                      <th scope="col">Приклади навичок</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Сила</th>
+                      <td><span class="badge">СИЛ</span></td>
+                      <td>Фізична міць, атаки зброєю ближнього бою</td>
+                      <td>Атлетика</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Спритність</th>
+                      <td><span class="badge">СПР</span></td>
+                      <td>Рефлекси, рівновага, клас захисту, ініціатива</td>
+                      <td>Акробатика, Непомітність, Спритність рук</td>
+                    </tr>
+                    <!-- … ще 4 рядки: Статура, Інтелект, Мудрість, Харизма -->
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <td colspan="4">Модифікатор = (значення − 10) ÷ 2, з округленням униз.</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </script>
+            <figure class="shot">
+              <a href="images/screens/table.png" target="_blank"><img src="images/screens/table.png" alt="Таблиця характеристик у браузері" loading="lazy" width="1280" height="1000"></a>
+              <figcaption>Рис. 1.2 — Таблиця «Характеристики та навички» у браузері</figcaption>
+            </figure>
+            <p>У довіднику використано також об’єднання рядків (<code>rowspan</code>) і кілька блоків <code>&lt;tbody&gt;</code> для груп зброї:</p>
+            <script type="text/plain" data-code="html">
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="3">Військова, ближній бій</th>
+                  <td>Довгий меч</td><td>15 <abbr title="золотих монет">зм</abbr></td>
+                  <td>1d8 рубальна</td><td>1,5 кг</td><td>Універсальна (1d10)</td>
+                  <td>Ослаблення <small lang="en">(Sap)</small></td>
+                </tr>
+                <tr> … Рапіра … </tr>
+                <tr> … Велика сокира … </tr>
+              </tbody>
+            </script>
+            <figure class="shot">
+              <a href="images/screens/weapons.png" target="_blank"><img src="images/screens/weapons.png" alt="Таблиця зброї з об'єднаними клітинками" loading="lazy" width="1280" height="820"></a>
+              <figcaption>Рис. 1.3 — Таблиця зброї з <code>rowspan</code> і колонкою «Майстерність» (правила 2024)</figcaption>
+            </figure>
+            <h3>Теорія: теги та атрибути таблиць</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Тег / атрибут</th><th scope="col">Призначення</th></tr></thead>
+                <tbody>
+                  <tr><td><code>&lt;table&gt;</code></td><td>Контейнер таблиці</td></tr>
+                  <tr><td><code>&lt;caption&gt;</code></td><td>Заголовок (підпис) таблиці</td></tr>
+                  <tr><td><code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code></td><td>Шапка, тіло (може бути кілька) та підсумковий рядок</td></tr>
+                  <tr><td><code>&lt;tr&gt;</code></td><td>Рядок таблиці</td></tr>
+                  <tr><td><code>&lt;th&gt;</code></td><td>Клітинка-заголовок (жирна, по центру за замовчуванням)</td></tr>
+                  <tr><td><code>&lt;td&gt;</code></td><td>Звичайна клітинка з даними</td></tr>
+                  <tr><td><code>colspan</code> / <code>rowspan</code></td><td>Об’єднання клітинок по горизонталі / вертикалі</td></tr>
+                  <tr><td><code>scope</code></td><td>До чого належить заголовок: <code>col</code>, <code>row</code>, <code>rowgroup</code>, <code>colgroup</code> (доступність)</td></tr>
+                  <tr><td><code>&lt;colgroup&gt;</code>, <code>&lt;col&gt;</code></td><td>Групування стовпців для спільного оформлення</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Застарілі атрибути <code>border</code>, <code>cellpadding</code>, <code>cellspacing</code>, <code>bgcolor</code> замінено CSS-властивостями <code>border</code>, <code>padding</code>, <code>border-collapse</code>, <code>background</code>.</p>
+          </article>
+
+          <article class="panel output" id="lab1-image">
+            <span class="label">ЛР №1</span>
+            <h2>HTML-код зображення</h2>
+            <p>Усі зображення застосунку — власні векторні SVG-файли з папки <code>images/</code>.</p>
+            <script type="text/plain" data-code="html">
+              <!-- Головне зображення банера -->
+              <img class="hero__die" src="images/logo.svg" alt="Двадцятигранний кубик d20" width="352" height="352">
+
+              <!-- Портрет у аркуші персонажа -->
+              <img class="sheet__portrait" src="images/portrait.svg" alt="Портрет героя" width="88" height="88">
+
+              <!-- Іконка в картці класу (генерується з масиву даних) -->
+              <img class="class-card__icon" src="images/classes/wizard.svg" alt="" width="60" height="60" loading="lazy">
+
+              <!-- Логотип: декоративне зображення, тому alt порожній — текст поруч -->
+              <a href="index.html" class="logo">
+                <img src="images/logo.svg" alt="" width="40" height="40">
+                <span class="logo__text">D20 <span>Хроніки</span></span>
+              </a>
+            </script>
+            <div class="shots-row">
+              <figure class="shot shot--wide">
+                <a href="images/screens/home.png" target="_blank"><img src="images/screens/home.png" alt="Банер із зображенням кубика" loading="lazy" width="1440" height="900"></a>
+                <figcaption>Рис. 1.4 — Зображення кубика d20 у банері</figcaption>
+              </figure>
+              <figure class="shot">
+                <a href="images/screens/mobile-classes.png" target="_blank"><img src="images/screens/mobile-classes.png" alt="Іконки класів на картках" loading="lazy" width="390" height="1250"></a>
+                <figcaption>Рис. 1.5 — Іконки класів</figcaption>
+              </figure>
+            </div>
+            <h3>Теорія: атрибути тегу &lt;img&gt;</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Атрибут</th><th scope="col">Призначення</th></tr></thead>
+                <tbody>
+                  <tr><td><code>src</code></td><td>Шлях до файлу зображення (обов’язковий)</td></tr>
+                  <tr><td><code>alt</code></td><td>Альтернативний текст для екранних читачів і на випадок, якщо зображення не завантажилось; для декоративних зображень — порожній</td></tr>
+                  <tr><td><code>width</code>, <code>height</code></td><td>Розміри в пікселях; браузер заздалегідь резервує місце, сторінка не «стрибає»</td></tr>
+                  <tr><td><code>loading="lazy"</code></td><td>Відкладене завантаження зображень поза екраном</td></tr>
+                  <tr><td><code>title</code></td><td>Спливаюча підказка</td></tr>
+                  <tr><td><code>srcset</code>, <code>sizes</code></td><td>Набір зображень різної роздільності для адаптивності</td></tr>
+                  <tr><td><code>&lt;figure&gt;</code> + <code>&lt;figcaption&gt;</code></td><td>Зображення з підписом (використано у цьому звіті)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel output" id="lab1-form">
+            <span class="label">ЛР №1</span>
+            <h2>HTML-код форми</h2>
+            <p>Форма «Створити героя» (фрагмент). Поля з <code>*</code> обов’язкові; атрибут <code>novalidate</code> вимикає стандартні підказки браузера, а перевірку виконує JavaScript.</p>
+            <script type="text/plain" data-code="html">
+              <form class="form panel" id="hero-form" novalidate>
+                <div class="field">
+                  <label for="hero-name">Ім’я героя <span class="req" aria-hidden="true">*</span></label>
+                  <input type="text" id="hero-name" name="name" placeholder="Наприклад, Тордек Залізний Щит"
+                         autocomplete="off" maxlength="30" required aria-describedby="hero-name-error">
+                  <p class="field__error" id="hero-name-error"></p>
+                </div>
+
+                <div class="form__row">
+                  <div class="field">
+                    <label for="hero-class">Клас <span class="req" aria-hidden="true">*</span></label>
+                    <select id="hero-class" name="class" required></select>
+                  </div>
+                  <div class="field">
+                    <label for="hero-level">Рівень <span class="req" aria-hidden="true">*</span></label>
+                    <input type="number" id="hero-level" name="level" min="1" max="20" value="1" required>
+                  </div>
+                </div>
+
+                <fieldset class="field">
+                  <legend>Походження <span class="req" aria-hidden="true">*</span></legend>
+                  <select id="hero-background" name="background" required></select>
+                  <select id="hero-species" name="species" required></select>
+                  <select id="bonus-mode" name="bonusMode">
+                    <option value="split">+2 та +1</option>
+                    <option value="even">+1 до всіх трьох</option>
+                  </select>
+                </fieldset>
+
+                <fieldset class="field">
+                  <legend>Характеристики <span class="req" aria-hidden="true">*</span></legend>
+                  <label class="check"><input type="radio" name="method" value="standard" checked> Стандартний набір</label>
+                  <label class="check"><input type="radio" name="method" value="roll"> Кидок 4d6</label>
+                  <label for="ab-str">СИЛ</label>
+                  <input type="number" id="ab-str" name="str" min="3" max="18" required>
+                  <!-- … ще 5 характеристик -->
+                </fieldset>
+
+                <label for="hero-story">Передісторія</label>
+                <textarea id="hero-story" name="story" rows="4" maxlength="600"></textarea>
+
+                <button type="submit" class="btn btn--primary">Зберегти героя</button>
+                <button type="reset" class="btn btn--ghost">Очистити форму</button>
+              </form>
+            </script>
+            <div class="shots-row">
+              <figure class="shot shot--wide">
+                <a href="images/screens/form.png" target="_blank"><img src="images/screens/form.png" alt="Форма створення героя" loading="lazy" width="1280" height="1450"></a>
+                <figcaption>Рис. 1.6 — Форма та аркуш персонажа (десктоп)</figcaption>
+              </figure>
+              <figure class="shot">
+                <a href="images/screens/mobile-form.png" target="_blank"><img src="images/screens/mobile-form.png" alt="Форма на смартфоні" loading="lazy" width="390" height="1750"></a>
+                <figcaption>Рис. 1.7 — Форма на смартфоні</figcaption>
+              </figure>
+            </div>
+            <h3>Теорія: елементи форми</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Тег / атрибут</th><th scope="col">Призначення</th></tr></thead>
+                <tbody>
+                  <tr><td><code>&lt;form&gt;</code></td><td>Контейнер форми; <code>action</code>, <code>method</code> — куди і як надсилати дані</td></tr>
+                  <tr><td><code>&lt;label for&gt;</code></td><td>Підпис поля; клік по ньому фокусує поле</td></tr>
+                  <tr><td><code>&lt;input type&gt;</code></td><td><code>text</code>, <code>email</code>, <code>password</code>, <code>number</code>, <code>radio</code>, <code>checkbox</code>, <code>search</code>, <code>submit</code>…</td></tr>
+                  <tr><td><code>&lt;select&gt;</code> + <code>&lt;option&gt;</code></td><td>Випадний список</td></tr>
+                  <tr><td><code>&lt;textarea&gt;</code></td><td>Багаторядкове текстове поле</td></tr>
+                  <tr><td><code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code></td><td>Групування пов’язаних полів із заголовком</td></tr>
+                  <tr><td><code>required</code>, <code>min</code>, <code>max</code>, <code>maxlength</code>, <code>pattern</code></td><td>Вбудовані обмеження введення</td></tr>
+                  <tr><td><code>placeholder</code>, <code>autocomplete</code>, <code>checked</code>, <code>value</code></td><td>Підказка, автозаповнення, стан і значення за замовчуванням</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel output" id="lab1-lists">
+            <span class="label">ЛР №1</span>
+            <h2>HTML-код списків</h2>
+            <h3>Нумерований список — «Як почати гру»</h3>
+            <script type="text/plain" data-code="html">
+              <ol class="steps">
+                <li>
+                  <h3>Оберіть клас</h3>
+                  <p>Клас визначає роль у загоні … <a href="#classes">Переглянути класи</a>.</p>
+                </li>
+                <li>
+                  <h3>Визначте походження</h3>
+                  <p>Передісторія дає бонуси до трьох характеристик і рису походження …</p>
+                </li>
+                <li> … Розподіліть характеристики … </li>
+                <li> … Збережіть героя … </li>
+              </ol>
+            </script>
+            <figure class="shot">
+              <a href="images/screens/lists.png" target="_blank"><img src="images/screens/lists.png" alt="Нумерований список кроків" loading="lazy" width="1280" height="620"></a>
+              <figcaption>Рис. 1.8 — Нумерований список (номери — римські цифри через CSS-лічильник)</figcaption>
+            </figure>
+            <h3>Маркований багаторівневий список — підкласи</h3>
+            <script type="text/plain" data-code="html">
+              <ol class="multi-list">
+                <li>Воїн
+                  <ul>
+                    <li>Майстер бою <span lang="en">(Battle Master)</span>
+                      <ul>
+                        <li>Бойова перевага: кістки переваги d8 і бойові прийоми</li>
+                        <li>Учень війни</li>
+                      </ul>
+                    </li>
+                    <li>Чемпіон <span lang="en">(Champion)</span> … </li>
+                  </ul>
+                </li>
+                <li>Чарівник … </li>
+                <li>Чорнокнижник … </li>
+              </ol>
+            </script>
+            <figure class="shot">
+              <a href="images/screens/subclasses.png" target="_blank"><img src="images/screens/subclasses.png" alt="Багаторівневий список підкласів" loading="lazy" width="1280" height="1300"></a>
+              <figcaption>Рис. 1.9 — Багаторівневий список: I, II, III → ■ → ✦</figcaption>
+            </figure>
+            <h3>Теорія: теги та атрибути списків</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Тег / атрибут</th><th scope="col">Призначення</th></tr></thead>
+                <tbody>
+                  <tr><td><code>&lt;ol&gt;</code></td><td>Нумерований (впорядкований) список</td></tr>
+                  <tr><td><code>&lt;ul&gt;</code></td><td>Маркований (невпорядкований) список</td></tr>
+                  <tr><td><code>&lt;li&gt;</code></td><td>Елемент списку; може містити вкладений список</td></tr>
+                  <tr><td><code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code></td><td>Список визначень: термін і його опис (стани в довіднику)</td></tr>
+                  <tr><td><code>type</code></td><td>Вид нумерації для <code>ol</code>: <code>1</code>, <code>A</code>, <code>a</code>, <code>I</code>, <code>i</code></td></tr>
+                  <tr><td><code>start</code>, <code>reversed</code></td><td>Початкове число та зворотний порядок нумерації</td></tr>
+                  <tr><td><code>value</code></td><td>Номер конкретного <code>li</code> у нумерованому списку</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel output" id="lab1-home">
+            <span class="label">ЛР №1</span>
+            <h2>Головна сторінка WEB-застосунку</h2>
+            <p>Жива сторінка: <a href="https://karpetsmyroslav-arch.github.io/IO-45_appWEB-KarpetsMyroslav-FIOT-2026/" target="_blank" rel="noopener">karpetsmyroslav-arch.github.io/IO-45_appWEB-KarpetsMyroslav-FIOT-2026</a></p>
+            <figure class="shot">
+              <a href="images/screens/home.png" target="_blank"><img src="images/screens/home.png" alt="Головна сторінка D20 Хроніки" loading="lazy" width="1440" height="900"></a>
+              <figcaption>Рис. 1.10 — Головна сторінка «D20 Хроніки»</figcaption>
+            </figure>
+            <div class="shots-row">
+              <figure class="shot">
+                <a href="images/screens/classes.png" target="_blank"><img src="images/screens/classes.png" alt="Картки класів" loading="lazy" width="1280" height="1250"></a>
+                <figcaption>Рис. 1.11 — Картки класів</figcaption>
+              </figure>
+              <figure class="shot">
+                <a href="images/screens/dice.png" target="_blank"><img src="images/screens/dice.png" alt="Кидок кубиків" loading="lazy" width="1280" height="760"></a>
+                <figcaption>Рис. 1.12 — Кидок кубиків</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="panel output" id="lab1-code">
+            <span class="label">ЛР №1</span>
+            <h2>Код головної сторінки WEB-застосунку</h2>
+            <p>Повний код <code>index.html</code> завантажується безпосередньо з репозиторію застосунку, тому завжди відповідає опублікованій версії.
+              Файл на GitHub: <a href="https://github.com/karpetsmyroslav-arch/IO-45_appWEB-KarpetsMyroslav-FIOT-2026/blob/main/index.html" target="_blank" rel="noopener">index.html</a>.</p>
+            <div class="code" data-fetch="index.html"><span class="code__lang">html</span><pre><code>Завантаження коду…</code></pre></div>
+          </article>
+
+          <article class="panel output" id="lab1-conclusions">
+            <span class="label">ЛР №1</span>
+            <h2>Висновки</h2>
+            <p>
+              У ході роботи обрано предметну галузь — настільну рольову гру D&amp;D (правила 2024 року) — та описано
+              бізнес-логіку, функціональні й нефункціональні вимоги до WEB-застосунку «D20 Хроніки». Створено три
+              репозиторії на GitHub (застосунок, звіт, самостійні роботи), налаштовано GitHub Pages для живих сторінок.
+            </p>
+            <p>
+              Розмітка головної сторінки побудована на семантичних тегах <code>header</code>, <code>nav</code>, <code>main</code>,
+              <code>section</code>, <code>article</code>, <code>aside</code>, <code>footer</code>. Застосовано заголовки
+              <code>h1</code>–<code>h4</code>, зображення з атрибутами <code>alt</code>, <code>width</code>, <code>height</code>,
+              <code>loading</code>; таблиці з <code>caption</code>, <code>thead</code>/<code>tbody</code>/<code>tfoot</code>,
+              <code>colspan</code>, <code>rowspan</code>, <code>scope</code>; нумеровані, марковані, вкладені списки та список
+              визначень; форму з різними типами полів, <code>fieldset</code>/<code>legend</code> і атрибутами обмежень.
+              Опис предметної галузі винесено на окрему сторінку, на яку веде посилання з головної.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================
+         ЛАБОРАТОРНА РОБОТА №2
+         ============================================================= -->
+    <section class="lab" data-lab="2" aria-label="Лабораторна робота №2" hidden>
+      <div class="lab-layout">
+        <nav class="lab-menu" aria-label="Розділи ЛР №2">
+          <button type="button" data-panel="lab2-tema">Тема, мета ЛР №2. Місце розташування сайту, звіту</button>
+          <button type="button" data-panel="lab2-connect">Способи підключення стилів</button>
+          <button type="button" data-panel="lab2-sel-tag">СЕЛЕКТОРИ<br>Селектори тегу</button>
+          <button type="button" class="sub" data-panel="lab2-sel-class">Селектори класу</button>
+          <button type="button" class="sub" data-panel="lab2-sel-id">Селектори ідентифікаторів</button>
+          <button type="button" class="sub" data-panel="lab2-sel-other">Інші селектори</button>
+          <button type="button" data-panel="lab2-css">CSS: Шрифти, Текст, Таблиці, Фон, Контур, Списки, CSS Просунутий</button>
+          <button type="button" data-panel="lab2-conclusions">ВИСНОВКИ до ЛР №2</button>
+        </nav>
+
+        <div>
+          <article class="panel output" id="lab2-tema">
+            <span class="label">ЛР №2</span>
+            <h2>Тема, мета, місце розташування</h2>
+            <ul class="meta-list">
+              <li><b>Тема:</b> Каскадні таблиці стилів. Селектори тегу, класу, ідентифікатора. Стильове оформлення текстових елементів в HTML-документах.</li>
+              <li><b>Мета:</b> набути практичних навичок роботи з селекторами, ідентифікаторами, списками, властивостями кольору і фону, зовнішніми та внутрішніми відступами, плаваючими елементами, оформленням текстових елементів.</li>
+            </ul>
+            <h3>Місце розташування</h3>
+            <div class="links" data-links></div>
+          </article>
+
+          <article class="panel output" id="lab2-connect">
+            <span class="label">ЛР №2</span>
+            <h2>Способи підключення стилів</h2>
+            <h3>1. Зовнішня таблиця стилів (основний спосіб у застосунку)</h3>
+            <script type="text/plain" data-code="html">
+              <link rel="stylesheet" href="css/style.css">
+              <link rel="stylesheet" href="css/responsive.css">
+              <!-- зовнішні шрифти з Google Fonts -->
+              <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Cormorant+SC:wght@500;700&display=swap">
+            </script>
+            <h3>2. Внутрішня таблиця стилів — тег &lt;style&gt; у &lt;head&gt;</h3>
+            <script type="text/plain" data-code="html">
+              <style>
+                .notice { color: #9b2c2c; font-weight: 700; }
+              </style>
+            </script>
+            <h3>3. Вбудовані стилі — атрибут style</h3>
+            <script type="text/plain" data-code="html">
+              <!-- використано на сторінці довідника -->
+              <div class="container layout-side section" style="padding-top:1rem">…</div>
+
+              <!-- CSS-змінна --i задає затримку анімації кожної картки класу -->
+              <article class="class-card" data-role="arcane" style="--i:4">…</article>
+            </script>
+            <h3>4. Імпорт однієї таблиці стилів в іншу — @import</h3>
+            <script type="text/plain" data-code="css">
+              @import url("responsive.css");
+            </script>
+            <p>Пріоритет (каскад): вбудований стиль &gt; внутрішній / зовнішній (вирішує порядок підключення та специфічність селектора). Тому медіа-запити підключено <b>після</b> основних стилів — вони перевизначають їх на малих екранах.</p>
+          </article>
+
+          <article class="panel output" id="lab2-sel-tag">
+            <span class="label">ЛР №2</span>
+            <h2>Селектори тегу</h2>
+            <p>Селектор тегу застосовує стиль до всіх елементів із цим ім’ям — так задано базове оформлення документа.</p>
+            <h4>HTML</h4>
+            <script type="text/plain" data-code="html">
+              <h2 id="abilities-title">Шість характеристик героя</h2>
+              <table>
+                <caption>Характеристики та навички</caption>
+                <thead><tr><th scope="col">Характеристика</th> … </tr></thead>
+                …
+              </table>
+            </script>
+            <h4>CSS</h4>
+            <script type="text/plain" data-code="css">
+              body {
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                font-family: var(--font-body);
+                font-size: 1.0625rem;
+                line-height: 1.6;
+                color: var(--text-light);
+                background-color: var(--ink);
+              }
+
+              h1, h2, h3, h4 {
+                font-family: var(--font-head);
+                font-weight: 700;
+                line-height: 1.15;
+                letter-spacing: 0.02em;
+                color: var(--gold-2);
+              }
+
+              table { width: 100%; min-width: 36rem; border-collapse: collapse; }
+              caption { padding: 1rem 1.25rem; font-family: var(--font-head); color: var(--gold-2); }
+              th, td { padding: 0.75rem 1.1rem; text-align: left; border-bottom: 1px solid rgb(214 170 72 / 0.15); }
+            </script>
+            <figure class="shot">
+              <a href="images/screens/table.png" target="_blank"><img src="images/screens/table.png" alt="Результат селекторів тегу" loading="lazy" width="1280" height="1000"></a>
+              <figcaption>Рис. 2.1 — Заголовки та таблиця, оформлені селекторами тегу</figcaption>
+            </figure>
+          </article>
+
+          <article class="panel output" id="lab2-sel-class">
+            <span class="label">ЛР №2</span>
+            <h2>Селектори класу</h2>
+            <p>Клас можна призначити будь-якій кількості елементів, а одному елементу — кілька класів. Назви побудовано за методологією BEM: <code>блок__елемент--модифікатор</code>.</p>
+            <h4>HTML</h4>
+            <script type="text/plain" data-code="html">
+              <a href="#creator" class="btn btn--primary">Створити героя</a>
+              <a href="#dice" class="btn btn--ghost">Кинути кубики</a>
+
+              <article class="class-card" data-role="martial">
+                <img class="class-card__icon" src="images/classes/fighter.svg" alt="">
+                <h3>Воїн</h3>
+                <p class="class-card__en">Fighter</p>
+                <ul class="class-card__meta"><li class="tag">Бійці</li> … </ul>
+              </article>
+            </script>
+            <h4>CSS</h4>
+            <script type="text/plain" data-code="css">
+              .btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5em;
+                padding: 0.7em 1.4em;
+                border-radius: 999px;
+                font-weight: 700;
+                text-decoration: none;
+                transition: transform var(--transition), box-shadow var(--transition);
+              }
+
+              .btn--primary {
+                color: var(--parchment);
+                background: linear-gradient(135deg, var(--crimson), var(--crimson-2));
+                box-shadow: 0 0.4rem 1.2rem rgb(155 44 44 / 0.4);
+              }
+
+              .btn--ghost { color: var(--gold-2); background: transparent; border-color: var(--gold); }
+
+              .class-card {
+                display: flex;
+                flex-direction: column;
+                gap: 0.6rem;
+                padding: 1.5rem;
+                color: var(--text-dark);
+                background: linear-gradient(160deg, var(--parchment), var(--parchment-2));
+                border-radius: var(--radius);
+              }
+            </script>
+            <figure class="shot">
+              <a href="images/screens/classes.png" target="_blank"><img src="images/screens/classes.png" alt="Картки класів, оформлені селекторами класу" loading="lazy" width="1280" height="1250"></a>
+              <figcaption>Рис. 2.2 — Кнопки-фільтри та картки класів</figcaption>
+            </figure>
+          </article>
+
+          <article class="panel output" id="lab2-sel-id">
+            <span class="label">ЛР №2</span>
+            <h2>Селектори ідентифікаторів</h2>
+            <p>Ідентифікатор унікальний у межах сторінки. Він використовується для стилів окремого блоку, якорів навігації (<code>href="#dice"</code>), зв’язку підпису з полем (<code>label for</code>) та доступу з JavaScript (<code>getElementById</code>).</p>
+            <h4>HTML</h4>
+            <script type="text/plain" data-code="html">
+              <section id="hero" aria-labelledby="hero-title">
+                <div class="container hero__inner">
+                  <h1 id="hero-title">Твоя пригода починається з кидка d20</h1>
+                  …
+                </div>
+              </section>
+
+              <li><a href="#dice">Кубики</a></li>
+            </script>
+            <h4>CSS</h4>
+            <script type="text/plain" data-code="css">
+              #hero {
+                position: relative;
+                overflow: hidden;
+              }
+            </script>
+            <h4>JavaScript</h4>
+            <script type="text/plain" data-code="js">
+              const burger = document.getElementById('burger');
+              const nav = document.getElementById('main-nav');
+            </script>
+            <figure class="shot">
+              <a href="images/screens/home.png" target="_blank"><img src="images/screens/home.png" alt="Банер #hero" loading="lazy" width="1440" height="900"></a>
+              <figcaption>Рис. 2.3 — Блок <code>#hero</code></figcaption>
+            </figure>
+          </article>
+
+          <article class="panel output" id="lab2-sel-other">
+            <span class="label">ЛР №2</span>
+            <h2>Інші селектори</h2>
+            <h3>Універсальний селектор</h3>
+            <script type="text/plain" data-code="css">
+              *,
+              *::before,
+              *::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+              }
+            </script>
+            <h3>Сусідній селектор (+)</h3>
+            <p>Абзац, що стоїть безпосередньо після заголовка секції, стає підзаголовком:</p>
+            <script type="text/plain" data-code="css">
+              .section__head h2 + p {
+                margin: 0.6em auto 0;
+                font-size: 1.15em;
+                color: var(--muted);
+              }
+            </script>
+            <h3>Дочірній селектор (&gt;)</h3>
+            <p>Стилі отримують лише посилання першого рівня головного меню:</p>
+            <script type="text/plain" data-code="css">
+              .nav__list > li > a {
+                position: relative;
+                padding-block: 0.3rem;
+                color: var(--text-light);
+                text-decoration: none;
+              }
+
+              .nav__list > li > a::after {         /* анімована лінія під пунктом меню */
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                width: 100%;
+                height: 2px;
+                background: var(--gold);
+                transform: scaleX(0);
+                transition: transform var(--transition);
+              }
+
+              .nav__list > li > a:hover::after,
+              .nav__list > li > a[aria-current="page"]::after { transform: scaleX(1); }
+            </script>
+            <h3>Селектори атрибута</h3>
+            <script type="text/plain" data-code="css">
+              /* колір смуги картки залежить від ролі класу */
+              .class-card[data-role="martial"] { --role-color: var(--crimson); }
+              .class-card[data-role="arcane"]  { --role-color: var(--arcane); }
+              .class-card[data-role="divine"]  { --role-color: var(--gold); }
+
+              /* поля введення певного типу */
+              input[type="number"],
+              input[type="email"] { width: 100%; padding: 0.6em 0.85em; }
+
+              /* підсвічування некоректного поля після валідації */
+              [aria-invalid="true"] { border-color: var(--crimson-2) !important; }
+            </script>
+            <h3>Псевдокласи та псевдоелементи</h3>
+            <script type="text/plain" data-code="css">
+              tbody tr:nth-child(even) { background: rgb(255 255 255 / 0.03); }  /* «зебра» */
+              tbody tr:hover { background: rgb(214 170 72 / 0.1); }
+              :focus-visible { outline: 0.15rem solid var(--gold); outline-offset: 0.2rem; }
+              .multi-list li::marker { color: var(--crimson-2); }
+              .steps li::before { content: counter(step, upper-roman); }           /* лічильник */
+            </script>
+            <figure class="shot">
+              <a href="images/screens/classes.png" target="_blank"><img src="images/screens/classes.png" alt="Кольорові смуги карток, задані селектором атрибута" loading="lazy" width="1280" height="1250"></a>
+              <figcaption>Рис. 2.4 — Кольорова смуга картки за атрибутом <code>data-role</code></figcaption>
+            </figure>
+          </article>
+
+          <article class="panel output" id="lab2-css">
+            <span class="label">ЛР №2</span>
+            <h2>CSS: шрифти, текст, таблиці, фон, контур, списки, CSS просунутий</h2>
+
+            <h3>Шрифти</h3>
+            <script type="text/plain" data-code="css">
+              :root {
+                --font-head: "Cormorant SC", "Palatino Linotype", Georgia, serif;
+                --font-body: "Alegreya", Georgia, "Times New Roman", serif;
+              }
+              h1 { font-size: clamp(2.3rem, 4vw + 1rem, 4.2rem); }   /* «гумовий» розмір */
+              .class-card__en { font-size: 0.9rem; font-style: italic; }
+            </script>
+
+            <h3>Текст і колір тексту</h3>
+            <script type="text/plain" data-code="css">
+              .eyebrow {
+                font-family: var(--font-head);
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                color: var(--crimson-2);
+              }
+              a {
+                color: var(--gold-2);
+                text-decoration-thickness: 1px;
+                text-underline-offset: 0.2em;
+              }
+            </script>
+
+            <h3>Таблиці</h3>
+            <script type="text/plain" data-code="css">
+              thead th { color: var(--parchment); background: var(--crimson); }
+              tbody tr:nth-child(even) { background: rgb(255 255 255 / 0.03); }
+              tfoot td { font-style: italic; color: var(--muted); }
+              .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+            </script>
+
+            <h3>Фон</h3>
+            <script type="text/plain" data-code="css">
+              body {
+                background-color: var(--ink);
+                background-image:
+                  radial-gradient(ellipse at 15% 0%, rgb(155 44 44 / 0.2), transparent 55%),
+                  radial-gradient(ellipse at 90% 35%, rgb(214 170 72 / 0.07), transparent 50%);
+                background-attachment: fixed;
+              }
+            </script>
+
+            <h3>Контур (outline)</h3>
+            <script type="text/plain" data-code="css">
+              :focus-visible {
+                outline: 0.15rem solid var(--gold);
+                outline-offset: 0.2rem;
+              }
+            </script>
+
+            <h3>Багаторівневі списки</h3>
+            <script type="text/plain" data-code="css">
+              ol.multi-list { padding-left: 1.75rem; list-style-type: upper-roman; }
+              .multi-list ul { list-style-type: square; }
+              .multi-list ul ul { list-style-type: "✦  "; }
+              .multi-list li::marker { color: var(--crimson-2); }
+            </script>
+
+            <h3>CSS просунутий</h3>
+            <script type="text/plain" data-code="css">
+              /* змінні, calc(), анімації, трансформації, фільтри */
+              .class-card {
+                animation: card-in 0.5s ease both;
+                animation-delay: calc(var(--i, 0) * 70ms);
+              }
+              @keyframes card-in {
+                from { opacity: 0; transform: translateY(1rem) scale(0.97); }
+                to   { opacity: 1; transform: none; }
+              }
+              .class-card:hover { transform: translateY(-0.4rem) rotate(-0.4deg); }
+              .site-header { backdrop-filter: blur(10px); }
+              .hero__die { filter: drop-shadow(0 1.5rem 2rem rgb(0 0 0 / 0.6)); }
+            </script>
+            <div class="shots-row">
+              <figure class="shot">
+                <a href="images/screens/weapons.png" target="_blank"><img src="images/screens/weapons.png" alt="Оформлення таблиці" loading="lazy" width="1280" height="820"></a>
+                <figcaption>Рис. 2.5 — Оформлення таблиць</figcaption>
+              </figure>
+              <figure class="shot">
+                <a href="images/screens/subclasses.png" target="_blank"><img src="images/screens/subclasses.png" alt="Оформлення багаторівневого списку" loading="lazy" width="1280" height="1300"></a>
+                <figcaption>Рис. 2.6 — Багаторівневий список</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="panel output" id="lab2-conclusions">
+            <span class="label">ЛР №2</span>
+            <h2>Висновки до ЛР №2</h2>
+            <p>
+              Опрацьовано способи підключення стилів (зовнішній файл, тег <code>&lt;style&gt;</code>, атрибут <code>style</code>,
+              <code>@import</code>) і принцип каскаду. У WEB-застосунку застосовано селектори тегу, класу, ідентифікатора,
+              універсальний, сусідній, дочірній, селектори атрибута, псевдокласи й псевдоелементи.
+            </p>
+            <p>
+              Виконано стильове оформлення: підключено шрифти з Google Fonts із запасними гарнітурами, налаштовано
+              розміри, міжлітерні інтервали та регістр тексту, кольори через CSS-змінні, градієнтний фон, видимий контур
+              фокусу, оформлення таблиць («зебра», підсвічування рядка) і багаторівневих списків із різними маркерами.
+              З можливостей «CSS просунутий» використано змінні, <code>clamp()</code>, <code>calc()</code>, анімації
+              <code>@keyframes</code>, трансформації, тіні та фільтри.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================
+         ЛАБОРАТОРНА РОБОТА №3
+         ============================================================= -->
+    <section class="lab" data-lab="3" aria-label="Лабораторна робота №3" hidden>
+      <div class="lab-layout">
+        <nav class="lab-menu" aria-label="Розділи ЛР №3">
+          <button type="button" data-panel="lab3-tema">Тема, мета, місце розташування сайту, звіту</button>
+          <button type="button" data-panel="lab3-task1">ЗАВДАННЯ №1<br>Зовнішній вигляд макету. Код макету</button>
+          <button type="button" data-panel="lab3-task2">ЗАВДАННЯ №2<br>Таблична та блокова верстка</button>
+          <button type="button" data-panel="lab3-task3">ЗАВДАННЯ №3 FLEXBOX</button>
+          <button type="button" data-panel="lab3-adaptive">Адаптивна верстка. Медіа-запити</button>
+          <button type="button" data-panel="lab3-conclusions">ВИСНОВКИ</button>
+        </nav>
+
+        <div>
+          <article class="panel output" id="lab3-tema">
+            <span class="label">ЛР №3</span>
+            <h2>Тема, мета, місце розташування</h2>
+            <ul class="meta-list">
+              <li><b>Тема:</b> Верстка HTML-документа. Блокова верстка. Верстка засобами CSS та FLEXBOX. Адаптивна верстка. Медіа-запити. Метатег viewport.</li>
+              <li><b>Мета:</b> набути практичних навичок верстки сторінок засобами CSS, верстки на основі плаваючих елементів, з’ясувати переваги та недоліки типів макетів веб-сторінок; набути навичок верстки засобами CSS та FLEXBOX.</li>
+            </ul>
+            <h3>Посилання на репозиторії та живі сторінки</h3>
+            <div class="links" data-links></div>
+          </article>
+
+          <article class="panel output" id="lab3-task1">
+            <span class="label">ЛР №3</span>
+            <h2>Завдання №1. Макет власного сайту</h2>
+            <h3>Тип макету</h3>
+            <p>
+              Використано <b>адаптивний (комбінований)</b> макет: усередині контейнера з обмеженою шириною
+              (<code>max 72rem</code>, на великих екранах <code>80rem</code>) вміст «гумовий» — ширина колонок задана
+              частками <code>fr</code> і відсотками, а на брейкпоінтах медіа-запити перебудовують сітку
+              (4 → 2 → 1 колонка) і замінюють меню на бургер.
+            </p>
+            <h3>Семантичні компоненти</h3>
+            <ul>
+              <li><b>Шапка</b> (<code>header</code>): логотип, навігаційне меню, кнопка «Увійти»; на малих екранах — бургер-меню.</li>
+              <li><b>Основний блок</b> (<code>main</code>): банер, кроки, інформаційні картки класів, таблиці, кубики, форма.</li>
+              <li><b>Підвал</b> (<code>footer</code>): опис, розділи сайту, контакти та посилання на репозиторії.</li>
+            </ul>
+            <figure class="shot">
+              <a href="images/screens/home.png" target="_blank"><img src="images/screens/home.png" alt="Зовнішній вигляд головної сторінки" loading="lazy" width="1440" height="900"></a>
+              <figcaption>Рис. 3.1 — Зовнішній вигляд головної сторінки (десктоп)</figcaption>
+            </figure>
+            <h3>Код макету: сітки grid і flexbox</h3>
+            <script type="text/plain" data-code="css">
+              .container { width: min(100% - 2rem, var(--container)); margin-inline: auto; }
+
+              /* шапка — flexbox */
+              .header__inner {
+                height: var(--header-h);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+              }
+
+              /* банер — дві колонки grid */
+              .hero__inner {
+                display: grid;
+                grid-template-columns: 1.2fr 0.8fr;
+                align-items: center;
+                gap: 3rem;
+                min-height: calc(88vh - var(--header-h));
+              }
+
+              /* картки класів — чотири рівні колонки */
+              .card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+
+              /* картка всередині — flex-колонка, теги притиснуті донизу */
+              .class-card { display: flex; flex-direction: column; }
+              .class-card__meta { display: flex; flex-wrap: wrap; margin-top: auto; }
+
+              /* кнопки кубиків — авто-заповнення колонок */
+              .dice__buttons { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr)); }
+
+              /* підвал — три колонки різної ширини */
+              .footer__grid { display: grid; grid-template-columns: 2fr 1fr 1.5fr; gap: 2rem; }
+            </script>
+            <h3>Файлова структура</h3>
+            <script type="text/plain" data-code="text">
+              IO-45_appWEB-KarpetsMyroslav-FIOT-2026/
+              ├── index.html              — головна сторінка
+              ├── pages/
+              │   ├── compendium.html     — довідник
+              │   └── description.html    — опис предметної галузі
+              ├── css/
+              │   ├── style.css           — основні стилі
+              │   └── responsive.css      — медіа-запити
+              ├── js/
+              │   ├── data.js             — масиви об’єктів (класи, види, передісторії)
+              │   ├── main.js             — бургер-меню, анімації появи
+              │   ├── auth.js             — вікно авторизації та валідація
+              │   ├── home.js             — картки, кубики, конструктор героя
+              │   └── compendium.js       — пошук у довіднику
+              └── images/                 — logo.svg, portrait.svg, classes/*.svg
+            </script>
+            <h3>Повний CSS-код головної сторінки</h3>
+            <p>Завантажується з репозиторію: <a href="https://github.com/karpetsmyroslav-arch/IO-45_appWEB-KarpetsMyroslav-FIOT-2026/blob/main/css/style.css" target="_blank" rel="noopener">css/style.css</a>.</p>
+            <div class="code" data-fetch="css/style.css"><span class="code__lang">css</span><pre><code>Завантаження коду…</code></pre></div>
+          </article>
+
+          <article class="panel output" id="lab3-task2">
+            <span class="label">ЛР №3</span>
+            <h2>Завдання №2. Таблична та блокова верстка</h2>
+            <div class="callout callout--todo">
+              <strong>Потрібен номер варіанта</strong>
+              Варіант для табличної верстки — остання цифра номера у списку групи, для блокової — та сама цифра + 1.
+              Після визначення варіанта тут буде розміщено чотири сторінки: фіксована й гумова таблична верстка,
+              фіксована й гумова блокова (float) верстка — з кодом і скриншотами.
+            </div>
+            <h3>Теорія</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Тип макету</th><th scope="col">Суть</th><th scope="col">Переваги</th><th scope="col">Недоліки</th></tr></thead>
+                <tbody>
+                  <tr><td>Фіксований</td><td>Ширина задана в пікселях</td><td>Передбачуваний вигляд, простота</td><td>Горизонтальна прокрутка на вузьких екранах, порожнеча на широких</td></tr>
+                  <tr><td>Гумовий</td><td>Ширина у відсотках від вікна</td><td>Заповнює будь-який екран</td><td>Задовгі рядки на широких екранах, «злипання» на вузьких</td></tr>
+                  <tr><td>Еластичний</td><td>Розміри в <code>em</code>/<code>rem</code></td><td>Масштабується разом зі шрифтом</td><td>Може не вміститися у вікно при великому шрифті</td></tr>
+                  <tr><td>Адаптивний</td><td>Медіа-запити змінюють макет на брейкпоінтах</td><td>Оптимальний вигляд на кожному пристрої</td><td>Більше коду, потрібне тестування</td></tr>
+                  <tr><td>Комбінований</td><td>Поєднання типів (напр., гумовий у межах max-width + медіа-запити)</td><td>Гнучкість і контроль</td><td>Складніше проєктувати</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel output" id="lab3-task3">
+            <span class="label">ЛР №3</span>
+            <h2>Завдання №3. Сторінка засобами FLEXBOX</h2>
+            <div class="callout callout--todo">
+              <strong>Потрібен номер варіанта</strong>
+              Варіант визначається останньою цифрою студентського квитка. Після його визначення тут буде
+              зовнішній вигляд сторінки, HTML-код і CSS-код сторінки, зверстаної на flexbox.
+            </div>
+            <h3>Flexbox у власному застосунку</h3>
+            <script type="text/plain" data-code="css">
+              .hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+              .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+              .sheet__top { display: flex; align-items: center; gap: 1rem; }
+              .hero-item { display: flex; align-items: center; gap: 0.9rem; }
+              .hero-item__body { flex: 1; min-width: 0; }   /* займає весь вільний простір */
+            </script>
+          </article>
+
+          <article class="panel output" id="lab3-adaptive">
+            <span class="label">ЛР №3</span>
+            <h2>Адаптивна верстка: десктоп, планшет, смартфон</h2>
+            <p>Метатег <code>viewport</code> змушує мобільний браузер використовувати реальну ширину екрана:</p>
+            <script type="text/plain" data-code="html">
+              <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            </script>
+            <div class="table-wrap">
+              <table>
+                <caption>Брейкпоінти</caption>
+                <thead><tr><th scope="col">Версія</th><th scope="col">Ширина</th><th scope="col">Що змінюється</th></tr></thead>
+                <tbody>
+                  <tr><td>Десктоп</td><td>≥ 1024px (≥ 1440px — збільшений контейнер)</td><td>Горизонтальне меню, банер у 2 колонки, 4 картки в ряд, форма й аркуш поруч</td></tr>
+                  <tr><td>Планшет</td><td>768–1023px</td><td>Бургер-меню, 2 картки в ряд, кроки 2×2, підвал у 2 колонки</td></tr>
+                  <tr><td>Смартфон</td><td>&lt; 768px</td><td>Усе в одну колонку, зображення над текстом, характеристики 3×2</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="shots-row">
+              <figure class="shot shot--wide">
+                <a href="images/screens/home.png" target="_blank"><img src="images/screens/home.png" alt="Десктопна версія" loading="lazy" width="1440" height="900"></a>
+                <figcaption>Рис. 3.2 — Десктоп (1440px)</figcaption>
+              </figure>
+              <figure class="shot">
+                <a href="images/screens/tablet.png" target="_blank"><img src="images/screens/tablet.png" alt="Планшетна версія" loading="lazy" width="820" height="1180"></a>
+                <figcaption>Рис. 3.3 — Планшет (820px)</figcaption>
+              </figure>
+              <figure class="shot">
+                <a href="images/screens/mobile.png" target="_blank"><img src="images/screens/mobile.png" alt="Мобільна версія" loading="lazy" width="390" height="844"></a>
+                <figcaption>Рис. 3.4 — Смартфон (390px)</figcaption>
+              </figure>
+            </div>
+            <h3>Медіа-запити та логічні оператори</h3>
+            <script type="text/plain" data-code="css">
+              /* and — планшет і смартфон: бургер-меню з плавним виїздом */
+              @media (max-width: 1023.98px) {
+                .burger { display: flex; }
+                .nav {
+                  position: fixed;
+                  top: var(--header-h);
+                  right: 0;
+                  width: min(85vw, 22rem);
+                  height: calc(100dvh - var(--header-h));
+                  transform: translateX(100%);
+                  transition: transform 0.35s ease, visibility 0.35s ease;
+                }
+                .nav.is-open { transform: none; visibility: visible; }
+              }
+
+              /* and — діапазон ширин (лише планшет) */
+              @media (min-width: 768px) and (max-width: 1023.98px) {
+                .card-grid { grid-template-columns: repeat(2, 1fr); }
+                .steps { grid-template-columns: repeat(2, 1fr); }
+              }
+
+              /* смартфон */
+              @media (max-width: 767.98px) {
+                .hero__inner { grid-template-columns: 1fr; text-align: center; }
+                .hero__art { order: -1; }
+                .card-grid, .steps, .form__row { grid-template-columns: 1fr; }
+              }
+
+              /* «,» — оператор АБО */
+              @media (max-width: 380px), (max-height: 420px) and (max-width: 767.98px) {
+                .abilities-grid { grid-template-columns: repeat(2, 1fr); }
+              }
+
+              /* орієнтація пристрою */
+              @media (max-width: 1023.98px) and (orientation: landscape) and (max-height: 520px) {
+                .hero__inner { grid-template-columns: 1fr auto; }
+              }
+
+              /* not — пристрої без наведення курсора */
+              @media not all and (hover: hover) {
+                .class-card:hover { transform: none; }
+              }
+
+              /* only — версія для друку */
+              @media only print {
+                .site-header, .site-footer { display: none !important; }
+              }
+            </script>
+            <h3>Відносні одиниці та анімації</h3>
+            <ul>
+              <li><code>rem</code>/<code>em</code> — відступи, розміри шрифтів і брейкпоінти компонентів;</li>
+              <li><code>%</code> і <code>fr</code> — ширини колонок; <code>vw</code> — ширина бічного меню та «гумові» заголовки через <code>clamp()</code>;</li>
+              <li><code>vh</code>/<code>dvh</code> — висота банера та висота бічного меню на мобільних;</li>
+              <li>анімації: плавне відкриття меню, поява секцій при прокручуванні (IntersectionObserver), підйом карток при наведенні, обертання логотипа, «котіння» кубика; усі вимикаються, якщо користувач обрав «менше руху» (<code>prefers-reduced-motion</code>).</li>
+            </ul>
+            <h3>Повний код медіа-запитів</h3>
+            <div class="code" data-fetch="css/responsive.css"><span class="code__lang">css</span><pre><code>Завантаження коду…</code></pre></div>
+          </article>
+
+          <article class="panel output" id="lab3-conclusions">
+            <span class="label">ЛР №3</span>
+            <h2>Висновки</h2>
+            <p>
+              Удосконалено макет власного сайту та зверстано його з семантичними компонентами: шапка з логотипом і меню,
+              основний блок з інформаційними картками, підвал із контактами. Для сітки використано CSS Grid
+              (банер, картки, форма, підвал) і Flexbox (шапка, кнопки, фільтри, елементи карток).
+            </p>
+            <p>
+              Реалізовано адаптивну верстку з трьома основними брейкпоінтами (десктоп, планшет, смартфон), бургер-меню з
+              плавною анімацією, медіа-запити з логічними операторами <code>and</code>, <code>,</code>, <code>not</code>,
+              <code>only</code> і перевіркою орієнтації, відносні одиниці <code>rem</code>, <code>em</code>, <code>%</code>,
+              <code>vw</code>, <code>vh</code>. Файли проєкту розкладено за призначенням: HTML, стилі, скрипти, зображення.
+              Розглянуто фіксований, гумовий, еластичний, адаптивний і комбінований типи макетів.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================
+         ЛАБОРАТОРНА РОБОТА №4
+         ============================================================= -->
+    <section class="lab" data-lab="4" aria-label="Лабораторна робота №4" hidden>
+      <div class="lab-layout">
+        <nav class="lab-menu" aria-label="Розділи ЛР №4">
+          <button type="button" data-panel="lab4-tema">Тема, мета, місце розташування сайту, звіту</button>
+          <button type="button" data-panel="lab4-tasks">ЗАВДАННЯ №1 – №9</button>
+          <button type="button" data-panel="lab4-task10">ЗАВДАННЯ №10<br>Вікно авторизації</button>
+          <button type="button" data-panel="lab4-conclusions">ВИСНОВКИ</button>
+        </nav>
+
+        <div>
+          <article class="panel output" id="lab4-tema">
+            <span class="label">ЛР №4</span>
+            <h2>Тема, мета, місце розташування</h2>
+            <ul class="meta-list">
+              <li><b>Тема:</b> Основи JavaScript у HTML-документі. Шаблонні рядки. Керування порядком обчислень. Масиви. Методи масивів. Функції.</li>
+              <li><b>Мета:</b> набути практичних навичок роботи з конструкціями мови JS, масивами та функціями у js-сценаріях.</li>
+            </ul>
+            <h3>Посилання</h3>
+            <div class="links" data-links></div>
+            <div class="callout">
+              <strong>WEB-застосунок із завданнями</strong>
+              Репозиторій <code>LR_ІО-45_Karpets</code> із файлами <code>js/lesson-4.js</code> та <code>js/lesson-5.js</code> ще не створено — посилання буде додано разом із завданнями №1–№9.
+            </div>
+          </article>
+
+          <article class="panel output" id="lab4-tasks">
+            <span class="label">ЛР №4</span>
+            <h2>Завдання №1 – №9</h2>
+            <div class="callout callout--todo">
+              <strong>Потрібен номер у списку групи</strong>
+              Непарні й парні номери отримують різні умови завдань №1–№6 і №8, а завдання №7 і №9 залежать від останньої
+              цифри номера. Після визначення номера тут буде умова кожного завдання, код і скриншот вкладки Console.
+            </div>
+          </article>
+
+          <article class="panel output" id="lab4-task10">
+            <span class="label">ЛР №4</span>
+            <h2>Завдання №10. Вікно авторизації з перевіркою даних</h2>
+            <p>
+              У WEB-застосунку створено модальне вікно з вкладками «Вхід» і «Реєстрація». Розмітка генерується
+              шаблонними рядками, правила перевірки зібрано в об’єкт функцій, а помилки показуються під кожним полем
+              одразу після втрати фокусу. Вікно відкривається кнопкою «Увійти» в шапці або за посиланням
+              <a href="https://karpetsmyroslav-arch.github.io/IO-45_appWEB-KarpetsMyroslav-FIOT-2026/#login" target="_blank" rel="noopener">…/#login</a>.
+            </p>
+            <figure class="shot">
+              <a href="images/screens/auth.png" target="_blank"><img src="images/screens/auth.png" alt="Вікно авторизації" loading="lazy" width="1280" height="820"></a>
+              <figcaption>Рис. 4.1 — Вікно авторизації</figcaption>
+            </figure>
+            <h3>Правила валідації</h3>
+            <script type="text/plain" data-code="js">
+              const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+              const NAME_RE = /^[\p{L}][\p{L}\s'’-]{1,29}$/u;
+
+              const rules = {
+                name: (value) => {
+                  if (!value.trim()) return 'Вкажіть ім’я.';
+                  return NAME_RE.test(value.trim()) ? '' : 'Від 2 до 30 літер; можна пробіл, дефіс, апостроф.';
+                },
+                email: (value) => {
+                  if (!value.trim()) return 'Вкажіть електронну пошту.';
+                  return EMAIL_RE.test(value.trim()) ? '' : 'Некоректний формат (приклад: hero@tavern.ua).';
+                },
+                password: (value) => {
+                  if (!value) return 'Вкажіть пароль.';
+                  if (value.length < 8) return 'Пароль має містити щонайменше 8 символів.';
+                  if (!/\d/.test(value) || !/\p{L}/u.test(value)) return 'Пароль має містити і літери, і цифри.';
+                  return '';
+                },
+                confirm: (value, form) => {
+                  if (!value) return 'Повторіть пароль.';
+                  return value === form.elements.password.value ? '' : 'Паролі не збігаються.';
+                },
+                agree: (value, form, el) => (el.checked ? '' : 'Потрібна ваша згода з правилами.'),
+              };
+            </script>
+            <h3>Перевірка поля та всієї форми</h3>
+            <script type="text/plain" data-code="js">
+              const setError = (input, message) => {
+                const error = document.getElementById(`${input.id}-error`);
+                if (error) error.textContent = message;
+                input.setAttribute('aria-invalid', message ? 'true' : 'false');
+              };
+
+              const validateField = (input) => {
+                const message = rules[input.dataset.rule](input.value, input.form, input);
+                setError(input, message);
+                return !message;
+              };
+
+              const validateForm = (form) => {
+                const inputs = [...form.querySelectorAll('[data-rule]')];
+                const results = inputs.map(validateField);
+                const firstInvalid = inputs.find((input, i) => !results[i]);
+                firstInvalid?.focus();
+                return results.every(Boolean);
+              };
+            </script>
+            <h3>Обробка реєстрації</h3>
+            <script type="text/plain" data-code="js">
+              forms.register.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                if (!validateForm(forms.register)) return;
+
+                const { name, email, password } = forms.register.elements;
+                const users = store.get(USERS_KEY, []);
+                const normalizedEmail = email.value.trim().toLowerCase();
+
+                if (users.some((u) => u.email === normalizedEmail)) {
+                  setError(email, 'Користувач з такою поштою вже існує.');
+                  return;
+                }
+
+                // пароль зберігається лише як SHA-256-хеш
+                const user = { name: name.value.trim(), email: normalizedEmail, pass: await hash(password.value) };
+                store.set(USERS_KEY, [...users, user]);
+                startSession(user);
+              });
+            </script>
+            <p>Повний код: <a href="https://github.com/karpetsmyroslav-arch/IO-45_appWEB-KarpetsMyroslav-FIOT-2026/blob/main/js/auth.js" target="_blank" rel="noopener">js/auth.js</a>.</p>
+          </article>
+
+          <article class="panel output" id="lab4-conclusions">
+            <span class="label">ЛР №4</span>
+            <h2>Висновки</h2>
+            <p>
+              У WEB-застосунку реалізовано вікно авторизації з перевіркою даних (завдання №10): обов’язкові поля, формат
+              електронної пошти й імені (регулярні вирази), довжина та склад пароля, збіг паролів, згода з правилами.
+              Використано змінні <code>const</code>/<code>let</code>, шаблонні рядки, умовні оператори, стрілочні функції,
+              масиви та методи <code>map</code>, <code>find</code>, <code>every</code>, <code>some</code>.
+            </p>
+            <p>Висновки щодо завдань №1–№9 буде доповнено після їх виконання.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================
+         ЛАБОРАТОРНА РОБОТА №5
+         ============================================================= -->
+    <section class="lab" data-lab="5" aria-label="Лабораторна робота №5" hidden>
+      <div class="lab-layout">
+        <nav class="lab-menu" aria-label="Розділи ЛР №5">
+          <button type="button" data-panel="lab5-tema">Тема. Мета. Місце розташування сайтів, звіту</button>
+          <button type="button" data-panel="lab5-app">Застосування у власному WEB-застосунку</button>
+          <button type="button" data-panel="lab5-task1">ЗАВДАННЯ 1 (1.1 – 1.8)</button>
+          <button type="button" data-panel="lab5-task2">ЗАВДАННЯ № 2</button>
+        </nav>
+
+        <div>
+          <article class="panel output" id="lab5-tema">
+            <span class="label">ЛР №5</span>
+            <h2>Тема, мета, місце розташування</h2>
+            <ul class="meta-list">
+              <li><b>Тема:</b> Об’єкт. Методи об’єкта. Масив об’єктів. Деструктуризація об’єктів. Callback. Стрілочні функції. Стрілочні функції як колбеки. Перебираючі методи масиву.</li>
+              <li><b>Мета:</b> набути практичних навичок роботи з об’єктами, методами об’єктів, масивами об’єктів, деструктуризацією, callback-функціями, стрілочними функціями та перебираючими методами масиву.</li>
+            </ul>
+            <h3>Посилання</h3>
+            <div class="links" data-links></div>
+          </article>
+
+          <article class="panel output" id="lab5-app">
+            <span class="label">ЛР №5</span>
+            <h2>Об’єкти, колбеки та перебираючі методи у WEB-застосунку</h2>
+            <h3>Масив об’єктів</h3>
+            <script type="text/plain" data-code="js">
+              const BACKGROUNDS = [
+                { id: 'acolyte', name: 'Прислужник храму', abilities: ['int', 'wis', 'cha'], feat: 'Магічний посвячений (жрець)' },
+                { id: 'farmer', name: 'Фермер', abilities: ['str', 'con', 'wis'], feat: 'Міцний', hpPerLevel: 2 },
+                { id: 'soldier', name: 'Солдат', abilities: ['str', 'dex', 'con'], feat: 'Нещадний нападник' },
+                // … ще 13 передісторій
+              ];
+            </script>
+            <h3>filter() + map() з деструктуризацією параметрів</h3>
+            <script type="text/plain" data-code="js">
+              const renderClasses = (role = 'all') => {
+                const list = role === 'all' ? CLASSES : CLASSES.filter((cls) => cls.role === role);
+
+                grid.innerHTML = list.map(({ name, en, role: clsRole, hitDie, icon, description }, i) => `
+                  <article class="class-card" data-role="${clsRole}" style="--i:${i}">
+                    <img class="class-card__icon" src="${icon}" alt="">
+                    <h3>${name}</h3>
+                    <p class="class-card__en">${en}</p>
+                    <p>${description}</p>
+                    <ul class="class-card__meta"><li class="tag">Кістка хітів: d${hitDie}</li></ul>
+                  </article>`).join('');
+              };
+            </script>
+            <h3>find(), reduce(), Object.fromEntries()</h3>
+            <script type="text/plain" data-code="js">
+              const currentClass = () => CLASSES.find(({ id }) => id === classSelect.value);
+
+              // 4d6 — відкидаємо найменший кубик
+              const roll4d6 = () => [rollDie(6), rollDie(6), rollDie(6), rollDie(6)]
+                .sort((a, b) => b - a)
+                .slice(0, 3)
+                .reduce((sum, n) => sum + n, 0);
+
+              // характеристики з бонусами передісторії (максимум 20)
+              const scores = Object.fromEntries(
+                ABILITIES.map(({ key }) => [key, Math.min(20, readBase(form.elements[key]) + (bonuses[key] || 0))]),
+              );
+            </script>
+            <h3>Стрілочні функції як колбеки подій і таймерів</h3>
+            <script type="text/plain" data-code="js">
+              filters.addEventListener('click', (event) => {
+                const button = event.target.closest('.filter-btn');
+                if (!button) return;
+                renderClasses(button.dataset.filter);
+              });
+
+              timer = setInterval(() => {
+                valueEl.textContent = rollDie(roll.sides);      // «котіння» кубика
+                ticks += 1;
+                if (ticks >= 10) { clearInterval(timer); showResult(roll); }
+              }, 50);
+            </script>
+          </article>
+
+          <article class="panel output" id="lab5-task1">
+            <span class="label">ЛР №5</span>
+            <h2>Завдання 1 (підтеми 1.1 – 1.8)</h2>
+            <div class="callout callout--todo">
+              <strong>Потрібен номер варіанта</strong>
+              Перелік задач у кожній підтемі (об’єкт, методи об’єкта, масив об’єктів, деструктуризація, callback,
+              стрілочні функції, стрілочні функції як колбеки, перебираючі методи) залежить від варіанта. Після його
+              визначення тут буде умова, код (<code>js/lesson-5.js</code>) і результат у Console для кожної задачі.
+            </div>
+          </article>
+
+          <article class="panel output" id="lab5-task2">
+            <span class="label">ЛР №5</span>
+            <h2>Завдання №2</h2>
+            <p>Звітний документ для ЛР №5 оформлено за орієнтовним макетом: тема й мета, підрозділи 1.1–1.8, завдання №2 та висновки.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЛР №6–№9 -->
+    <section class="lab" data-lab="6" aria-label="Лабораторна робота №6" hidden>
+      <div class="lab-layout"><nav class="lab-menu"><button type="button" data-panel="lab6-empty">Лабораторна робота №6</button></nav>
+        <div><article class="panel output" id="lab6-empty"><span class="label">ЛР №6</span><h2>Лабораторна робота №6</h2><p>Буде додано після виконання.</p></article></div></div>
+    </section>
+    <section class="lab" data-lab="7" aria-label="Лабораторна робота №7" hidden>
+      <div class="lab-layout"><nav class="lab-menu"><button type="button" data-panel="lab7-empty">Лабораторна робота №7</button></nav>
+        <div><article class="panel output" id="lab7-empty"><span class="label">ЛР №7</span><h2>Лабораторна робота №7</h2><p>Буде додано після виконання.</p></article></div></div>
+    </section>
+    <section class="lab" data-lab="8" aria-label="Лабораторна робота №8" hidden>
+      <div class="lab-layout"><nav class="lab-menu"><button type="button" data-panel="lab8-empty">Лабораторна робота №8</button></nav>
+        <div><article class="panel output" id="lab8-empty"><span class="label">ЛР №8</span><h2>Лабораторна робота №8</h2><p>Буде додано після виконання.</p></article></div></div>
+    </section>
+    <section class="lab" data-lab="9" aria-label="Лабораторна робота №9" hidden>
+      <div class="lab-layout"><nav class="lab-menu"><button type="button" data-panel="lab9-empty">Лабораторна робота №9</button></nav>
+        <div><article class="panel output" id="lab9-empty"><span class="label">ЛР №9</span><h2>Лабораторна робота №9</h2><p>Буде додано після виконання.</p></article></div></div>
+    </section>
+
+  </main>
+
+  <footer class="report-footer">
+    <p>© <span data-year>2026</span> Карпець Мирослав, ІО-45 · КПІ ім. Ігоря Сікорського, ФІОТ</p>
+  </footer>
 
 </body>
 </html>
