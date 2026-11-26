@@ -18,8 +18,11 @@
     { title: 'Самостійні роботи', name: 'IO-45_appINDEPENDENT-KarpetsMyroslav-FIOT-2026' },
   ];
 
+  const TASKS_PROJECT = { title: 'WEB-застосунок із завданнями (ЛР №4–№5)', name: 'LR_IO-45_Karpets' };
+
   document.querySelectorAll('[data-links]').forEach((box) => {
-    box.innerHTML = PROJECTS.map(({ title, name }) => `
+    const list = box.dataset.links === 'with-tasks' ? [...PROJECTS, TASKS_PROJECT] : PROJECTS;
+    box.innerHTML = list.map(({ title, name }) => `
       <article>
         <h4>${title}</h4>
         <ul>

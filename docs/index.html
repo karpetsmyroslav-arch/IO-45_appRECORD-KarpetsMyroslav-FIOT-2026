@@ -856,8 +856,15 @@
         <nav class="lab-menu" aria-label="Розділи ЛР №3">
           <button type="button" data-panel="lab3-tema">Тема, мета, місце розташування сайту, звіту</button>
           <button type="button" data-panel="lab3-task1">ЗАВДАННЯ №1<br>Зовнішній вигляд макету. Код макету</button>
-          <button type="button" data-panel="lab3-task2">ЗАВДАННЯ №2<br>Таблична та блокова верстка</button>
+          <button type="button" data-panel="lab3-task2">ЗАВДАННЯ №2</button>
+          <button type="button" class="sub" data-panel="lab3-table-fixed">Фіксована таблична верстка</button>
+          <button type="button" class="sub" data-panel="lab3-table-fluid">Гумова таблична верстка</button>
+          <button type="button" class="sub" data-panel="lab3-block-fixed">Фіксована блокова верстка</button>
+          <button type="button" class="sub" data-panel="lab3-block-fluid">Гумова блокова верстка</button>
           <button type="button" data-panel="lab3-task3">ЗАВДАННЯ №3 FLEXBOX</button>
+          <button type="button" class="sub" data-panel="lab3-flex-look">Зовнішній вигляд сторінки</button>
+          <button type="button" class="sub" data-panel="lab3-flex-html">HTML-код</button>
+          <button type="button" class="sub" data-panel="lab3-flex-css">CSS-код сторінки</button>
           <button type="button" data-panel="lab3-adaptive">Адаптивна верстка. Медіа-запити</button>
           <button type="button" data-panel="lab3-conclusions">ВИСНОВКИ</button>
         </nav>
@@ -954,12 +961,17 @@
           <article class="panel output" id="lab3-task2">
             <span class="label">ЛР №3</span>
             <h2>Завдання №2. Таблична та блокова верстка</h2>
-            <div class="callout callout--todo">
-              <strong>Потрібен номер варіанта</strong>
-              Варіант для табличної верстки — остання цифра номера у списку групи, для блокової — та сама цифра + 1.
-              Після визначення варіанта тут буде розміщено чотири сторінки: фіксована й гумова таблична верстка,
-              фіксована й гумова блокова (float) верстка — з кодом і скриншотами.
+            <div class="callout">
+              <strong>Варіанти: таблична верстка — №5, блокова — №6</strong>
+              Остання цифра номера у списку групи — 5, отже таблична верстка виконується за варіантом 5, а блокова —
+              за варіантом 5 + 1 = 6. Обидві схеми однакові: шапка (1), чотири колонки (2–5) і підвал (6).
             </div>
+            <ul>
+              <li><a href="lab3/table-fixed.html" target="_blank">Фіксована таблична верстка</a> — <code>&lt;table&gt;</code> шириною 960px;</li>
+              <li><a href="lab3/table-fluid.html" target="_blank">Гумова таблична верстка</a> — <code>&lt;table&gt;</code> шириною 94%, колонки у відсотках;</li>
+              <li><a href="lab3/block-fixed.html" target="_blank">Фіксована блокова верстка</a> — плаваючі блоки <code>float</code> із шириною в пікселях;</li>
+              <li><a href="lab3/block-fluid.html" target="_blank">Гумова блокова верстка</a> — плаваючі блоки з шириною у відсотках.</li>
+            </ul>
             <h3>Теорія</h3>
             <div class="table-wrap">
               <table>
@@ -978,11 +990,21 @@
           <article class="panel output" id="lab3-task3">
             <span class="label">ЛР №3</span>
             <h2>Завдання №3. Сторінка засобами FLEXBOX</h2>
-            <div class="callout callout--todo">
-              <strong>Потрібен номер варіанта</strong>
-              Варіант визначається останньою цифрою студентського квитка. Після його визначення тут буде
-              зовнішній вигляд сторінки, HTML-код і CSS-код сторінки, зверстаної на flexbox.
+            <div class="callout">
+              <strong>Варіант 5</strong>
+              Остання цифра студентського квитка — 5. Сторінка складається з чотирьох блоків: «Що ви опануєте?»
+              (вісім карток технологій), банер «Ми гарантуємо працевлаштування в незалежності від віку» з фото та
+              чотирма пунктами 2×2, блок курсу з фото й переліком переваг і підвал із копірайтом та іконками соцмереж.
+              Фото з макета замінено власною SVG-ілюстрацією, логотипи технологій — стилізованими значками.
             </div>
+            <p>Сторінка: <a href="lab3/flexbox.html" target="_blank">lab3/flexbox.html</a>. Особливості макета:</p>
+            <ul>
+              <li>ряд карток — <code>display: flex</code> + <code>flex-wrap: wrap</code>; на десктопі 8 карток у ряд, на планшеті 4, на смартфоні 2 (<code>flex-basis</code> у медіа-запитах);</li>
+              <li>картка — flex-колонка: іконка над підписом, центрування <code>align-items</code> / <code>justify-content</code>;</li>
+              <li>банер і блок курсу — фото фіксованої частки (<code>flex: 0 0 30%</code>) та текст, що займає решту (<code>flex: 1</code>); на вузьких екранах <code>flex-direction: column</code>;</li>
+              <li>пункти 2×2 — flex-рядок із переносом, кожен пункт <code>flex: 1 1 calc(50% - 1rem)</code>;</li>
+              <li>підвал — <code>justify-content: space-between</code>: смуга копірайту розтягується (<code>flex: 1</code>), іконки праворуч.</li>
+            </ul>
             <h3>Flexbox у власному застосунку</h3>
             <script type="text/plain" data-code="css">
               .hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; }
@@ -991,6 +1013,807 @@
               .hero-item { display: flex; align-items: center; gap: 0.9rem; }
               .hero-item__body { flex: 1; min-width: 0; }   /* займає весь вільний простір */
             </script>
+          </article>
+
+          <article class="panel output" id="lab3-table-fixed">
+            <span class="label">ЛР №3 · Завдання №2 · Варіант 5</span>
+            <h2>Фіксована таблична верстка</h2>
+            <p>Таблиця має ширину 960px (<code>table-layout: fixed</code>), ширини колонок задано в пікселях через <code>&lt;col&gt;</code>; шапка та підвал об’єднують чотири клітинки (<code>colspan="4"</code>). На вузькому вікні ширина не змінюється — з’являється горизонтальна прокрутка. <a href="lab3/table-fixed.html" target="_blank">Відкрити сторінку</a>.</p>
+            <div class="shots-row">
+              <figure class="shot shot--wide"><a href="images/screens/lab3-table-fixed.png" target="_blank"><img src="images/screens/lab3-table-fixed.png" alt="Фіксована таблична верстка, 1280px" loading="lazy" width="1280" height="440"></a><figcaption>Рис. 3.5 — Вікно 1280px</figcaption></figure>
+              <figure class="shot"><a href="images/screens/lab3-table-fixed-narrow.png" target="_blank"><img src="images/screens/lab3-table-fixed-narrow.png" alt="Фіксована таблична верстка, 720px" loading="lazy" width="720" height="440"></a><figcaption>Рис. 3.6 — Вікно 720px: макет обрізано</figcaption></figure>
+            </div>
+<script type="text/plain" data-code="html">
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР №3 · Завдання 2 · Фіксована таблична верстка (варіант 5)</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px 0;
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 14px;
+      background: #e9e9e9;
+    }
+
+    /* Фіксована ширина всієї сторінки — 960px */
+    .layout {
+      width: 960px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      table-layout: fixed;
+      box-shadow: 8px 8px 0 #9a9a9a;
+    }
+
+    .layout td {
+      padding: 16px;
+      vertical-align: top;
+      border: 1px solid #333;
+    }
+
+    .num { display: block; font-size: 22px; font-weight: bold; }
+
+    .b1, .b6 { background: #ffcc00; }
+    .b2 { color: #fff; background: #3366ff; }
+    .b3, .b5 { color: #fff; background: #ff5555; }
+    .b4 { background: #fff; }
+
+    .b1 { height: 70px; }
+    .b1 .num, .b6 .num { color: #fff; }
+    .search { width: 220px; padding: 6px; border: 1px solid #333; }
+
+    .b2 ul { margin: 10px 0 0; padding-left: 18px; }
+    .b2 a { color: #fff; }
+    .b4 h1 { margin: 0 0 10px; font-size: 22px; }
+    .b6 { height: 50px; }
+  </style>
+</head>
+<body>
+  <table class="layout">
+    <colgroup>
+      <col style="width: 180px">
+      <col style="width: 200px">
+      <col style="width: 380px">
+      <col style="width: 200px">
+    </colgroup>
+    <tr>
+      <td class="b1" colspan="4">
+        <input class="search" type="search" placeholder="Пошук по сайту" aria-label="Пошук">
+        <span class="num" style="float: right">1</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="b2">
+        <span class="num">2</span>
+        <ul>
+          <li><a href="#">Головна</a></li>
+          <li><a href="#">Класи</a></li>
+          <li><a href="#">Кубики</a></li>
+          <li><a href="#">Довідник</a></li>
+        </ul>
+      </td>
+      <td class="b3">
+        <span class="num">3</span>
+        <p>Новини таверни: оновлені правила 2024 року вже в довіднику.</p>
+      </td>
+      <td class="b4">
+        <span class="num">4</span>
+        <h1>Основний вміст</h1>
+        <p>Фіксована таблична верстка: ширина таблиці задана в пікселях (960px), тому сторінка
+          однаково виглядає на будь-якому моніторі, але на вузьких екранах з’являється
+          горизонтальна прокрутка.</p>
+      </td>
+      <td class="b5">
+        <span class="num">5</span>
+        <p>Порада дня: перевага — кидайте два d20 і беріть більший результат.</p>
+      </td>
+    </tr>
+    <tr>
+      <td class="b6" colspan="4"><span class="num">6</span></td>
+    </tr>
+  </table>
+</body>
+</html>
+</script>
+          </article>
+
+          <article class="panel output" id="lab3-table-fluid">
+            <span class="label">ЛР №3 · Завдання №2 · Варіант 5</span>
+            <h2>Гумова таблична верстка</h2>
+            <p>Таблиця займає 94% ширини вікна, колонки — 18% / 21% / 40% / 21%, відступи клітинок теж у відсотках. Макет пропорційно стискається разом із вікном. <a href="lab3/table-fluid.html" target="_blank">Відкрити сторінку</a>.</p>
+            <div class="shots-row">
+              <figure class="shot shot--wide"><a href="images/screens/lab3-table-fluid.png" target="_blank"><img src="images/screens/lab3-table-fluid.png" alt="Гумова таблична верстка, 1280px" loading="lazy" width="1280" height="440"></a><figcaption>Рис. 3.7 — Вікно 1280px</figcaption></figure>
+              <figure class="shot"><a href="images/screens/lab3-table-fluid-narrow.png" target="_blank"><img src="images/screens/lab3-table-fluid-narrow.png" alt="Гумова таблична верстка, 720px" loading="lazy" width="720" height="440"></a><figcaption>Рис. 3.8 — Вікно 720px: макет стиснувся</figcaption></figure>
+            </div>
+<script type="text/plain" data-code="html">
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР №3 · Завдання 2 · Гумова таблична верстка (варіант 5)</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 2% 0;
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 14px;
+      background: #e9e9e9;
+    }
+
+    /* Гумова ширина: таблиця займає 94% вікна, колонки — у відсотках */
+    .layout {
+      width: 94%;
+      margin: 0 auto;
+      border-collapse: collapse;
+      box-shadow: 8px 8px 0 #9a9a9a;
+    }
+
+    .layout td {
+      padding: 1.2%;
+      vertical-align: top;
+      border: 1px solid #333;
+    }
+
+    .num { display: block; font-size: 22px; font-weight: bold; }
+
+    .b1, .b6 { background: #ffcc00; }
+    .b2 { color: #fff; background: #3366ff; }
+    .b3, .b5 { color: #fff; background: #ff5555; }
+    .b4 { background: #fff; }
+
+    .b1 { height: 70px; }
+    .b1 .num, .b6 .num { color: #fff; }
+    .search { width: 30%; min-width: 120px; padding: 6px; border: 1px solid #333; }
+
+    .b2 ul { margin: 10px 0 0; padding-left: 18px; }
+    .b2 a { color: #fff; }
+    .b4 h1 { margin: 0 0 10px; font-size: 22px; }
+    .b6 { height: 50px; }
+  </style>
+</head>
+<body>
+  <table class="layout">
+    <colgroup>
+      <col style="width: 18%">
+      <col style="width: 21%">
+      <col style="width: 40%">
+      <col style="width: 21%">
+    </colgroup>
+    <tr>
+      <td class="b1" colspan="4">
+        <input class="search" type="search" placeholder="Пошук по сайту" aria-label="Пошук">
+        <span class="num" style="float: right">1</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="b2">
+        <span class="num">2</span>
+        <ul>
+          <li><a href="#">Головна</a></li>
+          <li><a href="#">Класи</a></li>
+          <li><a href="#">Кубики</a></li>
+          <li><a href="#">Довідник</a></li>
+        </ul>
+      </td>
+      <td class="b3">
+        <span class="num">3</span>
+        <p>Новини таверни: оновлені правила 2024 року вже в довіднику.</p>
+      </td>
+      <td class="b4">
+        <span class="num">4</span>
+        <h1>Основний вміст</h1>
+        <p>Гумова таблична верстка: ширина таблиці та колонок задана у відсотках,
+          тож макет розтягується й стискається разом із вікном браузера.</p>
+      </td>
+      <td class="b5">
+        <span class="num">5</span>
+        <p>Порада дня: перевага — кидайте два d20 і беріть більший результат.</p>
+      </td>
+    </tr>
+    <tr>
+      <td class="b6" colspan="4"><span class="num">6</span></td>
+    </tr>
+  </table>
+</body>
+</html>
+</script>
+          </article>
+
+          <article class="panel output" id="lab3-block-fixed">
+            <span class="label">ЛР №3 · Завдання №2 · Варіант 6</span>
+            <h2>Фіксована блокова верстка</h2>
+            <p>Контейнер шириною 960px, чотири колонки — плаваючі блоки (<code>float: left</code>) шириною 180 + 200 + 378 + 200 = 958px (+ рамка контейнера). Підвал скасовує обтікання властивістю <code>clear: both</code>. <a href="lab3/block-fixed.html" target="_blank">Відкрити сторінку</a>.</p>
+            <div class="shots-row">
+              <figure class="shot shot--wide"><a href="images/screens/lab3-block-fixed.png" target="_blank"><img src="images/screens/lab3-block-fixed.png" alt="Фіксована блокова верстка, 1280px" loading="lazy" width="1280" height="440"></a><figcaption>Рис. 3.9 — Вікно 1280px</figcaption></figure>
+              <figure class="shot"><a href="images/screens/lab3-block-fixed-narrow.png" target="_blank"><img src="images/screens/lab3-block-fixed-narrow.png" alt="Фіксована блокова верстка, 720px" loading="lazy" width="720" height="440"></a><figcaption>Рис. 3.10 — Вікно 720px: макет обрізано</figcaption></figure>
+            </div>
+<script type="text/plain" data-code="html">
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР №3 · Завдання 2 · Фіксована блокова верстка (варіант 6)</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px 0;
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 14px;
+      background: #e9e9e9;
+    }
+
+    /* Фіксований контейнер 960px по центру */
+    .page {
+      width: 960px;
+      margin: 0 auto;
+      border: 1px solid #333;
+      box-shadow: 8px 8px 0 #9a9a9a;
+    }
+
+    .block { padding: 16px; }
+    .num { display: block; font-size: 22px; font-weight: bold; }
+
+    .header { height: 70px; background: #ffcc00; }
+    .header .num { float: right; color: #fff; }
+    .search { width: 220px; padding: 6px; border: 1px solid #333; }
+
+    /* Чотири колонки — плаваючі елементи з шириною в пікселях (сума 958px) */
+    .col {
+      float: left;
+      min-height: 260px;
+      border-right: 1px solid #333;
+    }
+
+    .col-2 { width: 180px; color: #fff; background: #3366ff; }
+    .col-3 { width: 200px; color: #fff; background: #ff5555; }
+    .col-4 { width: 378px; background: #fff; }
+    .col-5 { width: 200px; color: #fff; background: #ff5555; border-right: 0; }
+
+    .col-2 ul { margin: 10px 0 0; padding-left: 18px; }
+    .col-2 a { color: #fff; }
+    .col-4 h1 { margin: 0 0 10px; font-size: 22px; }
+
+    /* Підвал скасовує обтікання */
+    .footer {
+      clear: both;
+      height: 50px;
+      background: #ffcc00;
+      border-top: 1px solid #333;
+    }
+
+    .footer .num { color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="block header">
+      <input class="search" type="search" placeholder="Пошук по сайту" aria-label="Пошук">
+      <span class="num">1</span>
+    </header>
+
+    <nav class="block col col-2">
+      <span class="num">2</span>
+      <ul>
+        <li><a href="#">Головна</a></li>
+        <li><a href="#">Класи</a></li>
+        <li><a href="#">Кубики</a></li>
+        <li><a href="#">Довідник</a></li>
+      </ul>
+    </nav>
+    <aside class="block col col-3">
+      <span class="num">3</span>
+      <p>Новини таверни: оновлені правила 2024 року вже в довіднику.</p>
+    </aside>
+    <main class="block col col-4">
+      <span class="num">4</span>
+      <h1>Основний вміст</h1>
+      <p>Фіксована блокова верстка: колонки — плаваючі блоки (float: left) із шириною
+        в пікселях усередині контейнера шириною 960px.</p>
+    </main>
+    <aside class="block col col-5">
+      <span class="num">5</span>
+      <p>Порада дня: перевага — кидайте два d20 і беріть більший результат.</p>
+    </aside>
+
+    <footer class="block footer"><span class="num">6</span></footer>
+  </div>
+</body>
+</html>
+</script>
+          </article>
+
+          <article class="panel output" id="lab3-block-fluid">
+            <span class="label">ЛР №3 · Завдання №2 · Варіант 6</span>
+            <h2>Гумова блокова верстка</h2>
+            <p>Контейнер — 94% вікна, плаваючі колонки — 18% / 21% / 40% / 21% (разом 100%, <code>box-sizing: border-box</code> враховує внутрішні відступи). <a href="lab3/block-fluid.html" target="_blank">Відкрити сторінку</a>.</p>
+            <div class="shots-row">
+              <figure class="shot shot--wide"><a href="images/screens/lab3-block-fluid.png" target="_blank"><img src="images/screens/lab3-block-fluid.png" alt="Гумова блокова верстка, 1280px" loading="lazy" width="1280" height="440"></a><figcaption>Рис. 3.11 — Вікно 1280px</figcaption></figure>
+              <figure class="shot"><a href="images/screens/lab3-block-fluid-narrow.png" target="_blank"><img src="images/screens/lab3-block-fluid-narrow.png" alt="Гумова блокова верстка, 720px" loading="lazy" width="720" height="440"></a><figcaption>Рис. 3.12 — Вікно 720px: колонки стиснулися</figcaption></figure>
+            </div>
+<script type="text/plain" data-code="html">
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР №3 · Завдання 2 · Гумова блокова верстка (варіант 6)</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 2% 0;
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 14px;
+      background: #e9e9e9;
+    }
+
+    /* Гумовий контейнер — 94% ширини вікна */
+    .page {
+      width: 94%;
+      margin: 0 auto;
+      border: 1px solid #333;
+      box-shadow: 8px 8px 0 #9a9a9a;
+    }
+
+    .block { padding: 1.5%; }
+    .num { display: block; font-size: 22px; font-weight: bold; }
+
+    .header { min-height: 70px; background: #ffcc00; }
+    .header .num { float: right; color: #fff; }
+    .search { width: 30%; min-width: 120px; padding: 6px; border: 1px solid #333; }
+
+    /* Колонки — плаваючі блоки з шириною у відсотках (сума 100%) */
+    .col {
+      float: left;
+      min-height: 260px;
+      padding: 1.2%;
+    }
+
+    .col-2 { width: 18%; color: #fff; background: #3366ff; }
+    .col-3 { width: 21%; color: #fff; background: #ff5555; }
+    .col-4 { width: 40%; background: #fff; }
+    .col-5 { width: 21%; color: #fff; background: #ff5555; }
+
+    .col-2 ul { margin: 10px 0 0; padding-left: 18px; }
+    .col-2 a { color: #fff; }
+    .col-4 h1 { margin: 0 0 10px; font-size: 22px; }
+
+    .footer {
+      clear: both;
+      min-height: 50px;
+      background: #ffcc00;
+      border-top: 1px solid #333;
+    }
+
+    .footer .num { color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="block header">
+      <input class="search" type="search" placeholder="Пошук по сайту" aria-label="Пошук">
+      <span class="num">1</span>
+    </header>
+
+    <nav class="col col-2">
+      <span class="num">2</span>
+      <ul>
+        <li><a href="#">Головна</a></li>
+        <li><a href="#">Класи</a></li>
+        <li><a href="#">Кубики</a></li>
+        <li><a href="#">Довідник</a></li>
+      </ul>
+    </nav>
+    <aside class="col col-3">
+      <span class="num">3</span>
+      <p>Новини таверни: оновлені правила 2024 року вже в довіднику.</p>
+    </aside>
+    <main class="col col-4">
+      <span class="num">4</span>
+      <h1>Основний вміст</h1>
+      <p>Гумова блокова верстка: плаваючі блоки мають ширину у відсотках,
+        тому всі чотири колонки пропорційно змінюються разом із вікном.</p>
+    </main>
+    <aside class="col col-5">
+      <span class="num">5</span>
+      <p>Порада дня: перевага — кидайте два d20 і беріть більший результат.</p>
+    </aside>
+
+    <footer class="block footer"><span class="num">6</span></footer>
+  </div>
+</body>
+</html>
+</script>
+          </article>
+
+          <article class="panel output" id="lab3-flex-look">
+            <span class="label">ЛР №3 · Завдання №3 · Варіант 5</span>
+            <h2>Зовнішній вигляд сторінки</h2>
+            <p><a href="lab3/flexbox.html" target="_blank">Відкрити сторінку</a></p>
+            <div class="shots-row">
+              <figure class="shot shot--wide"><a href="images/screens/lab3-flexbox.png" target="_blank"><img src="images/screens/lab3-flexbox.png" alt="Сторінка на flexbox, десктоп" loading="lazy" width="1280" height="1160"></a><figcaption>Рис. 3.13 — Десктоп (1280px)</figcaption></figure>
+              <figure class="shot"><a href="images/screens/lab3-flexbox-mobile.png" target="_blank"><img src="images/screens/lab3-flexbox-mobile.png" alt="Сторінка на flexbox, смартфон" loading="lazy" width="390" height="2420"></a><figcaption>Рис. 3.14 — Смартфон (390px)</figcaption></figure>
+            </div>
+          </article>
+
+          <article class="panel output" id="lab3-flex-html">
+            <span class="label">ЛР №3 · Завдання №3 · Варіант 5</span>
+            <h2>HTML-код сторінки</h2>
+<script type="text/plain" data-code="html">
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР №3 · Завдання 3 · Сторінка на FLEXBOX (варіант 5)</title>
+  <link rel="stylesheet" href="flexbox.css">
+</head>
+<body>
+  <div class="page">
+
+    <!-- Блок 1: технології -->
+    <section class="skills" aria-labelledby="skills-title">
+      <h2 class="bar-title" id="skills-title">Що ви опануєте?</h2>
+      <ul class="skills__list">
+        <li class="skill"><span class="skill__icon skill__icon--html">5</span>HTML / CSS</li>
+        <li class="skill"><span class="skill__icon skill__icon--js">JS</span>JavaScript</li>
+        <li class="skill"><span class="skill__icon skill__icon--react">⚛</span>React</li>
+        <li class="skill"><span class="skill__icon skill__icon--redux">R</span>Redux</li>
+        <li class="skill"><span class="skill__icon skill__icon--ts">TS</span>TypeScript</li>
+        <li class="skill"><span class="skill__icon skill__icon--ng">A</span>Angular</li>
+        <li class="skill"><span class="skill__icon skill__icon--git">git</span>Git</li>
+        <li class="skill"><span class="skill__icon skill__icon--gh">GH</span>GitHub</li>
+      </ul>
+    </section>
+
+    <!-- Блок 2: гарантія працевлаштування -->
+    <section class="guarantee" aria-labelledby="guarantee-title">
+      <div class="guarantee__photo">
+        <img src="img/mentor.svg" alt="Наставниця курсу" width="300" height="340">
+      </div>
+      <div class="guarantee__body">
+        <h2 id="guarantee-title">Ми гарантуємо нашим випускникам працевлаштування
+          <span>в незалежності від віку</span></h2>
+        <ul class="checks">
+          <li>
+            <h3>Навіть у зрілому віці</h3>
+            <p>В Україні поширений міф про те, що тільки молоді люди можуть освоїти IT-напрямок. Але максимальний вік нашого студента доходить до 63 років.</p>
+          </li>
+          <li>
+            <h3>Навіть без профільної освіти та навичок</h3>
+            <p>70% наших випускників вже мають освіту, не пов’язану з програмуванням.</p>
+          </li>
+          <li>
+            <h3>Навіть без знання англійської</h3>
+            <p>Адже в нашому курсі вже включене вивчення англійської мови.</p>
+          </li>
+          <li>
+            <h3>Навіть без знань програмування</h3>
+            <p>Більшість наших студентів не знайомі з програмуванням та починають свій шлях з нуля.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Блок 3: курс -->
+    <section class="course" aria-labelledby="course-title">
+      <p class="course__eyebrow">Курс програмування</p>
+      <h2 class="course__title" id="course-title">Java з працевлаштуванням:</h2>
+      <div class="course__row">
+        <div class="course__photo">
+          <img src="img/mentor.svg" alt="Наставниця курсу" width="300" height="340">
+        </div>
+        <ul class="course__list">
+          <li>
+            <h3>Стажування в IT-компанії</h3>
+            <p>Покажи себе на курсі, і ще до закінчення навчання ми відправимо тебе на стажування в IT-компанію.</p>
+          </li>
+          <li>
+            <h3>Три випускних проєкти</h3>
+            <p>Наприкінці курсу ти матимеш три проєкти, з якими легко працевлаштуєшся.</p>
+          </li>
+          <li>
+            <h3>Інтенсивність</h3>
+            <p>На відміну від інших, наші студенти вчаться 6 разів на тиждень упродовж усього терміну. Саме тому вони легко працевлаштовуються.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Підвал -->
+    <footer class="footer">
+      <p class="footer__copy">© 2021</p>
+      <ul class="footer__social" aria-label="Соціальні мережі">
+        <li><a href="#" aria-label="Facebook">f</a></li>
+        <li><a href="#" aria-label="LinkedIn">in</a></li>
+        <li><a href="#" aria-label="YouTube">▶</a></li>
+        <li><a href="#" aria-label="Telegram">✈</a></li>
+        <li><a href="#" aria-label="Instagram">◎</a></li>
+      </ul>
+    </footer>
+
+  </div>
+</body>
+</html>
+</script>
+          </article>
+
+          <article class="panel output" id="lab3-flex-css">
+            <span class="label">ЛР №3 · Завдання №3 · Варіант 5</span>
+            <h2>CSS-код сторінки</h2>
+<script type="text/plain" data-code="css">
+/* =====================================================================
+   ЛР №3 · Завдання №3 · Варіант 5 — верстка засобами FLEXBOX
+   ===================================================================== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+  color: #222;
+  background: #fff;
+}
+
+h2, h3, p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+
+.page {
+  width: min(100% - 2rem, 75rem);
+  margin: 1.5rem auto;
+}
+
+/* ---------- 1. Що ви опануєте ---------- */
+.bar-title {
+  padding: 0.8rem 1rem;
+  font-size: clamp(1.1rem, 1vw + 0.8rem, 1.6rem);
+  text-align: center;
+  text-transform: uppercase;
+  color: #fff;
+  background: #2d2d2d;
+}
+
+.skills__list {
+  display: flex;                 /* картки в один ряд */
+  flex-wrap: wrap;               /* і перенос на вужчих екранах */
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.skill {
+  display: flex;                 /* іконка над підписом */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex: 1 1 7.5rem;              /* базова ширина, ростуть і стискаються */
+  max-width: 9rem;
+  padding: 1rem 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  color: #fff;
+  background: #2d2d2d;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.skill:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 0.3);
+}
+
+.skill__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fff;
+  background: #000;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.45rem #111, inset 0 0 0 0.75rem var(--c, #444);
+}
+
+.skill__icon--html  { --c: #e44d26; }
+.skill__icon--js    { --c: #f7df1e; color: #f7df1e; }
+.skill__icon--react { --c: #61dafb; color: #61dafb; font-size: 2rem; }
+.skill__icon--redux { --c: #764abc; color: #b18cf0; }
+.skill__icon--ts    { --c: #3178c6; }
+.skill__icon--ng    { --c: #dd0031; }
+.skill__icon--git   { --c: #f05032; font-size: 1.1rem; }
+.skill__icon--gh    { --c: #fff; }
+
+/* ---------- 2. Гарантія ---------- */
+.guarantee {
+  display: flex;                 /* фото ліворуч, текст праворуч */
+  align-items: center;
+  gap: 2rem;
+  margin-top: 1rem;
+  padding: 1.5rem 2rem 0;
+  color: #fff;
+  background: #2b2b2b;
+}
+
+.guarantee__photo {
+  flex: 0 0 30%;
+  align-self: flex-end;
+}
+
+.guarantee__body { flex: 1; padding-bottom: 1.5rem; }
+
+.guarantee h2 {
+  font-size: clamp(1rem, 0.8vw + 0.8rem, 1.35rem);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.guarantee h2 span {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 1.3em;
+  color: #3f9cff;
+}
+
+.checks {
+  display: flex;                 /* сітка 2 × 2 */
+  flex-wrap: wrap;
+  gap: 1.5rem 2rem;
+  margin-top: 1.5rem;
+}
+
+.checks li {
+  position: relative;
+  flex: 1 1 calc(50% - 1rem);
+  padding-left: 2.2rem;
+}
+
+.checks li::before {
+  content: "✔";
+  position: absolute;
+  top: -0.2rem;
+  left: 0;
+  font-size: 1.5rem;
+  color: #6abf4b;
+}
+
+.checks h3 {
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #ff9a3c;
+}
+
+.checks p { font-size: 0.85rem; line-height: 1.5; }
+
+/* ---------- 3. Курс ---------- */
+.course {
+  position: relative;
+  margin-top: 1.5rem;
+  overflow: hidden;
+}
+
+.course::after {                 /* великий напівпрозорий напис на фоні */
+  content: "JAVA";
+  position: absolute;
+  top: 0.5rem;
+  right: 0;
+  z-index: -1;
+  font-size: clamp(4rem, 10vw, 8rem);
+  font-weight: 900;
+  line-height: 1;
+  color: #e9f1fb;
+}
+
+.course__eyebrow {
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  color: #ff9a3c;
+}
+
+.course__title {
+  font-size: clamp(1.3rem, 1.5vw + 0.9rem, 2rem);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.course__row {
+  display: flex;                 /* фото та список поруч */
+  align-items: center;
+  gap: 3rem;
+  margin-top: 1.5rem;
+}
+
+.course__photo { flex: 0 0 30%; }
+
+.course__list {
+  display: flex;                 /* пункти списку в колонку */
+  flex-direction: column;
+  gap: 1.5rem;
+  flex: 1;
+}
+
+.course__list li { position: relative; padding-left: 1.6rem; }
+
+.course__list li::before {
+  content: "";
+  position: absolute;
+  top: 0.25rem;
+  left: 0;
+  width: 0.7rem;
+  height: 0.7rem;
+  background: #ff9a3c;
+  border: 2px solid #333;
+  border-radius: 50%;
+}
+
+.course__list h3 { font-size: 0.95rem; text-transform: uppercase; }
+.course__list p { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.55; color: #666; text-align: justify; }
+
+/* ---------- Підвал ---------- */
+.footer {
+  display: flex;                 /* копірайт ліворуч, іконки праворуч */
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.footer__copy {
+  flex: 1;
+  padding: 0.6rem 1rem;
+  font-size: 0.8rem;
+  color: #fff;
+  background: #000;
+}
+
+.footer__social { display: flex; gap: 0.6rem; }
+
+.footer__social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  background: #000;
+  transition: background-color 0.2s;
+}
+
+.footer__social a:hover { background: #ff9a3c; }
+
+/* ---------- Адаптивність ---------- */
+@media (max-width: 900px) {
+  .skill { max-width: none; flex-basis: calc(25% - 1rem); }
+  .guarantee, .course__row { flex-direction: column; }
+  .guarantee__photo, .course__photo { flex-basis: auto; width: min(60%, 16rem); align-self: center; }
+}
+
+@media (max-width: 560px) {
+  .skill { flex-basis: calc(50% - 0.5rem); }
+  .guarantee { padding: 1rem; }
+  .checks li { flex-basis: 100%; }
+  .course__list p { text-align: left; }
+  .footer { flex-direction: column; align-items: stretch; }
+  .footer__social { justify-content: center; }
+}
+</script>
           </article>
 
           <article class="panel output" id="lab3-adaptive">
@@ -1101,6 +1924,14 @@
               <code>vw</code>, <code>vh</code>. Файли проєкту розкладено за призначенням: HTML, стилі, скрипти, зображення.
               Розглянуто фіксований, гумовий, еластичний, адаптивний і комбінований типи макетів.
             </p>
+            <p>
+              У завданні №2 одну схему (варіанти 5 і 6) зверстано чотирма способами. Таблична верстка проста, але
+              змішує структуру з оформленням і погано адаптується; блокова на <code>float</code> гнучкіша, проте
+              потребує скасування обтікання та точного підрахунку ширин. Фіксовані макети на вузькому вікні
+              обрізаються, гумові — пропорційно стискаються. У завданні №3 сторінку за варіантом 5 зверстано на
+              flexbox: ряди з переносом, фіксовані та гнучкі колонки, вирівнювання по осях і перебудова в колонку
+              медіа-запитами — без жодного <code>float</code> і з меншою кількістю коду.
+            </p>
           </article>
         </div>
       </div>
@@ -1113,8 +1944,15 @@
       <div class="lab-layout">
         <nav class="lab-menu" aria-label="Розділи ЛР №4">
           <button type="button" data-panel="lab4-tema">Тема, мета, місце розташування сайту, звіту</button>
-          <button type="button" data-panel="lab4-tasks">ЗАВДАННЯ №1 – №9</button>
-          <button type="button" data-panel="lab4-task10">ЗАВДАННЯ №10<br>Вікно авторизації</button>
+          <button type="button" data-panel="lab4-task1">ЗАВДАННЯ №1 №2</button>
+          <button type="button" data-panel="lab4-task3">ЗАВДАННЯ №3</button>
+          <button type="button" data-panel="lab4-task4">ЗАВДАННЯ №4</button>
+          <button type="button" data-panel="lab4-task5">ЗАВДАННЯ №5</button>
+          <button type="button" data-panel="lab4-task6">ЗАВДАННЯ №6</button>
+          <button type="button" data-panel="lab4-task7">ЗАВДАННЯ №7</button>
+          <button type="button" data-panel="lab4-task8">ЗАВДАННЯ №8</button>
+          <button type="button" data-panel="lab4-task9">ЗАВДАННЯ №9</button>
+          <button type="button" data-panel="lab4-task10">ЗАВДАННЯ №10</button>
           <button type="button" data-panel="lab4-conclusions">ВИСНОВКИ</button>
         </nav>
 
@@ -1127,21 +1965,480 @@
               <li><b>Мета:</b> набути практичних навичок роботи з конструкціями мови JS, масивами та функціями у js-сценаріях.</li>
             </ul>
             <h3>Посилання</h3>
-            <div class="links" data-links></div>
+            <div class="links" data-links="with-tasks"></div>
             <div class="callout">
-              <strong>WEB-застосунок із завданнями</strong>
-              Репозиторій <code>LR_ІО-45_Karpets</code> із файлами <code>js/lesson-4.js</code> та <code>js/lesson-5.js</code> ще не створено — посилання буде додано разом із завданнями №1–№9.
+              <strong>Варіант</strong>
+              Номер у списку групи непарний, тож завдання №1–№6 та №8 виконано за умовами для непарних номерів,
+              а №7 і №9 — за варіантом 5. Код — у файлі <code>js/lesson-4.js</code> репозиторію <code>LR_IO-45_Karpets</code>;
+              умову кожного завдання записано коментарем перед розв’язком. На сторінці кожне завдання запускається
+              кнопкою «Запустити», а вивід Console дублюється в панель праворуч (на скриншотах).
             </div>
           </article>
 
-          <article class="panel output" id="lab4-tasks">
+          <article class="panel output" id="lab4-task1">
             <span class="label">ЛР №4</span>
-            <h2>Завдання №1 – №9</h2>
-            <div class="callout callout--todo">
-              <strong>Потрібен номер у списку групи</strong>
-              Непарні й парні номери отримують різні умови завдань №1–№6 і №8, а завдання №7 і №9 залежать від останньої
-              цифри номера. Після визначення номера тут буде умова кожного завдання, код і скриншот вкладки Console.
-            </div>
+            <h2>Завдання №1 і №2</h2>
+            <h3>Завдання №1. Додатнє, від’ємне чи нуль (prompt, alert)</h3>
+<script type="text/plain" data-code="js">
+/* ЗАВДАННЯ 1
+   Збережіть введене значення (використати метод prompt()) у змінну value.
+   Вивести це значення у Console, використовуючи шаблонний рядок.
+   Перевірити: введене значення від'ємне? Додатнє? Дорівнює нулю?
+   Відповідь вивести за допомогою alert().
+   Наприклад: при введенні 80 виведе «Число додатнє».
+   Підказка: при введенні значень не забудьте зробити ряд перевірок. */
+function task1() {
+  const value = prompt('Введіть число:');
+  console.log(`Введене значення: ${value}`);
+
+  if (value === null) {
+    alert('Введення скасовано');
+    return;
+  }
+
+  const normalized = value.trim().replace(',', '.');
+  if (normalized === '') {
+    alert('Ви нічого не ввели');
+    return;
+  }
+
+  const number = Number(normalized);
+  if (Number.isNaN(number)) {
+    alert(`«${value}» — це не число`);
+    return;
+  }
+
+  if (number > 0) {
+    alert('Число додатнє');
+  } else if (number < 0) {
+    alert('Число від’ємне');
+  } else {
+    alert('Число дорівнює нулю');
+  }
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr4-1.png" target="_blank"><img src="images/screens/lr4-1.png" alt="Результат завдання 1" loading="lazy" width="1280" height="560"></a><figcaption>Рис. 4.1 — Введено −17 → alert «Число від’ємне»</figcaption></figure>
+            <h3>Завдання №2. Пора року через switch-case</h3>
+<script type="text/plain" data-code="js">
+/* ЗАВДАННЯ 2
+   Змінна number може набувати 4 значення: '1', '2', '3' або '4'
+   (запитуй це значення у користувача через prompt).
+   Якщо вона має значення '1', то у змінну result запишіть 'зима',
+   якщо має значення '2' — 'весна' і так далі.
+   Розв'яжіть завдання через switch-case.
+   Не забудьте про дефолтне значення, на випадок, якщо користувач введе в prompt щось інше.
+   Значення змінної result виведіть в консоль. */
+function task2() {
+  const number = prompt('Введіть номер пори року (1, 2, 3 або 4):');
+  let result;
+
+  switch (number?.trim()) {
+    case '1':
+      result = 'зима';
+      break;
+    case '2':
+      result = 'весна';
+      break;
+    case '3':
+      result = 'літо';
+      break;
+    case '4':
+      result = 'осінь';
+      break;
+    default:
+      result = 'невідоме значення — потрібно ввести 1, 2, 3 або 4';
+  }
+
+  console.log(`result: ${result}`);
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr4-2.png" target="_blank"><img src="images/screens/lr4-2.png" alt="Результат завдання 2" loading="lazy" width="1280" height="520"></a><figcaption>Рис. 4.2 — Введено 3 → result: літо</figcaption></figure>
+          </article>
+
+          <article class="panel output" id="lab4-task3">
+            <span class="label">ЛР №4</span>
+            <h2>Завдання №3. Вхід Admin / User</h2>
+<script type="text/plain" data-code="js">
+/* ЗАВДАННЯ 3
+   Є Admin та User, з відповідними паролями (об'явити, проініціалізувати).
+   Написати програмний код, який запитуватиме у користувача логін (використати prompt)
+   і виводить результат в консоль браузера, використовуючи шаблонний рядок.
+   Після цього додайте перевірку введеного користувачем значення:
+   — якщо відвідувач вводить "Admin", то prompt запитує пароль.
+     У випадку вдалої ідентифікації в alert вивести «Hello, Admin»;
+   — якщо нічого не ввели або натиснули Cancel, то вивести в alert рядок "Cancelled";
+   — в іншому випадку вивести в alert рядок "I don't know you".
+   Те саме виконати з User. */
+const ACCOUNTS = {
+  Admin: 'Adm1nPass',
+  User: 'Us3rPass',
+};
+
+function task3() {
+  const login = prompt('Введіть логін (Admin або User):');
+  console.log(`Введений логін: ${login}`);
+
+  if (login === null || login.trim() === '') {
+    alert('Cancelled');
+    return;
+  }
+
+  const name = login.trim();
+  if (!Object.hasOwn(ACCOUNTS, name)) {
+    alert("I don't know you");
+    return;
+  }
+
+  const password = prompt(`Введіть пароль для ${name}:`);
+  if (password === null || password === '') {
+    alert('Cancelled');
+    return;
+  }
+
+  if (password === ACCOUNTS[name]) {
+    alert(`Hello, ${name}`);
+  } else {
+    alert('Wrong password');
+  }
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr4-3.png" target="_blank"><img src="images/screens/lr4-3.png" alt="Результат завдання 3" loading="lazy" width="1280" height="560"></a><figcaption>Рис. 4.3 — Логін Admin і правильний пароль → «Hello, Admin»</figcaption></figure>
+          </article>
+
+          <article class="panel output" id="lab4-task4">
+            <span class="label">ЛР №4</span>
+            <h2>Завдання №4. Функція makeTransaction</h2>
+<script type="text/plain" data-code="js">
+/* ЗАВДАННЯ 4
+   Станція з продажу ремонтних дроїдів.
+   Оголоси функцію makeTransaction, яка очікує два параметри:
+   • quantity — кількість замовлених дроїдів;
+   • pricePerDroid — вартість одного дроїда.
+   Функція повертає рядок: "You ordered <quantity> droids worth <totalPrice> credits!",
+   де <totalPrice> — загальна вартість замовлення. */
+function makeTransaction(quantity, pricePerDroid) {
+  const totalPrice = quantity * pricePerDroid;
+  return `You ordered ${quantity} droids worth ${totalPrice} credits!`;
+}
+
+function task4() {
+  console.log(makeTransaction(5, 3000));
+  console.log(makeTransaction(3, 1000));
+  console.log(makeTransaction(10, 500));
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr4-4.png" target="_blank"><img src="images/screens/lr4-4.png" alt="Результат завдання 4" loading="lazy" width="1280" height="520"></a><figcaption>Рис. 4.4 — Результат виконання</figcaption></figure>
+          </article>
+
+          <article class="panel output" id="lab4-task5">
+            <span class="label">ЛР №4</span>
+            <h2>Завдання №5. Функція checkForSpam</h2>
+<script type="text/plain" data-code="js">
+/* ЗАВДАННЯ 5
+   Функція checkForSpam(message) приймає рядок (параметр message), перевіряє його
+   на вміст заборонених слів spam і sale, і повертає результат перевірки.
+   Слова в рядку можуть бути в довільному регістрі, наприклад SPAM або sAlE.
+   • Якщо знайдено заборонене слово (spam або sale), функція повертає true.
+   • Якщо в рядку відсутні заборонені слова, функція повертає false. */
+function checkForSpam(message) {
+  const normalized = message.toLowerCase();
+  return normalized.includes('spam') || normalized.includes('sale');
+}
+
+function task5() {
+  const messages = [
+    'Latest technology news',
+    'JavaScript weekly newsletter',
+    'Get best sale offers now!',
+    'Amazing SalE, only tonight!',
+    'Trust me, this is not a spam message',
+    '[SPAM] How to earn fast money?',
+  ];
+  messages.forEach((message) => console.log(`${checkForSpam(message)} ← "${message}"`));
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr4-5.png" target="_blank"><img src="images/screens/lr4-5.png" alt="Результат завдання 5" loading="lazy" width="1280" height="600"></a><figcaption>Рис. 4.5 — Перевірка шести повідомлень</figcaption></figure>
+          </article>
+
+          <article class="panel output" id="lab4-task6">
+            <span class="label">ЛР №4</span>
+            <h2>Завдання №6. Функція filterArray</h2>
+<script type="text/plain" data-code="js">
+/* ЗАВДАННЯ 6
+   Напиши функцію filterArray(numbers, value), яка приймає масив чисел (numbers)
+   та значення (value) як параметри. Функція повинна повертати новий масив лише тих
+   чисел із масиву numbers, які більші за значення value.
+   Усередині функції:
+   • створи порожній масив, у який будеш додавати підходящі числа;
+   • використай цикл для ітерації кожного елемента масиву numbers;
+   • використовуй умовний оператор if усередині циклу для перевірки кожного елемента
+     й додавання до свого масиву.
+   Поверни свій новий масив з підходящими числами як результат. */
+function filterArray(numbers, value) {
+  const filtered = [];
+
+  for (let i = 0; i < numbers.length; i += 1) {
+    if (numbers[i] > value) {
+      filtered.push(numbers[i]);
+    }
+  }
+
+  return filtered;
+}
+
+function task6() {
+  console.log(filterArray([1, 2, 3, 4, 5], 3));
+  console.log(filterArray([1, 2, 3, 4, 5], 4));
+  console.log(filterArray([1, 2, 3, 4, 5], 5));
+  console.log(filterArray([12, 24, 8, 41, 76], 38));
+  console.log(filterArray([12, 24, 8, 41, 76], 20));
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr4-6.png" target="_blank"><img src="images/screens/lr4-6.png" alt="Результат завдання 6" loading="lazy" width="1280" height="600"></a><figcaption>Рис. 4.6 — Результат виконання</figcaption></figure>
+          </article>
+
+          <article class="panel output" id="lab4-task7">
+            <span class="label">ЛР №4 · Варіант 5</span>
+            <h2>Завдання №7. Мінімум і максимум за номерами, сортування вибором</h2>
+<script type="text/plain" data-code="js">
+/* ЗАВДАННЯ 7 (варіант 5)
+   1. Створити одновимірний масив, кількість елементів якого задана користувачем.
+      Визначити максимальне та мінімальне значення серед елементів із парними
+      та непарними номерами. Застосувати функції.
+   2. Упорядкувати масив у порядку зменшення методом вибору.
+      Надрукувати вхідний та вихідний масив. Застосувати функції.
+   Номер елемента = індекс + 1 (перший елемент має номер 1). */
+const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+// Запитує кількість елементів, доки не буде введено ціле число від 1 до 30
+function readArrayLength() {
+  while (true) {
+    const answer = prompt('Кількість елементів масиву (1–30):');
+    if (answer === null) return null;
+    const length = Number(answer.trim());
+    if (Number.isInteger(length) && length >= 1 && length <= 30) return length;
+    alert('Потрібне ціле число від 1 до 30');
+  }
+}
+
+function createRandomArray(length, min = -50, max = 50) {
+  return Array.from({ length }, () => randomInt(min, max));
+}
+
+function findMinMaxByNumber(array) {
+  const result = {
+    even: { min: Infinity, max: -Infinity },
+    odd: { min: Infinity, max: -Infinity },
+  };
+
+  array.forEach((value, index) => {
+    const group = (index + 1) % 2 === 0 ? result.even : result.odd;
+    group.min = Math.min(group.min, value);
+    group.max = Math.max(group.max, value);
+  });
+
+  return result;
+}
+
+// Сортування вибором за спаданням: шукаємо найбільший елемент і ставимо його на місце i
+function selectionSortDesc(array) {
+  const sorted = [...array];
+
+  for (let i = 0; i < sorted.length - 1; i += 1) {
+    let maxIndex = i;
+    for (let j = i + 1; j < sorted.length; j += 1) {
+      if (sorted[j] > sorted[maxIndex]) maxIndex = j;
+    }
+    if (maxIndex !== i) {
+      [sorted[i], sorted[maxIndex]] = [sorted[maxIndex], sorted[i]];
+    }
+  }
+
+  return sorted;
+}
+
+const describeGroup = ({ min, max }) => (min === Infinity ? 'елементів немає' : `max = ${max}, min = ${min}`);
+
+function task7() {
+  const length = readArrayLength();
+  if (length === null) {
+    console.log('Введення скасовано');
+    return;
+  }
+
+  const array = createRandomArray(length);
+  const { even, odd } = findMinMaxByNumber(array);
+
+  console.log('Вхідний масив:', array);
+  console.log(`Елементи з парними номерами: ${describeGroup(even)}`);
+  console.log(`Елементи з непарними номерами: ${describeGroup(odd)}`);
+  console.log('Вихідний масив (метод вибору, за спаданням):', selectionSortDesc(array));
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr4-7.png" target="_blank"><img src="images/screens/lr4-7.png" alt="Результат завдання 7" loading="lazy" width="1280" height="600"></a><figcaption>Рис. 4.7 — Масив із 8 елементів: мін/макс за парними й непарними номерами та сортування за спаданням</figcaption></figure>
+          </article>
+
+          <article class="panel output" id="lab4-task8">
+            <span class="label">ЛР №4</span>
+            <h2>Завдання №8. Двовимірний масив</h2>
+<script type="text/plain" data-code="js">
+/* ЗАВДАННЯ 8
+   Є двовимірний масив додатніх і від'ємних чисел
+   (об'явити, проініціалізувати генератором випадкових чисел). Вивести у Console браузера.
+   Створити два масиви: масив додатніх чисел і масив від'ємних чисел.
+   Третій елемент у додатньому масиві заміни на від'ємне значення,
+   яке буде введено за допомогою prompt.
+   Вивести у Console браузера. */
+function createMatrix(rows, cols, min, max) {
+  return Array.from({ length: rows }, () => Array.from({ length: cols }, () => randomInt(min, max)));
+}
+
+function readNegativeNumber() {
+  while (true) {
+    const answer = prompt('Введіть від’ємне число для заміни 3-го елемента:');
+    if (answer === null) return null;
+    const number = Number(answer.trim().replace(',', '.'));
+    if (answer.trim() !== '' && number < 0) return number;
+    alert('Потрібне саме від’ємне число');
+  }
+}
+
+function task8() {
+  const matrix = createMatrix(4, 5, -20, 20);
+  console.log('Двовимірний масив:');
+  console.table(matrix);
+
+  const numbers = matrix.flat();
+  const positives = numbers.filter((n) => n > 0);
+  const negatives = numbers.filter((n) => n < 0);
+
+  console.log('Масив додатніх чисел:', positives);
+  console.log('Масив від’ємних чисел:', negatives);
+
+  if (positives.length < 3) {
+    console.log('У масиві менше трьох додатніх чисел — замінювати нічого');
+    return;
+  }
+
+  const replacement = readNegativeNumber();
+  if (replacement === null) {
+    console.log('Заміну скасовано');
+    return;
+  }
+
+  positives[2] = replacement;
+  console.log('Додатній масив після заміни 3-го елемента:', positives);
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr4-8.png" target="_blank"><img src="images/screens/lr4-8.png" alt="Результат завдання 8" loading="lazy" width="1280" height="760"></a><figcaption>Рис. 4.8 — Матриця 4×5, масиви додатніх і від’ємних чисел, заміна 3-го елемента на −42</figcaption></figure>
+          </article>
+
+          <article class="panel output" id="lab4-task9">
+            <span class="label">ЛР №4 · Варіант 5</span>
+            <h2>Завдання №9. Слайд-шоу</h2>
+            <p>Перегляд зображень за таймером. Налаштування: інтервал між переключеннями (0,5–10 с), розмір зображення (повзунок 30–100%), циклічність (прапорець; без нього показ зупиняється на останньому слайді). Є кнопки «◀ / Старт–Пауза / ▶» та точки для переходу до конкретного слайда.</p>
+<script type="text/plain" data-code="js">
+/* ЗАВДАННЯ 9 (варіант 5) — Слайд-шоу
+   Реалізувати можливість перегляду зображень за таймером, врахувати можливість
+   налаштування розміру зображень, циклічність перегляду, а також часу між переключеннями. */
+const SLIDES = [
+  { src: 'images/slides/fighter.svg', caption: 'Воїн', color: '#9b2c2c' },
+  { src: 'images/slides/wizard.svg', caption: 'Чарівник', color: '#3d4aa8' },
+  { src: 'images/slides/rogue.svg', caption: 'Пройдисвіт', color: '#2f4f4f' },
+  { src: 'images/slides/cleric.svg', caption: 'Жрець', color: '#a87a1d' },
+  { src: 'images/slides/ranger.svg', caption: 'Слідопит', color: '#2f6b3f' },
+  { src: 'images/slides/warlock.svg', caption: 'Чорнокнижник', color: '#5a2a6e' },
+];
+
+function initSlideshow(root) {
+  root.innerHTML = `
+    <div class="slideshow">
+      <figure class="slideshow__stage">
+        <img class="slideshow__img" src="" alt="">
+        <figcaption class="slideshow__caption"></figcaption>
+      </figure>
+      <div class="slideshow__dots"></div>
+      <div class="slideshow__controls">
+        <button type="button" data-action="prev" aria-label="Попередній слайд">◀</button>
+        <button type="button" data-action="toggle">Старт</button>
+        <button type="button" data-action="next" aria-label="Наступний слайд">▶</button>
+        <label>Інтервал, с <input type="number" data-option="interval" min="0.5" max="10" step="0.5" value="2"></label>
+        <label>Розмір <input type="range" data-option="size" min="30" max="100" value="70"></label>
+        <label><input type="checkbox" data-option="loop" checked> Циклічно</label>
+      </div>
+    </div>`;
+
+  const stage = root.querySelector('.slideshow__stage');
+  const img = root.querySelector('.slideshow__img');
+  const caption = root.querySelector('.slideshow__caption');
+  const dots = root.querySelector('.slideshow__dots');
+  const toggleBtn = root.querySelector('[data-action="toggle"]');
+  const intervalInput = root.querySelector('[data-option="interval"]');
+  const sizeInput = root.querySelector('[data-option="size"]');
+  const loopInput = root.querySelector('[data-option="loop"]');
+
+  let index = 0;
+  let timer = null;
+
+  dots.innerHTML = SLIDES.map((_, i) => `<button type="button" data-slide="${i}" aria-label="Слайд ${i + 1}"></button>`).join('');
+
+  const show = (i) => {
+    index = i;
+    const { src, caption: text, color } = SLIDES[index];
+    img.src = src;
+    img.alt = text;
+    caption.textContent = `${index + 1} / ${SLIDES.length} — ${text}`;
+    stage.style.background = `radial-gradient(circle at 50% 40%, ${color}, #15110d)`;
+    dots.querySelectorAll('button').forEach((dot, n) => dot.classList.toggle('is-active', n === index));
+  };
+
+  const stop = () => {
+    clearInterval(timer);
+    timer = null;
+    toggleBtn.textContent = 'Старт';
+  };
+
+  const next = () => {
+    const isLast = index === SLIDES.length - 1;
+    if (isLast && !loopInput.checked) {
+      stop();
+      console.log('Показ завершено: циклічність вимкнено');
+      return;
+    }
+    show((index + 1) % SLIDES.length);
+    console.log(`Слайд ${index + 1}/${SLIDES.length}: ${SLIDES[index].caption}`);
+  };
+
+  const play = () => {
+    stop();
+    const seconds = Math.min(10, Math.max(0.5, Number(intervalInput.value) || 2));
+    timer = setInterval(next, seconds * 1000);
+    toggleBtn.textContent = 'Пауза';
+    console.log(`Показ запущено: інтервал ${seconds} с, циклічно — ${loopInput.checked ? 'так' : 'ні'}`);
+  };
+
+  root.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button.dataset.slide) show(Number(button.dataset.slide));
+    if (button.dataset.action === 'prev') show((index - 1 + SLIDES.length) % SLIDES.length);
+    if (button.dataset.action === 'next') show((index + 1) % SLIDES.length);
+    if (button.dataset.action === 'toggle') {
+      if (timer) stop();
+      else play();
+    }
+  });
+
+  intervalInput.addEventListener('change', () => { if (timer) play(); });
+  sizeInput.addEventListener('input', () => { img.style.width = `${sizeInput.value}%`; });
+
+  img.style.width = `${sizeInput.value}%`;
+  show(0);
+
+  return { play, stop };
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr4-9.png" target="_blank"><img src="images/screens/lr4-9.png" alt="Слайд-шоу" loading="lazy" width="1280" height="820"></a><figcaption>Рис. 4.9 — Слайд-шоу після запуску: слайди перемикаються кожні 2 секунди</figcaption></figure>
           </article>
 
           <article class="panel output" id="lab4-task10">
@@ -1155,7 +2452,7 @@
             </p>
             <figure class="shot">
               <a href="images/screens/auth.png" target="_blank"><img src="images/screens/auth.png" alt="Вікно авторизації" loading="lazy" width="1280" height="820"></a>
-              <figcaption>Рис. 4.1 — Вікно авторизації</figcaption>
+              <figcaption>Рис. 4.10 — Вікно авторизації</figcaption>
             </figure>
             <h3>Правила валідації</h3>
             <script type="text/plain" data-code="js">
@@ -1234,12 +2531,23 @@
             <span class="label">ЛР №4</span>
             <h2>Висновки</h2>
             <p>
-              У WEB-застосунку реалізовано вікно авторизації з перевіркою даних (завдання №10): обов’язкові поля, формат
-              електронної пошти й імені (регулярні вирази), довжина та склад пароля, збіг паролів, згода з правилами.
-              Використано змінні <code>const</code>/<code>let</code>, шаблонні рядки, умовні оператори, стрілочні функції,
-              масиви та методи <code>map</code>, <code>find</code>, <code>every</code>, <code>some</code>.
+              Створено окремий WEB-застосунок із завданнями, де JavaScript підключено зовнішніми файлами через тег
+              <code>&lt;script&gt;</code>, а умови записано коментарями. У завданнях №1–№3 опрацьовано введення через
+              <code>prompt()</code>, вивід через <code>alert()</code> та <code>console.log()</code> із шаблонними рядками,
+              перевірку скасування й порожнього введення, умовні оператори <code>if…else</code> і <code>switch-case</code>.
             </p>
-            <p>Висновки щодо завдань №1–№9 буде доповнено після їх виконання.</p>
+            <p>
+              У завданнях №4–№6 написано функції з параметрами та <code>return</code> (<code>makeTransaction</code>,
+              <code>checkForSpam</code>, <code>filterArray</code>), використано методи рядків і цикл <code>for</code>.
+              У завданні №7 (варіант 5) знайдено мінімум і максимум серед елементів із парними та непарними номерами і
+              реалізовано сортування вибором; у завданні №8 — двовимірний масив, <code>flat()</code>, <code>filter()</code>
+              і заміна елемента. Завдання №9 — слайд-шоу на <code>setInterval</code> з налаштуванням інтервалу, розміру й
+              циклічності.
+            </p>
+            <p>
+              У власному WEB-застосунку реалізовано вікно авторизації з перевіркою даних (завдання №10): обов’язкові поля,
+              формат електронної пошти й імені (регулярні вирази), довжина та склад пароля, збіг паролів, згода з правилами.
+            </p>
           </article>
         </div>
       </div>
@@ -1252,9 +2560,16 @@
       <div class="lab-layout">
         <nav class="lab-menu" aria-label="Розділи ЛР №5">
           <button type="button" data-panel="lab5-tema">Тема. Мета. Місце розташування сайтів, звіту</button>
-          <button type="button" data-panel="lab5-app">Застосування у власному WEB-застосунку</button>
-          <button type="button" data-panel="lab5-task1">ЗАВДАННЯ 1 (1.1 – 1.8)</button>
-          <button type="button" data-panel="lab5-task2">ЗАВДАННЯ № 2</button>
+          <button type="button" data-panel="lab5-1-1">ЗАВДАННЯ 1<br>1.1 Об’єкт</button>
+          <button type="button" class="sub" data-panel="lab5-1-2">1.2 Методи об’єкта</button>
+          <button type="button" class="sub" data-panel="lab5-1-3">1.3 Масив об’єктів</button>
+          <button type="button" class="sub" data-panel="lab5-1-4">1.4 Деструктуризація</button>
+          <button type="button" class="sub" data-panel="lab5-1-5">1.5 Callback-функції</button>
+          <button type="button" class="sub" data-panel="lab5-1-6">1.6 Стрілочні функції</button>
+          <button type="button" class="sub" data-panel="lab5-1-7">1.7 Стрілочні функції як колбеки</button>
+          <button type="button" class="sub" data-panel="lab5-1-8">1.8 Перебираючі методи</button>
+          <button type="button" data-panel="lab5-app">ЗАВДАННЯ № 2</button>
+          <button type="button" data-panel="lab5-conclusions">ВИСНОВКИ</button>
         </nav>
 
         <div>
@@ -1266,12 +2581,465 @@
               <li><b>Мета:</b> набути практичних навичок роботи з об’єктами, методами об’єктів, масивами об’єктів, деструктуризацією, callback-функціями, стрілочними функціями та перебираючими методами масиву.</li>
             </ul>
             <h3>Посилання</h3>
-            <div class="links" data-links></div>
+            <div class="links" data-links="with-tasks"></div>
+            <div class="callout">
+              <strong>Варіант 5</strong>
+              1.1 Об’єкт — 5, 9 · 1.2 Методи об’єкта — 5, 8 · 1.3 Масив об’єктів — 5, 10 · 1.4 Деструктуризація — 1, 5, 8 ·
+              1.5 Callback — 5, 7 · 1.6 Стрілочні функції — 5, 8 · 1.7 Стрілочні функції як колбеки — 2, 5, 8 ·
+              1.8 Перебираючі методи — 1, 5, 9. Код — у файлі <code>js/lesson-5.js</code> репозиторію <code>LR_IO-45_Karpets</code>.
+            </div>
+          </article>
+
+          <article class="panel output" id="lab5-1-1">
+            <span class="label">ЛР №5 · Завдання 1</span>
+            <h2>1.1 Об’єкт</h2>
+            <h3>Завдання 5. Зміна властивостей об’єкта</h3>
+<script type="text/plain" data-code="js">
+/* Завдання 5. Зміна властивостей об'єкта
+   Створіть об'єкт car із властивостями brand, model, year, color.
+   Змініть рік випуску та колір автомобіля.
+   Виведіть початкові та оновлені значення властивостей. */
+function task1_5() {
+  const car = {
+    brand: 'Toyota',
+    model: 'Corolla',
+    year: 2018,
+    color: 'сріблястий',
+  };
+
+  console.log(`Початкові значення: рік — ${car.year}, колір — ${car.color}`);
+
+  car.year = 2022;
+  car.color = 'синій';
+
+  console.log(`Оновлені значення: рік — ${car.year}, колір — ${car.color}`);
+  console.log('Об’єкт car:', car);
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr5-1-5.png" target="_blank"><img src="images/screens/lr5-1-5.png" alt="Результат 1.1, завдання 5" loading="lazy" width="1280" height="560"></a><figcaption>Рис. 5.1 — Початкові та оновлені значення</figcaption></figure>
+            <h3>Завдання 9. Вкладені об’єкти</h3>
+<script type="text/plain" data-code="js">
+/* Завдання 9. Вкладені об'єкти
+   Створіть об'єкт user, який містить інформацію про користувача: ім'я, прізвище, вік
+   та вкладений об'єкт address. Об'єкт address повинен містити місто, вулицю, номер будинку
+   та поштовий індекс. Виведіть у консоль місто та вулицю проживання користувача. */
+function task1_9() {
+  const user = {
+    firstName: 'Олена',
+    lastName: 'Петренко',
+    age: 20,
+    address: {
+      city: 'Київ',
+      street: 'вул. Політехнічна',
+      house: 14,
+      postalCode: '03056',
+    },
+  };
+
+  console.log(`Місто: ${user.address.city}`);
+  console.log(`Вулиця: ${user.address.street}`);
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr5-1-9.png" target="_blank"><img src="images/screens/lr5-1-9.png" alt="Результат 1.1, завдання 9" loading="lazy" width="1280" height="560"></a><figcaption>Рис. 5.2 — Місто та вулиця з вкладеного об’єкта</figcaption></figure>
+          </article>
+
+          <article class="panel output" id="lab5-1-2">
+            <span class="label">ЛР №5 · Завдання 1</span>
+            <h2>1.2 Методи об’єкта</h2>
+            <h3>Завдання 5. Обчислення суми числових значень</h3>
+<script type="text/plain" data-code="js">
+/* Завдання 5. Обчислення суми числових значень
+   Створіть об'єкт order, який містить властивості product1, product2, product3, product4.
+   Значеннями властивостей мають бути числові ціни товарів.
+   Використовуючи Object.values(), отримайте всі значення та обчисліть їхню суму. */
+function task2_5() {
+  const order = {
+    product1: 1250,
+    product2: 480,
+    product3: 2399.5,
+    product4: 99,
+  };
+
+  const prices = Object.values(order);
+  let sum = 0;
+  for (const price of prices) {
+    sum += price;
+  }
+
+  console.log('Ціни товарів:', prices);
+  console.log(`Сума замовлення: ${sum} грн`);
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr5-2-5.png" target="_blank"><img src="images/screens/lr5-2-5.png" alt="Результат 1.2, завдання 5" loading="lazy" width="1280" height="560"></a><figcaption>Рис. 5.3 — Object.values() і сума замовлення</figcaption></figure>
+            <h3>Завдання 8. Створення копії об’єкта</h3>
+<script type="text/plain" data-code="js">
+/* Завдання 8. Створення копії об'єкта
+   Створіть об'єкт product із властивостями name, price, category.
+   Створіть його поверхневу копію за допомогою Object.assign().
+   Змініть значення властивості price у копії. Перевірте, чи змінився початковий об'єкт. */
+function task2_8() {
+  const product = { name: 'Ноутбук', price: 32000, category: 'Електроніка' };
+  const copy = Object.assign({}, product);
+
+  copy.price = 29999;
+
+  console.log('Початковий об’єкт:', product);
+  console.log('Копія:', copy);
+  console.log(`Чи змінився початковий об’єкт? ${product.price === 32000 ? 'Ні' : 'Так'}`);
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr5-2-8.png" target="_blank"><img src="images/screens/lr5-2-8.png" alt="Результат 1.2, завдання 8" loading="lazy" width="1280" height="560"></a><figcaption>Рис. 5.4 — Зміна копії не впливає на оригінал</figcaption></figure>
+          </article>
+
+          <article class="panel output" id="lab5-1-3">
+            <span class="label">ЛР №5 · Завдання 1</span>
+            <h2>1.3 Масив об’єктів</h2>
+            <h3>Завдання 5. Видалення об’єкта з масиву</h3>
+<script type="text/plain" data-code="js">
+/* Завдання 5. Видалення об'єкта з масиву
+   Створіть масив об'єктів employees, кожен із яких містить id, name та position.
+   Видаліть останній елемент масиву за допомогою методу pop().
+   Виведіть масив до та після видалення. */
+function task3_5() {
+  const employees = [
+    { id: 1, name: 'Ірина', position: 'Frontend-розробниця' },
+    { id: 2, name: 'Богдан', position: 'Backend-розробник' },
+    { id: 3, name: 'Марта', position: 'UI/UX-дизайнерка' },
+    { id: 4, name: 'Тарас', position: 'QA-інженер' },
+  ];
+
+  console.log('До видалення:');
+  console.table(employees);
+
+  const removed = employees.pop();
+
+  console.log('Видалено:', removed);
+  console.log('Після видалення:');
+  console.table(employees);
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr5-3-5.png" target="_blank"><img src="images/screens/lr5-3-5.png" alt="Результат 1.3, завдання 5" loading="lazy" width="1280" height="760"></a><figcaption>Рис. 5.5 — Масив до та після pop()</figcaption></figure>
+            <h3>Завдання 10. Новий масив із властивостей об’єктів</h3>
+<script type="text/plain" data-code="js">
+/* Завдання 10. Створення нового масиву з властивостей об'єктів
+   Створіть масив об'єктів студентів із властивостями id, name, age, group.
+   За допомогою циклу for...of створіть новий масив, який містить лише імена студентів.
+   Виведіть обидва масиви в консоль. */
+function task3_10() {
+  const students = [
+    { id: 1, name: 'Олена', age: 20, group: 'ІО-45' },
+    { id: 2, name: 'Андрій', age: 19, group: 'ІО-45' },
+    { id: 3, name: 'Марія', age: 21, group: 'ІО-44' },
+    { id: 4, name: 'Іван', age: 20, group: 'ІО-43' },
+  ];
+
+  const names = [];
+  for (const student of students) {
+    names.push(student.name);
+  }
+
+  console.log('Масив студентів:');
+  console.table(students);
+  console.log('Масив імен:', names);
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr5-3-10.png" target="_blank"><img src="images/screens/lr5-3-10.png" alt="Результат 1.3, завдання 10" loading="lazy" width="1280" height="760"></a><figcaption>Рис. 5.6 — Масив студентів і масив імен</figcaption></figure>
+          </article>
+
+          <article class="panel output" id="lab5-1-4">
+            <span class="label">ЛР №5 · Завдання 1</span>
+            <h2>1.4 Деструктуризація об’єктів</h2>
+            <h3>Завдання 1. Базова деструктуризація</h3>
+<script type="text/plain" data-code="js">
+/* Завдання 1. Базова деструктуризація об'єкта
+   Створіть об'єкт student із властивостями name, age, group, course.
+   Використовуючи деструктуризацію, створіть окремі змінні для отримання значень
+   цих властивостей. Виведіть змінні в консоль. */
+function task4_1() {
+  const student = { name: 'Олена', age: 20, group: 'ІО-45', course: 2 };
+  const { name, age, group, course } = student;
+
+  console.log(name);
+  console.log(age);
+  console.log(group);
+  console.log(course);
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr5-4-1.png" target="_blank"><img src="images/screens/lr5-4-1.png" alt="Результат 1.4, завдання 1" loading="lazy" width="1280" height="560"></a><figcaption>Рис. 5.7 — Значення змінних</figcaption></figure>
+            <h3>Завдання 5. Решта властивостей (rest)</h3>
+<script type="text/plain" data-code="js">
+/* Завдання 5. Отримання решти властивостей об'єкта
+   Створіть об'єкт student із властивостями name, age, group, email, phone, course.
+   За допомогою деструктуризації отримайте значення name та group, а оператор rest (...)
+   використайте для збереження решти властивостей в окремий об'єкт. Виведіть усі результати. */
+function task4_5() {
+  const student = {
+    name: 'Андрій',
+    age: 19,
+    group: 'ІО-45',
+    email: 'andrii@example.com',
+    phone: '+380 50 000 00 00',
+    course: 2,
+  };
+
+  const { name, group, ...rest } = student;
+
+  console.log(`name: ${name}`);
+  console.log(`group: ${group}`);
+  console.log('Решта властивостей:', rest);
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr5-4-5.png" target="_blank"><img src="images/screens/lr5-4-5.png" alt="Результат 1.4, завдання 5" loading="lazy" width="1280" height="560"></a><figcaption>Рис. 5.8 — name, group і об’єкт rest</figcaption></figure>
+            <h3>Завдання 8. Значення за замовчуванням у параметрах функції</h3>
+<script type="text/plain" data-code="js">
+/* Завдання 8. Деструктуризація зі значеннями за замовчуванням у функції
+   Створіть функцію createUser(), яка приймає об'єкт із властивостями name, email, role.
+   Використайте деструктуризацію параметрів функції. Для властивості role задайте значення
+   за замовчуванням "user". Перевірте роботу функції з об'єктом, який не містить властивості role. */
+function createUser({ name, email, role = 'user' }) {
+  return { name, email, role };
+}
+
+function task4_8() {
+  console.log(createUser({ name: 'Марія', email: 'maria@example.com', role: 'admin' }));
+  console.log(createUser({ name: 'Іван', email: 'ivan@example.com' }));
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr5-4-8.png" target="_blank"><img src="images/screens/lr5-4-8.png" alt="Результат 1.4, завдання 8" loading="lazy" width="1280" height="560"></a><figcaption>Рис. 5.9 — Без role підставлено «user»</figcaption></figure>
+          </article>
+
+          <article class="panel output" id="lab5-1-5">
+            <span class="label">ЛР №5 · Завдання 1</span>
+            <h2>1.5 Callback-функції</h2>
+            <h3>Завдання 5. Повторне виконання функції</h3>
+<script type="text/plain" data-code="js">
+/* Завдання 5. Повторне виконання функції
+   Створіть функцію repeatAction(), яка приймає кількість повторень та функцію зворотного
+   виклику. За допомогою циклу викличте callback задану кількість разів.
+   Передайте функцію, яка виводить повідомлення "JavaScript — цікаво!". */
+function repeatAction(times, callback) {
+  for (let i = 1; i <= times; i += 1) {
+    callback(i);
+  }
+}
+
+function printInteresting(step) {
+  console.log(`${step}. JavaScript — цікаво!`);
+}
+
+function task5_5() {
+  repeatAction(3, printInteresting);
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr5-5-5.png" target="_blank"><img src="images/screens/lr5-5-5.png" alt="Результат 1.5, завдання 5" loading="lazy" width="1280" height="560"></a><figcaption>Рис. 5.10 — Колбек викликано тричі</figcaption></figure>
+            <h3>Завдання 7. Відкладене виконання повідомлення</h3>
+<script type="text/plain" data-code="js">
+/* Завдання 7. Відкладене виконання повідомлення
+   Створіть функцію showMessage(), яка приймає текст повідомлення та функцію зворотного виклику.
+   Використовуючи setTimeout(), організуйте виклик callback через 3 секунди.
+   Передайте функцію, яка виводить повідомлення в консоль. */
+function showMessage(text, callback) {
+  console.log('Повідомлення з’явиться через 3 секунди…');
+  setTimeout(() => callback(text), 3000);
+}
+
+function printMessage(text) {
+  console.log(`Повідомлення: ${text}`);
+}
+
+function task5_7() {
+  showMessage('Відкладений колбек виконано!', printMessage);
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr5-5-7.png" target="_blank"><img src="images/screens/lr5-5-7.png" alt="Результат 1.5, завдання 7" loading="lazy" width="1280" height="560"></a><figcaption>Рис. 5.11 — Повідомлення через 3 секунди</figcaption></figure>
+          </article>
+
+          <article class="panel output" id="lab5-1-6">
+            <span class="label">ЛР №5 · Завдання 1</span>
+            <h2>1.6 Стрілочні функції</h2>
+            <h3>Завдання 5. Вартість товару зі знижкою</h3>
+<script type="text/plain" data-code="js">
+/* Завдання 5. Обчислення вартості товару зі знижкою
+   Створіть стрілочну функцію calculateDiscount, яка приймає початкову ціну товару
+   та відсоток знижки. Функція повинна обчислювати та повертати кінцеву вартість товару. */
+const calculateDiscount = (price, discountPercent) => Number((price * (1 - discountPercent / 100)).toFixed(2));
+
+function task6_5() {
+  console.log(`1200 грн, знижка 15% → ${calculateDiscount(1200, 15)} грн`);
+  console.log(`899.99 грн, знижка 10% → ${calculateDiscount(899.99, 10)} грн`);
+  console.log(`500 грн, знижка 0% → ${calculateDiscount(500, 0)} грн`);
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr5-6-5.png" target="_blank"><img src="images/screens/lr5-6-5.png" alt="Результат 1.6, завдання 5" loading="lazy" width="1280" height="560"></a><figcaption>Рис. 5.12 — Ціни зі знижкою</figcaption></figure>
+            <h3>Завдання 8. Стрілочна функція з кількома інструкціями</h3>
+<script type="text/plain" data-code="js">
+/* Завдання 8. Стрілочна функція з кількома інструкціями
+   Створіть стрілочну функцію calculateArea, яка приймає довжину та ширину прямокутника.
+   Усередині функції обчисліть площу та периметр. Поверніть результати у вигляді об'єкта. */
+const calculateArea = (length, width) => {
+  const area = length * width;
+  const perimeter = 2 * (length + width);
+  return { area, perimeter };
+};
+
+function task6_8() {
+  console.log('5 × 3:', calculateArea(5, 3));
+  console.log('12.5 × 4:', calculateArea(12.5, 4));
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr5-6-8.png" target="_blank"><img src="images/screens/lr5-6-8.png" alt="Результат 1.6, завдання 8" loading="lazy" width="1280" height="560"></a><figcaption>Рис. 5.13 — Площа та периметр у вигляді об’єкта</figcaption></figure>
+          </article>
+
+          <article class="panel output" id="lab5-1-7">
+            <span class="label">ЛР №5 · Завдання 1</span>
+            <h2>1.7 Стрілочні функції як колбеки</h2>
+            <h3>Завдання 2. Математичні операції</h3>
+<script type="text/plain" data-code="js">
+/* Завдання 2. Використання callback для математичних операцій
+   Створіть функцію calculate(), яка приймає два числа та функцію операції.
+   Передайте у функцію стрілочні функції для виконання додавання, віднімання та множення.
+   Перевірте роботу кожної операції. */
+function calculate(a, b, operation) {
+  return operation(a, b);
+}
+
+function task7_2() {
+  console.log(`12 + 4 = ${calculate(12, 4, (x, y) => x + y)}`);
+  console.log(`12 - 4 = ${calculate(12, 4, (x, y) => x - y)}`);
+  console.log(`12 * 4 = ${calculate(12, 4, (x, y) => x * y)}`);
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr5-7-2.png" target="_blank"><img src="images/screens/lr5-7-2.png" alt="Результат 1.7, завдання 2" loading="lazy" width="1280" height="560"></a><figcaption>Рис. 5.14 — Додавання, віднімання, множення</figcaption></figure>
+            <h3>Завдання 5. Обробка натискання кнопки</h3>
+<script type="text/plain" data-code="js">
+/* Завдання 5. Обробка натискання кнопки
+   Створіть HTML-сторінку з кнопкою button та підключеним JavaScript-файлом.
+   За допомогою addEventListener() додайте обробник події click.
+   Для обробника використайте стрілочну функцію, яка виводить повідомлення
+   на сторінці або в консолі. */
+function task7_5() {
+  const button = document.getElementById('hello-btn');
+  const output = document.getElementById('hello-out');
+
+  if (button.dataset.ready) {
+    console.log('Обробник уже підключено — натисніть кнопку «Натисни мене»');
+    return;
+  }
+  button.dataset.ready = 'true';
+
+  let clicks = 0;
+  button.addEventListener('click', () => {
+    clicks += 1;
+    const text = `Кнопку натиснуто ${clicks} раз(и)`;
+    output.textContent = text;
+    console.log(text);
+  });
+
+  console.log('Обробник події click підключено. Натисніть кнопку «Натисни мене».');
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr5-7-5.png" target="_blank"><img src="images/screens/lr5-7-5.png" alt="Результат 1.7, завдання 5" loading="lazy" width="1280" height="560"></a><figcaption>Рис. 5.15 — Після двох натискань кнопки</figcaption></figure>
+            <h3>Завдання 8. setInterval і clearInterval</h3>
+<script type="text/plain" data-code="js">
+/* Завдання 8. Повторне виконання стрілочної функції
+   Використовуючи setInterval(), створіть програму, яка щосекунди виводить у консоль
+   поточне значення лічильника. Callback реалізуйте за допомогою стрілочної функції.
+   Після п'яти повторень зупиніть виконання через clearInterval(). */
+function task7_8() {
+  let counter = 0;
+  console.log('Лічильник запущено');
+
+  const intervalId = setInterval(() => {
+    counter += 1;
+    console.log(`Лічильник: ${counter}`);
+
+    if (counter === 5) {
+      clearInterval(intervalId);
+      console.log('Інтервал зупинено через clearInterval()');
+    }
+  }, 1000);
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr5-7-8.png" target="_blank"><img src="images/screens/lr5-7-8.png" alt="Результат 1.7, завдання 8" loading="lazy" width="1280" height="640"></a><figcaption>Рис. 5.16 — П’ять тіків лічильника й зупинка</figcaption></figure>
+          </article>
+
+          <article class="panel output" id="lab5-1-8">
+            <span class="label">ЛР №5 · Завдання 1</span>
+            <h2>1.8 Перебираючі методи масиву</h2>
+            <h3>Завдання 1. forEach()</h3>
+<script type="text/plain" data-code="js">
+/* Завдання 1. Перебір масиву за допомогою forEach()
+   Створіть масив об'єктів students, кожен із яких містить властивості name, age, group.
+   Використовуючи метод forEach() та стрілочну функцію, виведіть інформацію
+   про кожного студента в консоль. */
+function task8_1() {
+  const students = [
+    { name: 'Олена', age: 20, group: 'ІО-45' },
+    { name: 'Андрій', age: 19, group: 'ІО-45' },
+    { name: 'Марія', age: 21, group: 'ІО-44' },
+  ];
+
+  students.forEach(({ name, age, group }, index) => {
+    console.log(`${index + 1}. ${name}, ${age} р., група ${group}`);
+  });
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr5-8-1.png" target="_blank"><img src="images/screens/lr5-8-1.png" alt="Результат 1.8, завдання 1" loading="lazy" width="1280" height="560"></a><figcaption>Рис. 5.17 — Інформація про студентів</figcaption></figure>
+            <h3>Завдання 5. findIndex()</h3>
+<script type="text/plain" data-code="js">
+/* Завдання 5. Пошук індексу елемента за допомогою findIndex()
+   Створіть масив об'єктів товарів із властивостями id, name, price.
+   Використовуючи метод findIndex(), знайдіть індекс товару з визначеним ідентифікатором.
+   Виведіть індекс у консоль. Якщо товар не знайдено, виведіть повідомлення. */
+function task8_5() {
+  const products = [
+    { id: 101, name: 'Клавіатура', price: 1499 },
+    { id: 102, name: 'Миша', price: 699 },
+    { id: 103, name: 'Монітор', price: 7999 },
+    { id: 104, name: 'Навушники', price: 2199 },
+  ];
+
+  const findProduct = (id) => {
+    const index = products.findIndex((product) => product.id === id);
+    if (index === -1) {
+      console.log(`Товар з id ${id} не знайдено`);
+    } else {
+      console.log(`Товар з id ${id} («${products[index].name}») має індекс ${index}`);
+    }
+  };
+
+  findProduct(103);
+  findProduct(101);
+  findProduct(999);
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr5-8-5.png" target="_blank"><img src="images/screens/lr5-8-5.png" alt="Результат 1.8, завдання 5" loading="lazy" width="1280" height="560"></a><figcaption>Рис. 5.18 — Знайдені індекси та відсутній товар</figcaption></figure>
+            <h3>Завдання 9. flatMap()</h3>
+<script type="text/plain" data-code="js">
+/* Завдання 9. Перетворення масиву за допомогою flatMap()
+   Створіть масив об'єктів students, кожен із яких містить властивості name
+   та subjects (масив навчальних дисциплін). Використовуючи метод flatMap(),
+   сформуйте один загальний масив усіх навчальних дисциплін студентів. Виведіть отриманий масив. */
+function task8_9() {
+  const students = [
+    { name: 'Олена', subjects: ['JavaScript', 'Бази даних'] },
+    { name: 'Андрій', subjects: ['Python', 'JavaScript', 'Алгоритми'] },
+    { name: 'Марія', subjects: ['Дизайн інтерфейсів', 'Бази даних'] },
+  ];
+
+  const allSubjects = students.flatMap((student) => student.subjects);
+
+  console.log('Усі дисципліни:', allSubjects);
+  console.log('Без повторень:', [...new Set(allSubjects)]);
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr5-8-9.png" target="_blank"><img src="images/screens/lr5-8-9.png" alt="Результат 1.8, завдання 9" loading="lazy" width="1280" height="560"></a><figcaption>Рис. 5.19 — Загальний масив дисциплін</figcaption></figure>
           </article>
 
           <article class="panel output" id="lab5-app">
-            <span class="label">ЛР №5</span>
-            <h2>Об’єкти, колбеки та перебираючі методи у WEB-застосунку</h2>
+            <span class="label">ЛР №5 · Завдання 2</span>
+            <h2>Завдання №2. Звітний документ і застосування у WEB-застосунку</h2>
+            <p>Звіт до ЛР №5 оформлено за орієнтовним макетом: тема й мета, підрозділи 1.1–1.8 з умовами, кодом і результатами, завдання №2 та висновки. Нижче — як ті самі прийоми використано у власному WEB-застосунку «D20 Хроніки».</p>
             <h3>Масив об’єктів</h3>
             <script type="text/plain" data-code="js">
               const BACKGROUNDS = [
@@ -1327,21 +3095,27 @@
             </script>
           </article>
 
-          <article class="panel output" id="lab5-task1">
+          <article class="panel output" id="lab5-conclusions">
             <span class="label">ЛР №5</span>
-            <h2>Завдання 1 (підтеми 1.1 – 1.8)</h2>
-            <div class="callout callout--todo">
-              <strong>Потрібен номер варіанта</strong>
-              Перелік задач у кожній підтемі (об’єкт, методи об’єкта, масив об’єктів, деструктуризація, callback,
-              стрілочні функції, стрілочні функції як колбеки, перебираючі методи) залежить від варіанта. Після його
-              визначення тут буде умова, код (<code>js/lesson-5.js</code>) і результат у Console для кожної задачі.
-            </div>
-          </article>
-
-          <article class="panel output" id="lab5-task2">
-            <span class="label">ЛР №5</span>
-            <h2>Завдання №2</h2>
-            <p>Звітний документ для ЛР №5 оформлено за орієнтовним макетом: тема й мета, підрозділи 1.1–1.8, завдання №2 та висновки.</p>
+            <h2>Висновки</h2>
+            <p>
+              Опрацьовано створення об’єктів літералом, доступ до властивостей через крапку та квадратні дужки, зміну
+              властивостей і вкладені об’єкти. Застосовано методи <code>Object.values()</code> і <code>Object.assign()</code>;
+              показано, що поверхнева копія не змінює оригінал при зміні примітивної властивості.
+            </p>
+            <p>
+              Для масивів об’єктів використано <code>pop()</code>, <code>console.table()</code> і цикл <code>for…of</code>.
+              Деструктуризацію застосовано для створення змінних, зі збиранням решти властивостей оператором rest і зі
+              значенням за замовчуванням у параметрах функції.
+            </p>
+            <p>
+              Callback-функції передавалися як аргументи (синхронно в циклі та асинхронно через <code>setTimeout</code>).
+              Стрілочні функції — з неявним поверненням, з кількома інструкціями та як колбеки для обчислень,
+              <code>addEventListener</code> і <code>setInterval</code>/<code>clearInterval</code>. Перебираючі методи
+              <code>forEach()</code>, <code>findIndex()</code>, <code>flatMap()</code> дали змогу опрацьовувати масиви
+              об’єктів без громіздких циклів; ті самі прийоми (<code>map</code>, <code>filter</code>, <code>find</code>,
+              <code>reduce</code>, деструктуризація) застосовано у власному WEB-застосунку.
+            </p>
           </article>
         </div>
       </div>
