@@ -1,0 +1,263 @@
+/* =====================================================================
+   ЛР №3 · Завдання №3 · Варіант 5 — верстка засобами FLEXBOX
+   ===================================================================== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+  color: #222;
+  background: #fff;
+}
+
+h2, h3, p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+
+.page {
+  width: min(100% - 2rem, 75rem);
+  margin: 1.5rem auto;
+}
+
+/* ---------- 1. Що ви опануєте ---------- */
+.bar-title {
+  padding: 0.8rem 1rem;
+  font-size: clamp(1.1rem, 1vw + 0.8rem, 1.6rem);
+  text-align: center;
+  text-transform: uppercase;
+  color: #fff;
+  background: #2d2d2d;
+}
+
+.skills__list {
+  display: flex;                 /* картки в один ряд */
+  flex-wrap: wrap;               /* і перенос на вужчих екранах */
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.skill {
+  display: flex;                 /* іконка над підписом */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex: 1 1 7.5rem;              /* базова ширина, ростуть і стискаються */
+  max-width: 9rem;
+  padding: 1rem 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  color: #fff;
+  background: #2d2d2d;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.skill:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 0.3);
+}
+
+.skill__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fff;
+  background: #000;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.45rem #111, inset 0 0 0 0.75rem var(--c, #444);
+}
+
+.skill__icon--html  { --c: #e44d26; }
+.skill__icon--js    { --c: #f7df1e; color: #f7df1e; }
+.skill__icon--react { --c: #61dafb; color: #61dafb; font-size: 2rem; }
+.skill__icon--redux { --c: #764abc; color: #b18cf0; }
+.skill__icon--ts    { --c: #3178c6; }
+.skill__icon--ng    { --c: #dd0031; }
+.skill__icon--git   { --c: #f05032; font-size: 1.1rem; }
+.skill__icon--gh    { --c: #fff; }
+
+/* ---------- 2. Гарантія ---------- */
+.guarantee {
+  display: flex;                 /* фото ліворуч, текст праворуч */
+  align-items: center;
+  gap: 2rem;
+  margin-top: 1rem;
+  padding: 1.5rem 2rem 0;
+  color: #fff;
+  background: #2b2b2b;
+}
+
+.guarantee__photo {
+  flex: 0 0 30%;
+  align-self: flex-end;
+}
+
+.guarantee__body { flex: 1; padding-bottom: 1.5rem; }
+
+.guarantee h2 {
+  font-size: clamp(1rem, 0.8vw + 0.8rem, 1.35rem);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.guarantee h2 span {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 1.3em;
+  color: #3f9cff;
+}
+
+.checks {
+  display: flex;                 /* сітка 2 × 2 */
+  flex-wrap: wrap;
+  gap: 1.5rem 2rem;
+  margin-top: 1.5rem;
+}
+
+.checks li {
+  position: relative;
+  flex: 1 1 calc(50% - 1rem);
+  padding-left: 2.2rem;
+}
+
+.checks li::before {
+  content: "✔";
+  position: absolute;
+  top: -0.2rem;
+  left: 0;
+  font-size: 1.5rem;
+  color: #6abf4b;
+}
+
+.checks h3 {
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #ff9a3c;
+}
+
+.checks p { font-size: 0.85rem; line-height: 1.5; }
+
+/* ---------- 3. Курс ---------- */
+.course {
+  position: relative;
+  margin-top: 1.5rem;
+  overflow: hidden;
+}
+
+.course::after {                 /* великий напівпрозорий напис на фоні */
+  content: "JAVA";
+  position: absolute;
+  top: 0.5rem;
+  right: 0;
+  z-index: -1;
+  font-size: clamp(4rem, 10vw, 8rem);
+  font-weight: 900;
+  line-height: 1;
+  color: #e9f1fb;
+}
+
+.course__eyebrow {
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  color: #ff9a3c;
+}
+
+.course__title {
+  font-size: clamp(1.3rem, 1.5vw + 0.9rem, 2rem);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.course__row {
+  display: flex;                 /* фото та список поруч */
+  align-items: center;
+  gap: 3rem;
+  margin-top: 1.5rem;
+}
+
+.course__photo { flex: 0 0 30%; }
+
+.course__list {
+  display: flex;                 /* пункти списку в колонку */
+  flex-direction: column;
+  gap: 1.5rem;
+  flex: 1;
+}
+
+.course__list li { position: relative; padding-left: 1.6rem; }
+
+.course__list li::before {
+  content: "";
+  position: absolute;
+  top: 0.25rem;
+  left: 0;
+  width: 0.7rem;
+  height: 0.7rem;
+  background: #ff9a3c;
+  border: 2px solid #333;
+  border-radius: 50%;
+}
+
+.course__list h3 { font-size: 0.95rem; text-transform: uppercase; }
+.course__list p { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.55; color: #666; text-align: justify; }
+
+/* ---------- Підвал ---------- */
+.footer {
+  display: flex;                 /* копірайт ліворуч, іконки праворуч */
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.footer__copy {
+  flex: 1;
+  padding: 0.6rem 1rem;
+  font-size: 0.8rem;
+  color: #fff;
+  background: #000;
+}
+
+.footer__social { display: flex; gap: 0.6rem; }
+
+.footer__social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  background: #000;
+  transition: background-color 0.2s;
+}
+
+.footer__social a:hover { background: #ff9a3c; }
+
+/* ---------- Адаптивність ---------- */
+@media (max-width: 900px) {
+  .skill { max-width: none; flex-basis: calc(25% - 1rem); }
+  .guarantee, .course__row { flex-direction: column; }
+  .guarantee__photo, .course__photo { flex-basis: auto; width: min(60%, 16rem); align-self: center; }
+}
+
+@media (max-width: 560px) {
+  .skill { flex-basis: calc(50% - 0.5rem); }
+  .guarantee { padding: 1rem; }
+  .checks li { flex-basis: 100%; }
+  .course__list p { text-align: left; }
+  .footer { flex-direction: column; align-items: stretch; }
+  .footer__social { justify-content: center; }
+}

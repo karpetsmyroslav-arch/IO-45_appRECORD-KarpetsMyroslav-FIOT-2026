@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР №3 · Завдання 2 · Гумова таблична верстка (варіант 5)</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 2% 0;
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 14px;
+      background: #e9e9e9;
+    }
+
+    /* Гумова ширина: таблиця займає 94% вікна, колонки — у відсотках */
+    .layout {
+      width: 94%;
+      margin: 0 auto;
+      border-collapse: collapse;
+      box-shadow: 8px 8px 0 #9a9a9a;
+    }
+
+    .layout td {
+      padding: 1.2%;
+      vertical-align: top;
+      border: 1px solid #333;
+    }
+
+    .num { display: block; font-size: 22px; font-weight: bold; }
+
+    .b1, .b6 { background: #ffcc00; }
+    .b2 { color: #fff; background: #3366ff; }
+    .b3, .b5 { color: #fff; background: #ff5555; }
+    .b4 { background: #fff; }
+
+    .b1 { height: 70px; }
+    .b1 .num, .b6 .num { color: #fff; }
+    .search { width: 30%; min-width: 120px; padding: 6px; border: 1px solid #333; }
+
+    .b2 ul { margin: 10px 0 0; padding-left: 18px; }
+    .b2 a { color: #fff; }
+    .b4 h1 { margin: 0 0 10px; font-size: 22px; }
+    .b6 { height: 50px; }
+  </style>
+</head>
+<body>
+  <table class="layout">
+    <colgroup>
+      <col style="width: 18%">
+      <col style="width: 21%">
+      <col style="width: 40%">
+      <col style="width: 21%">
+    </colgroup>
+    <tr>
+      <td class="b1" colspan="4">
+        <input class="search" type="search" placeholder="Пошук по сайту" aria-label="Пошук">
+        <span class="num" style="float: right">1</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="b2">
+        <span class="num">2</span>
+        <ul>
+          <li><a href="#">Головна</a></li>
+          <li><a href="#">Класи</a></li>
+          <li><a href="#">Кубики</a></li>
+          <li><a href="#">Довідник</a></li>
+        </ul>
+      </td>
+      <td class="b3">
+        <span class="num">3</span>
+        <p>Новини таверни: оновлені правила 2024 року вже в довіднику.</p>
+      </td>
+      <td class="b4">
+        <span class="num">4</span>
+        <h1>Основний вміст</h1>
+        <p>Гумова таблична верстка: ширина таблиці та колонок задана у відсотках,
+          тож макет розтягується й стискається разом із вікном браузера.</p>
+      </td>
+      <td class="b5">
+        <span class="num">5</span>
+        <p>Порада дня: перевага — кидайте два d20 і беріть більший результат.</p>
+      </td>
+    </tr>
+    <tr>
+      <td class="b6" colspan="4"><span class="num">6</span></td>
+    </tr>
+  </table>
+</body>
+</html>
