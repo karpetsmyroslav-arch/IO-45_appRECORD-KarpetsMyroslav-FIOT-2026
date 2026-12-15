@@ -28,8 +28,8 @@
       <li><button type="button" role="tab" data-lab="3">Лабораторна<br>робота №3</button></li>
       <li><button type="button" role="tab" data-lab="4">Лабораторна<br>робота №4</button></li>
       <li><button type="button" role="tab" data-lab="5">Лабораторна<br>робота №5</button></li>
-      <li><button type="button" role="tab" data-lab="6" class="is-empty">Лабораторна<br>робота №6</button></li>
-      <li><button type="button" role="tab" data-lab="7" class="is-empty">Лабораторна<br>робота №7</button></li>
+      <li><button type="button" role="tab" data-lab="6">Лабораторна<br>робота №6</button></li>
+      <li><button type="button" role="tab" data-lab="7">Лабораторна<br>робота №7</button></li>
       <li><button type="button" role="tab" data-lab="8" class="is-empty">Лабораторна<br>робота №8</button></li>
       <li><button type="button" role="tab" data-lab="9" class="is-empty">Лабораторна<br>робота №9</button></li>
     </ul>
@@ -3121,15 +3121,1217 @@ function task8_9() {
       </div>
     </section>
 
-    <!-- ЛР №6–№9 -->
+    <!-- =============================================================
+         ЛАБОРАТОРНА РОБОТА №6
+         ============================================================= -->
     <section class="lab" data-lab="6" aria-label="Лабораторна робота №6" hidden>
-      <div class="lab-layout"><nav class="lab-menu"><button type="button" data-panel="lab6-empty">Лабораторна робота №6</button></nav>
-        <div><article class="panel output" id="lab6-empty"><span class="label">ЛР №6</span><h2>Лабораторна робота №6</h2><p>Буде додано після виконання.</p></article></div></div>
+      <div class="lab-layout">
+        <nav class="lab-menu" aria-label="Розділи ЛР №6">
+          <button type="button" data-panel="lab6-tema">Тема, мета, місце розташування сайту, звіту</button>
+          <button type="button" data-panel="lab6-delegation">ПУНКТ 3. Делегування подій у WEB-застосунку</button>
+          <button type="button" data-panel="lab6-v1">ВАРІАНТ №1</button>
+          <button type="button" data-panel="lab6-v3">ВАРІАНТ №3</button>
+          <button type="button" data-panel="lab6-v5">ВАРІАНТ №5</button>
+          <button type="button" data-panel="lab6-v7">ВАРІАНТ №7</button>
+          <button type="button" data-panel="lab6-v8">ВАРІАНТ №8</button>
+          <button type="button" data-panel="lab6-v9">ВАРІАНТ №9</button>
+          <button type="button" data-panel="lab6-v10">ВАРІАНТ №10</button>
+          <button type="button" data-panel="lab6-conclusions">ВИСНОВКИ</button>
+        </nav>
+
+        <div>
+          <article class="panel output" id="lab6-tema">
+            <span class="label">ЛР №6</span>
+            <h2>Тема, мета, місце розташування</h2>
+            <ul class="meta-list">
+              <li><b>Тема:</b> Прототипи. Класи. Об’єктна модель документа (DOM). Події. Об’єкт події. Делегування подій.</li>
+              <li><b>Мета:</b> набути практичних навичок роботи з DOM, подіями та делегуванням подій.</li>
+            </ul>
+            <h3>Посилання</h3>
+            <div class="links" data-links="with-tasks"></div>
+            <div class="callout">
+              <strong>Варіанти</strong>
+              Номер у списку групи непарний, тож виконано варіанти <b>1, 3, 5, 7, 8, 9, 10</b> з Таблиці №1.
+              Код — у файлі <code>js/lesson-6.js</code> репозиторію <code>LR_IO-45_Karpets</code> (секція «ЛР №6»);
+              розмітка кожного завдання — у зеленому блоці, як на зразках, вивід Console дублюється в панель праворуч.
+              Пункт 3 (делегування з модальним вікном) виконано у власному WEB-застосунку «D20 Хроніки».
+            </div>
+            <h3>Звітний HTML-документ</h3>
+            <p>Розділи звіту перемикаються меню ліворуч; кожен варіант містить умову, HTML-розмітку, JS-код і скриншот результату.
+            Загальні стилі всіх варіантів — у файлі <code>style.css</code> репозиторію із завданнями.</p>
+          </article>
+          <article class="panel output" id="lab6-delegation">
+            <span class="label">ЛР №6 · Пункт 3</span>
+            <h2>Делегування подій: модальне вікно з описом класу</h2>
+            <p>У WEB-застосунку «D20 Хроніки» картки класів персонажів генеруються з масиву об’єктів <code>CLASSES</code>.
+            Слухач кліку встановлено <b>один раз на контейнері</b> <code>#class-grid</code>: подія спливає від картки до контейнера,
+            а <code>event.target.closest('.class-card')</code> визначає, по якій картці клікнули. Тому обробник працює і для карток,
+            які перемальовуються після фільтрації за роллю, а клік між картками нічого не відкриває.</p>
+            <p>Модальне вікно містить опис обраного класу: кістку хітів, основну характеристику, рятівні кидки, володіння обладунками та зброєю,
+            уміння 1-го рівня і кнопку «Створити героя цього класу», яка підставляє клас у конструктор героя. Закриття — хрестиком,
+            кліком по затемненню або клавішею Escape.</p>
+            <div class="shots-row">
+              <figure class="shot"><a href="images/screens/lr6-cards.png" target="_blank"><img src="images/screens/lr6-cards.png" alt="Картки класів у WEB-застосунку" loading="lazy" width="1280" height="800"></a><figcaption>Рис. 6.1 — Колекція елементів: картки класів із посиланням «Детальніше»</figcaption></figure>
+              <figure class="shot"><a href="images/screens/lr6-modal.png" target="_blank"><img src="images/screens/lr6-modal.png" alt="Модальне вікно з описом класу Чарівник" loading="lazy" width="1280" height="800"></a><figcaption>Рис. 6.2 — Клік по картці «Чарівник» відкриває вікно з описом</figcaption></figure>
+            </div>
+            <h3>Розмітка картки (data-id — ключ для пошуку опису)</h3>
+<script type="text/plain" data-code="js">
+      grid.innerHTML = list.map(({ id, name, en, role: clsRole, hitDie, primary, icon, description }, i) => `
+        <article class="class-card" data-id="${id}" data-role="${clsRole}" style="--i:${i}">
+          <img class="class-card__icon" src="${icon}" alt="" width="60" height="60" loading="lazy">
+          <h3>${name}</h3>
+          <p class="class-card__en" lang="en">${en}</p>
+          <p>${description}</p>
+          <ul class="class-card__meta" aria-label="Характеристики класу">
+            <li class="tag">${ROLES[clsRole]}</li>
+            <li class="tag">Кістка хітів: d${hitDie}</li>
+            <li class="tag">${primary}</li>
+          </ul>
+          <button type="button" class="class-card__more" aria-haspopup="dialog" aria-label="Детальніше про клас «${name}»">Детальніше →</button>
+        </article>`).join('');
+</script>
+            <h3>Дані для опису — об’єкт CLASS_DETAILS (js/data.js)</h3>
+<script type="text/plain" data-code="js">
+const CLASS_DETAILS = {
+  barbarian: {
+    saves: ['str', 'con'],
+    armor: 'Легкі та середні обладунки, щити',
+    weapons: 'Проста та бойова зброя',
+    features: ['Лють', 'Захист без обладунків', 'Майстерність зброї'],
+    tip: 'Лють дає опір дробильній, колючій і рубальній шкоді та бонус до шкоди атак на основі Сили.',
+  },
+  fighter: {
+    saves: ['str', 'con'],
+    armor: 'Усі обладунки, щити',
+    weapons: 'Проста та бойова зброя',
+    features: ['Бойовий стиль', 'Друге дихання', 'Майстерність зброї'],
+    tip: 'Друге дихання бонусною дією відновлює хіти — найпростіший клас для першої гри.',
+  },  // … ще 6 класів
+};
+</script>
+            <h3>Модальне вікно та делегування (js/home.js)</h3>
+<script type="text/plain" data-code="js">
+  const initClassModal = (grid) => {
+    document.body.insertAdjacentHTML('beforeend', `
+      <div class="modal class-modal" id="class-modal" aria-hidden="true">
+        <div class="modal__dialog class-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="class-modal-title">
+          <button type="button" class="modal__close" data-close-class aria-label="Закрити вікно">&times;</button>
+          <div class="class-modal__body"></div>
+        </div>
+      </div>`);
+
+    const modal = $('#class-modal');
+    const body = $('.class-modal__body', modal);
+    let lastFocus = null;
+
+    const renderDetails = (cls) => {
+      const { name, en, role, hitDie, primary, icon, description } = cls;
+      const { saves, armor, weapons, features, tip } = CLASS_DETAILS[cls.id];
+      return `
+        <header class="class-modal__head" data-role="${role}">
+          <img class="class-card__icon" src="${icon}" alt="" width="72" height="72">
+          <div>
+            <h2 class="modal__title" id="class-modal-title">${name}</h2>
+            <p class="class-card__en" lang="en">${en} · ${ROLES[role]}</p>
+          </div>
+        </header>
+        <p>${description}</p>
+        <dl class="class-modal__stats">
+          <div><dt>Кістка хітів</dt><dd>d${hitDie}</dd></div>
+          <div><dt>Хіти на 1-му рівні</dt><dd>${hitDie} + мод. Статури</dd></div>
+          <div><dt>Основна характеристика</dt><dd>${primary}</dd></div>
+          <div><dt>Рятівні кидки</dt><dd>${saves.map(abilityName).join(', ')}</dd></div>
+          <div><dt>Обладунки</dt><dd>${armor}</dd></div>
+          <div><dt>Зброя</dt><dd>${weapons}</dd></div>
+        </dl>
+        <h3>Уміння 1-го рівня</h3>
+        <ul class="class-modal__features">${features.map((f) => `<li>${f}</li>`).join('')}</ul>
+        <p class="note">${tip}</p>
+        <a class="btn btn--primary btn--small" href="#creator" data-close-class data-pick-class="${cls.id}">Створити героя цього класу</a>`;
+    };
+
+    const open = (id) => {
+      const cls = CLASSES.find((c) => c.id === id);
+      if (!cls) return;
+      lastFocus = document.activeElement;
+      body.innerHTML = renderDetails(cls);
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      $('.modal__close', modal).focus();
+    };
+
+    const close = () => {
+      if (!modal.classList.contains('is-open')) return;
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      lastFocus?.focus?.();
+    };
+
+    // Делегування: клік у будь-якому місці картки → вікно з описом цього класу.
+    // Клік між картками (по самій сітці) нічого не відкриває.
+    grid.addEventListener('click', (event) => {
+      const card = event.target.closest('.class-card');
+      if (!card || !grid.contains(card)) return;
+      open(card.dataset.id);
+    });
+
+    modal.addEventListener('click', (event) => {
+      const picker = event.target.closest('[data-pick-class]');
+      if (picker) {
+        const select = $('#hero-class');
+        if (select) {
+          select.value = picker.dataset.pickClass;
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      }
+      if (event.target === modal || event.target.closest('[data-close-class]')) close();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') close();
+    });
+  };
+</script>
+          </article>
+          <article class="panel output" id="lab6-v1">
+            <span class="label">ЛР №6 · Варіант 1</span>
+            <h2>Варіант 1. SHOW ME</h2>
+            <p>Натискання на кнопку «SHOW ME» виводить значення з поля введення у консоль.</p>
+<script type="text/plain" data-code="js">
+/* Варіант 1. Натискання на кнопку "SHOW ME" має виводити
+   значення з поля введення у консолі. */
+const task6_1Html = `
+  <div class="demo">
+    <h3 class="demo__title">ЗАВДАННЯ №1</h3>
+    <button type="button" class="js-show">SHOW ME</button>
+    <input type="text" class="js-show-input" placeholder="Введіть текст">
+  </div>`;
+
+function initTask6_1(root) {
+  const button = root.querySelector('.js-show');
+  const input = root.querySelector('.js-show-input');
+
+  button.addEventListener('click', () => {
+    console.log(input.value);
+  });
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr6-1.png" target="_blank"><img src="images/screens/lr6-1.png" alt="Варіант 1. SHOW ME" loading="lazy" width="1280" height="560"></a><figcaption>Рис. 6.3 — Двічі введено текст і натиснуто SHOW ME</figcaption></figure>
+          </article>
+          <article class="panel output" id="lab6-v3">
+            <span class="label">ЛР №6 · Варіант 3</span>
+            <h2>Варіант 3. Приховати / Розкрити</h2>
+            <p>Кнопка «Приховати» ховає текст, виводячи зірочки замість введеної інформації, і замінює назву кнопки на «Розкрити»; при повторному натисканні текст знову видно, а кнопка набуває початкового вигляду. Зміна <code>type</code> поля між <code>text</code> і <code>password</code>.</p>
+<script type="text/plain" data-code="js">
+/* Варіант 3. Кнопка "Приховати" ховає текст, виводячи зірочки замість
+   введеної інформації, замінює назву кнопки на "Розкрити"; при повторному
+   натисканні текст знову стає доступним і кнопка набуває початкового вигляду. */
+const task6_3Html = `
+  <div class="demo">
+    <h3 class="demo__title">ЗАВДАННЯ 3</h3>
+    <input type="text" class="js-secret" value="пароль" aria-label="Текст">
+    <button type="button" class="js-secret-toggle">Приховати</button>
+  </div>`;
+
+function initTask6_3(root) {
+  const input = root.querySelector('.js-secret');
+  const button = root.querySelector('.js-secret-toggle');
+
+  button.addEventListener('click', () => {
+    const isHidden = input.type === 'password';
+    input.type = isHidden ? 'text' : 'password';
+    button.textContent = isHidden ? 'Приховати' : 'Розкрити';
+  });
+}
+</script>
+            <div class="shots-row">
+              <figure class="shot"><a href="images/screens/lr6-3a.png" target="_blank"><img src="images/screens/lr6-3a.png" alt="Варіант 3. Приховати / Розкрити" loading="lazy" width="1280" height="610"></a><figcaption>Рис. 6.4 — Початковий стан: текст видно</figcaption></figure>
+              <figure class="shot"><a href="images/screens/lr6-3b.png" target="_blank"><img src="images/screens/lr6-3b.png" alt="Варіант 3. Приховати / Розкрити" loading="lazy" width="1280" height="610"></a><figcaption>Рис. 6.5 — Після натискання: зірочки, кнопка «Розкрити»</figcaption></figure>
+            </div>
+          </article>
+          <article class="panel output" id="lab6-v5">
+            <span class="label">ЛР №6 · Варіант 5</span>
+            <h2>Варіант 5. Клік у div#place</h2>
+            <p>Розмітка: текст із <code>class="taskTitle"</code> і <code>div</code> з <code>id="place"</code>. Слухач кліку на <code>window</code> визначає, чи клікнув користувач у <code>div#place</code>: <code>place.contains(event.target)</code> повертає <code>true</code> для самого прямокутника та всього, що в ньому, і <code>false</code> — для решти сторінки.</p>
+<script type="text/plain" data-code="js">
+/* Варіант 5. Розмітка: текст із class="taskTitle", div з id="place".
+   Додайте слухач кліку на window і визначте, чи клікнув користувач
+   у div з id="place": так — у консолі true, інакше — false. */
+const task6_5Html = `
+  <div class="demo">
+    <h3 class="taskTitle">ЗАВДАННЯ 5</h3>
+    <div id="place"></div>
+  </div>`;
+
+function initTask6_5() {
+  const place = document.getElementById('place');
+
+  window.addEventListener('click', (event) => {
+    console.log(place.contains(event.target));
+  });
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr6-5.png" target="_blank"><img src="images/screens/lr6-5.png" alt="Варіант 5. Клік у div#place" loading="lazy" width="1280" height="770"></a><figcaption>Рис. 6.6 — Кліки: прямокутник → true, заголовок → false, прямокутник → true, поза блоком → false</figcaption></figure>
+          </article>
+          <article class="panel output" id="lab6-v7">
+            <span class="label">ЛР №6 · Варіант 7</span>
+            <h2>Варіант 7. Категорії ul#categories</h2>
+            <p>Скрипт рахує категорії <code>li.item</code> і для кожної виводить текст заголовка <code>h2</code> та кількість вкладених <code>li</code>. Використано <code>forEach()</code> і властивості навігації по DOM: <code>firstElementChild</code>, <code>lastElementChild</code>, <code>children</code>.</p>
+<script type="text/plain" data-code="js">
+/* Варіант 7. Скрипт, який:
+   1) порахує і виведе в консоль кількість категорій в ul#categories (li.item);
+   2) для кожного li.item виведе текст заголовка (h2) і кількість елементів
+      у категорії (усіх вкладених li).
+   Використати forEach() і властивості навігації по DOM. */
+const task6_7Html = `
+  <div class="demo demo--wide">
+    <ul id="categories">
+      <li class="item">
+        <h2>Animals</h2>
+        <ul>
+          <li>Cat</li>
+          <li>Hamster</li>
+          <li>Horse</li>
+          <li>Parrot</li>
+        </ul>
+      </li>
+      <li class="item">
+        <h2>Products</h2>
+        <ul>
+          <li>Bread</li>
+          <li>Prasley</li>
+          <li>Cheese</li>
+        </ul>
+      </li>
+      <li class="item">
+        <h2>Technologies</h2>
+        <ul>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+          <li>React</li>
+          <li>Node.js</li>
+        </ul>
+      </li>
+    </ul>
+  </div>`;
+
+function task6_7() {
+  const items = document.querySelectorAll('#categories .item');
+  console.log(`Number of categories: ${items.length}`);
+
+  items.forEach((item) => {
+    const title = item.firstElementChild.textContent; // <h2>
+    const count = item.lastElementChild.children.length; // <li> вкладеного <ul>
+    console.log(`Category: ${title}`);
+    console.log(`Elements: ${count}`);
+  });
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr6-7.png" target="_blank"><img src="images/screens/lr6-7.png" alt="Варіант 7. Категорії ul#categories" loading="lazy" width="1280" height="960"></a><figcaption>Рис. 6.7 — Number of categories: 3; Animals — 4, Products — 3, Technologies — 5</figcaption></figure>
+          </article>
+          <article class="panel output" id="lab6-v8">
+            <span class="label">ЛР №6 · Варіант 8</span>
+            <h2>Варіант 8. Форма логіна</h2>
+            <p>Обробка <code>submit</code> без перезавантаження сторінки (<code>preventDefault</code>); валідація лише в JS, без атрибута <code>required</code>; доступ до полів через <code>form.elements</code>; значення очищуються від пробілів по краях; після успішної відправки — <code>reset()</code>.</p>
+<script type="text/plain" data-code="js">
+/* Варіант 8. Скрипт управління формою логіна.
+   1) Обробка відправлення form.login-form — за подією submit.
+   2) Сторінка не перезавантажується.
+   3) Є незаповнені поля → alert 'All form fields must be filled in'
+      (без атрибута required, валідація — у JS).
+   4) Усі поля заповнені → об'єкт { email, password } зі значеннями,
+      очищеними від пробілів по краях; доступ через form.elements.
+   5) Вивести об'єкт у консоль і очистити форму методом reset. */
+const task6_8Html = `
+  <div class="demo">
+    <form class="login-form">
+      <label>
+        Email
+        <input type="email" name="email" />
+      </label>
+      <label>
+        Password
+        <input type="password" name="password" />
+      </label>
+      <button type="submit">Log in</button>
+    </form>
+  </div>`;
+
+function initTask6_8() {
+  const form = document.querySelector('.login-form');
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const { email, password } = event.currentTarget.elements;
+    const data = {
+      email: email.value.trim(),
+      password: password.value.trim(),
+    };
+
+    if (!data.email || !data.password) {
+      alert('All form fields must be filled in');
+      return;
+    }
+
+    console.log(data);
+    event.currentTarget.reset();
+  });
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr6-8.png" target="_blank"><img src="images/screens/lr6-8.png" alt="Варіант 8. Форма логіна" loading="lazy" width="1280" height="650"></a><figcaption>Рис. 6.8 — Спершу заповнено лише Email → alert; потім обидва поля з пробілами → об’єкт без пробілів, форму очищено</figcaption></figure>
+          </article>
+          <article class="panel output" id="lab6-v9">
+            <span class="label">ЛР №6 · Варіант 9</span>
+            <h2>Варіант 9. Випадковий колір фону</h2>
+            <p>Клік по <code>button.change-color</code> змінює колір фону <code>&lt;body&gt;</code> через інлайн-стиль і записує значення кольору в <code>span.color</code>. Колір — функція <code>getRandomHexColor()</code> з умови.</p>
+<script type="text/plain" data-code="js">
+/* Варіант 9. Скрипт, який по кліку на button.change-color змінює колір
+   фону <body> через інлайн-стиль і записує це значення кольору
+   текстовим вмістом у span.color. Колір — getRandomHexColor(). */
+const task6_9Html = `
+  <div class="demo">
+    <div class="widget">
+      <p>Background color: <span class="color">-</span></p>
+      <button type="button" class="change-color">Change color</button>
+    </div>
+  </div>`;
+
+function getRandomHexColor() {
+  return `#${Math.floor(Math.random() * 16777215)
+    .toString(16)
+    .padStart(6, 0)}`;
+}
+
+function initTask6_9() {
+  const button = document.querySelector('.change-color');
+  const colorText = document.querySelector('.color');
+
+  button.addEventListener('click', () => {
+    const color = getRandomHexColor();
+    document.body.style.backgroundColor = color;
+    colorText.textContent = color;
+  });
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr6-9.png" target="_blank"><img src="images/screens/lr6-9.png" alt="Варіант 9. Випадковий колір фону" loading="lazy" width="1280" height="610"></a><figcaption>Рис. 6.9 — Після натискання Change color: фон сторінки змінено, у span — hex-код</figcaption></figure>
+          </article>
+          <article class="panel output" id="lab6-v10">
+            <span class="label">ЛР №6 · Варіант 10</span>
+            <h2>Варіант 10. Create / Destroy</h2>
+            <p>Значення в <code>input</code> перевіряється на діапазон 1–100; лише тоді <code>createBoxes(amount)</code> рендерить колекцію (30×30 px, кожен наступний +10 px, випадковий колір) <b>замість</b> старої, а input очищується. <code>destroyBoxes()</code> очищає <code>div#boxes</code>.</p>
+<script type="text/plain" data-code="js">
+/* Варіант 10. Створення й очищення колекції елементів.
+   Create: значення input (1–100 включно) → createBoxes(amount) рендерить
+   нову колекцію замість старої, input очищається.
+   Destroy: destroyBoxes() очищає div#boxes.
+   Перший div — 30×30 px, кожен наступний ширший і вищий на 10 px,
+   фон — випадковий колір getRandomHexColor(). */
+const task6_10Html = `
+  <div class="demo demo--wide">
+    <div id="controls">
+      <input type="number" min="1" max="100" step="1" />
+      <button type="button" data-create>Create</button>
+      <button type="button" data-destroy>Destroy</button>
+    </div>
+    <div id="boxes"></div>
+  </div>`;
+
+function createBoxes(amount) {
+  const boxesEl = document.querySelector('#boxes');
+  const markup = Array.from({ length: amount }, (_, i) => {
+    const size = 30 + i * 10;
+    return `<div style="width:${size}px;height:${size}px;background-color:${getRandomHexColor()}"></div>`;
+  }).join('');
+
+  boxesEl.innerHTML = markup; // нова колекція замінює стару
+}
+
+function destroyBoxes() {
+  document.querySelector('#boxes').innerHTML = '';
+}
+
+function initTask6_10() {
+  const input = document.querySelector('#controls input');
+  const createBtn = document.querySelector('[data-create]');
+  const destroyBtn = document.querySelector('[data-destroy]');
+
+  createBtn.addEventListener('click', () => {
+    const amount = Number(input.value);
+    if (!Number.isInteger(amount) || amount < 1 || amount > 100) return;
+    createBoxes(amount);
+    input.value = '';
+  });
+
+  destroyBtn.addEventListener('click', destroyBoxes);
+}
+</script>
+            <figure class="shot"><a href="images/screens/lr6-10.png" target="_blank"><img src="images/screens/lr6-10.png" alt="Варіант 10. Create / Destroy" loading="lazy" width="1280" height="690"></a><figcaption>Рис. 6.10 — Введено 150 (відхилено), потім 7 → сім квадратів від 30 до 90 px</figcaption></figure>
+          </article>
+          <article class="panel output" id="lab6-conclusions">
+            <span class="label">ЛР №6</span>
+            <h2>Висновки</h2>
+            <p>
+              Опрацьовано пошук елементів DOM (<code>querySelector</code>, <code>getElementById</code>, <code>querySelectorAll</code>),
+              навігацію по дереву (<code>firstElementChild</code>, <code>lastElementChild</code>, <code>children</code>) і зміну
+              елементів: властивостей <code>value</code>, <code>type</code>, <code>textContent</code>, інлайн-стилів і вмісту через <code>innerHTML</code>.
+            </p>
+            <p>
+              Слухачі подій <code>click</code> і <code>submit</code> встановлювалися методом <code>addEventListener</code>; об’єкт події дав
+              змогу скасувати перезавантаження сторінки (<code>preventDefault</code>), отримати елемент-ціль (<code>event.target</code>) і форму
+              (<code>event.currentTarget</code>), а <code>contains()</code> — перевірити, чи клік був усередині блоку.
+            </p>
+            <p>
+              Делегування подій застосовано у власному WEB-застосунку: один обробник на контейнері карток відкриває модальне вікно з описом
+              будь-якого класу, у тому числі карток, створених динамічно після фільтрації. Це менше слухачів і менше коду, ніж окремий
+              обробник на кожній картці.
+            </p>
+          </article>
+        </div>
+      </div>
     </section>
+
+    <!-- =============================================================
+         ЛАБОРАТОРНА РОБОТА №7
+         ============================================================= -->
     <section class="lab" data-lab="7" aria-label="Лабораторна робота №7" hidden>
-      <div class="lab-layout"><nav class="lab-menu"><button type="button" data-panel="lab7-empty">Лабораторна робота №7</button></nav>
-        <div><article class="panel output" id="lab7-empty"><span class="label">ЛР №7</span><h2>Лабораторна робота №7</h2><p>Буде додано після виконання.</p></article></div></div>
+      <div class="lab-layout">
+        <nav class="lab-menu" aria-label="Розділи ЛР №7">
+          <button type="button" data-panel="lab7-tema">Тема, мета, місце розташування сайту, звіту</button>
+          <button type="button" data-panel="lab7-cart">ЗАВДАННЯ №1. Кошик і пагінація</button>
+          <button type="button" data-panel="lab7-gallery">ЗАВДАННЯ №1. Галерея, basicLightbox</button>
+          <button type="button" data-panel="lab7-form">ЗАВДАННЯ №2. Форма зворотного зв’язку</button>
+          <button type="button" data-panel="lab7-conclusions">ВИСНОВКИ</button>
+        </nav>
+
+        <div>
+          <article class="panel output" id="lab7-tema">
+            <span class="label">ЛР №7</span>
+            <h2>Тема, мета, місце розташування</h2>
+            <ul class="meta-list">
+              <li><b>Тема:</b> WEB-сховище. Web Storage API. Модульність коду. Node.js. JSON. Асинхронність. Проміси. HTTP-запити. REST API. AJAX. Крос-доменні запити. Пагінація. CRUD.</li>
+              <li><b>Мета:</b> набути практичних навичок створення модального вікна; повторити процес створення макету, зокрема макету галереї довільних зображень; закріпити навички роботи з делегуванням подій; опанувати Web Storage API.</li>
+            </ul>
+            <h3>Посилання</h3>
+            <div class="links" data-links="with-gallery"></div>
+            <div class="callout">
+              <strong>Де що виконано</strong>
+              Завдання №1, п.1 (кошик із пагінацією) — у власному WEB-застосунку «D20 Хроніки», сторінка «Крамниця».
+              Завдання №1, п.2–13 (галерея з basicLightbox) і завдання №2 (форма зворотного зв’язку) — в окремому репозиторії
+              <code>IO-45_appGALLERY-KarpetsMyroslav-FIOT-2026</code> з живою сторінкою на GitHub Pages.
+            </div>
+          </article>
+          <article class="panel output" id="lab7-cart">
+            <span class="label">ЛР №7 · Завдання №1, п.1</span>
+            <h2>Кошик із пагінацією у WEB-застосунку</h2>
+            <p>У «D20 Хроніки» додано сторінку <b>«Крамниця спорядження»</b>: зброя, обладунки та припаси за цінами «Книги гравця» 2024 року.
+            Каталог зберігається у файлі <code>data/equipment.json</code> і завантажується HTTP-запитом <code>fetch</code> з <code>async/await</code>.
+            Кошик зберігається в <code>localStorage</code> (ключ <code>d20-cart</code>), тож переживає перезавантаження сторінки.</p>
+            <p><b>Пагінація на визначену кількість елементів:</b> каталог — по <b>8</b> товарів на сторінку, кошик — по <b>4</b> позиції.
+            Одна функція <code>paginate(items, page, perPage)</code> обслуговує обидва списки, кнопки сторінок обробляються делегуванням.</p>
+            <h3>Модульна структура (ES-модулі)</h3>
+<script type="text/plain" data-code="text">
+pages/shop.html            — сторінка «Крамниця»
+data/equipment.json        — каталог: 39 товарів (JSON)
+js/shop/
+├── shop.js                — точка входу (type="module"): рендер, слухачі
+├── api.js                 — fetchCatalog(): HTTP-запит, async/await
+├── storage.js             — load / save / remove у localStorage
+├── cart.js                — кошик: CRUD-операції
+└── pagination.js          — paginate(), renderPagination(), onPageChange()
+</script>
+            <div class="shots-row">
+              <figure class="shot"><a href="images/screens/lr7-shop.png" target="_blank"><img src="images/screens/lr7-shop.png" alt="Каталог крамниці, сторінка 1" loading="lazy" width="1280" height="800"></a><figcaption>Рис. 7.1 — Каталог: 39 товарів, 8 на сторінку, кошик порожній</figcaption></figure>
+              <figure class="shot"><a href="images/screens/lr7-cart.png" target="_blank"><img src="images/screens/lr7-cart.png" alt="Кошик із сімома позиціями, сторінка 1" loading="lazy" width="1280" height="800"></a><figcaption>Рис. 7.2 — Фільтр «Обладунки», сторінка 2; кошик: позиції 1–4 з 7</figcaption></figure>
+            </div>
+            <figure class="shot"><a href="images/screens/lr7-cart-p2.png" target="_blank"><img src="images/screens/lr7-cart-p2.png" alt="Кошик, сторінка 2" loading="lazy" width="1280" height="800"></a><figcaption>Рис. 7.3 — Друга сторінка кошика: позиції 5–7 з 7, разом 261 зм 1 см</figcaption></figure>
+            <h3>CRUD кошика (js/shop/cart.js)</h3>
+<script type="text/plain" data-code="js">
+/* =====================================================================
+   cart.js — кошик (CRUD) зі збереженням у localStorage
+   Create — addItem, Read — getItems/getSummary,
+   Update — setQuantity, Delete — removeItem/clear.
+   У сховищі лише { id, qty }; назву та ціну беремо з каталогу.
+   ===================================================================== */
+import { load, save, remove } from './storage.js';
+
+const CART_KEY = 'd20-cart';
+const MAX_QTY = 99;
+
+let lines = load(CART_KEY, []).filter(({ id, qty }) => typeof id === 'string' && qty > 0);
+
+const persist = () => {
+  if (lines.length) save(CART_KEY, lines);
+  else remove(CART_KEY);
+};
+
+export const getLines = () => lines.map((line) => ({ ...line }));
+
+export const getQuantity = (id) => lines.find((line) => line.id === id)?.qty ?? 0;
+
+export const addItem = (id, qty = 1) => {
+  const line = lines.find((l) => l.id === id);
+  if (line) line.qty = Math.min(MAX_QTY, line.qty + qty);
+  else lines.unshift({ id, qty: Math.min(MAX_QTY, qty) }); // новий товар — на першій сторінці кошика
+  persist();
+};
+
+export const setQuantity = (id, qty) => {
+  if (qty <= 0) {
+    removeItem(id);
+    return;
+  }
+  const line = lines.find((l) => l.id === id);
+  if (!line) return;
+  line.qty = Math.min(MAX_QTY, qty);
+  persist();
+};
+
+export const removeItem = (id) => {
+  lines = lines.filter((line) => line.id !== id);
+  persist();
+};
+
+export const clear = () => {
+  lines = [];
+  persist();
+};
+
+// Рядки кошика разом із даними товару з каталогу
+export const getItems = (catalog) => lines
+  .map(({ id, qty }) => {
+    const product = catalog.find((item) => item.id === id);
+    return product ? { ...product, qty, sum: product.cost * qty } : null;
+  })
+  .filter(Boolean);
+
+export const getSummary = (catalog) => {
+  const items = getItems(catalog);
+  return {
+    count: items.reduce((total, { qty }) => total + qty, 0),
+    total: items.reduce((total, { sum }) => total + sum, 0),
+  };
+};
+
+</script>
+            <h3>Пагінація (js/shop/pagination.js)</h3>
+<script type="text/plain" data-code="js">
+/* =====================================================================
+   pagination.js — пагінація на визначену кількість елементів
+   paginate() ріже масив на сторінки, renderPagination() малює кнопки.
+   Кнопки мають data-page — їх обробляє один делегований слухач.
+   ===================================================================== */
+
+export function paginate(items, page, perPage) {
+  const totalPages = Math.max(1, Math.ceil(items.length / perPage));
+  const current = Math.min(Math.max(1, page), totalPages);
+  const start = (current - 1) * perPage;
+
+  return {
+    items: items.slice(start, start + perPage),
+    page: current,
+    totalPages,
+    from: items.length ? start + 1 : 0,
+    to: Math.min(start + perPage, items.length),
+    total: items.length,
+  };
+}
+
+export function renderPagination(container, { page, totalPages }, label) {
+  container.hidden = totalPages <= 1;
+  if (totalPages <= 1) {
+    container.innerHTML = '';
+    return;
+  }
+
+  const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+  container.innerHTML = `
+    <button type="button" class="page-btn" data-page="${page - 1}" ${page === 1 ? 'disabled' : ''}
+      aria-label="${label}: попередня сторінка">‹</button>
+    ${pages.map((n) => `
+      <button type="button" class="page-btn${n === page ? ' is-active' : ''}" data-page="${n}"
+        aria-label="${label}: сторінка ${n}" ${n === page ? 'aria-current="page"' : ''}>${n}</button>`).join('')}
+    <button type="button" class="page-btn" data-page="${page + 1}" ${page === totalPages ? 'disabled' : ''}
+      aria-label="${label}: наступна сторінка">›</button>`;
+}
+
+// Делегування: один слухач на контейнері пагінації
+export function onPageChange(container, callback) {
+  container.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-page]');
+    if (!button || button.disabled) return;
+    callback(Number(button.dataset.page));
+  });
+}
+
+</script>
+            <h3>HTTP-запит і JSON (js/shop/api.js, data/equipment.json)</h3>
+<script type="text/plain" data-code="js">
+/* =====================================================================
+   api.js — завантаження каталогу (ЛР7: HTTP-запит, JSON, проміси)
+   fetch() повертає проміс; async/await чекає на відповідь сервера,
+   response.json() розбирає JSON-рядок в об'єкт JavaScript.
+   ===================================================================== */
+
+// Шлях рахується від цього модуля, тож працює з будь-якої сторінки
+const CATALOG_URL = new URL('../../data/equipment.json', import.meta.url);
+
+export async function fetchCatalog() {
+  const response = await fetch(CATALOG_URL);
+  if (!response.ok) {
+    throw new Error(`Сервер відповів ${response.status} ${response.statusText}`);
+  }
+  const { items } = await response.json();
+  return items;
+}
+
+</script>
+<script type="text/plain" data-code="json">
+{
+  "currency": "Ціни в мідних монетах (мм): 1 зм = 10 см = 100 мм",
+  "items": [
+    { "id": "club", "name": "Палиця", "category": "weapon", "cost": 10, "note": "1d4 дробильна · легка" },
+    { "id": "dagger", "name": "Кинджал", "category": "weapon", "cost": 200, "note": "1d4 колюча · фехтувальна, легка, метальна" },
+    { "id": "handaxe", "name": "Ручна сокира", "category": "weapon", "cost": 500, "note": "1d6 рубальна · легка, метальна" },
+    …
+  ]
+}
+</script>
+            <h3>Web Storage API (js/shop/storage.js)</h3>
+<script type="text/plain" data-code="js">
+/* =====================================================================
+   storage.js — обгортка над Web Storage API (localStorage)
+   Дані зберігаються рядком, тому JSON.stringify / JSON.parse.
+   try/catch — на випадок приватного режиму чи пошкоджених даних.
+   ===================================================================== */
+
+export const load = (key, fallback) => {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw === null ? fallback : JSON.parse(raw);
+  } catch {
+    return fallback;
+  }
+};
+
+export const save = (key, value) => {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* сховище недоступне — кошик працює до перезавантаження сторінки */
+  }
+};
+
+export const remove = (key) => {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    /* сховище недоступне */
+  }
+};
+
+</script>
+            <p>Вміст <code>localStorage</code> для кошика на рис. 7.2 (зберігаються лише id та кількість, назви й ціни беруться з каталогу):</p>
+<script type="text/plain" data-code="json">
+d20-cart = [{"id":"potion-healing","qty":3},{"id":"explorers-pack","qty":1},{"id":"chain-mail","qty":1},{"id":"shield","qty":1},{"id":"longsword","qty":1},{"id":"torch","qty":10},{"id":"rope","qty":1}]
+</script>
+            <h3>Рендер кошика з пагінацією (js/shop/shop.js)</h3>
+<script type="text/plain" data-code="js">
+/* ----------------------------- Кошик ----------------------------- */
+const renderCart = () => {
+  const items = cart.getItems(state.catalog);
+  const result = paginate(items, state.cartPage, CART_PER_PAGE);
+  state.cartPage = result.page;
+
+  refs.cartList.innerHTML = result.items.map(({ id, name, cost, qty, sum }) => `
+    <li class="cart-line" data-id="${id}">
+      <div class="cart-line__info">
+        <b>${name}</b>
+        <span>${formatCost(cost)} × ${qty} = <b>${formatCost(sum)}</b></span>
+      </div>
+      <div class="qty" role="group" aria-label="Кількість: ${name}">
+        <button type="button" data-action="dec" aria-label="Зменшити кількість">−</button>
+        <input type="number" min="1" max="99" value="${qty}" data-action="set" aria-label="Кількість">
+        <button type="button" data-action="inc" aria-label="Збільшити кількість">+</button>
+      </div>
+      <button type="button" class="icon-btn" data-action="remove" aria-label="Видалити «${name}» з кошика">&times;</button>
+    </li>`).join('');
+
+  const { count, total } = cart.getSummary(state.catalog);
+  refs.cartEmpty.hidden = items.length > 0;
+  refs.cartRange.textContent = items.length ? `Позиції ${result.from}–${result.to} з ${result.total}` : '';
+  refs.cartCount.textContent = count;
+  refs.cartTotal.textContent = formatCost(total);
+  refs.checkout.disabled = items.length === 0;
+  refs.clear.disabled = items.length === 0;
+  renderPagination(refs.cartPages, result, 'Кошик');
+};
+
+const renderAll = () => {
+  renderCatalog();
+  renderCart();
+};
+</script>
+            <h3>Слухачі подій — делегування на списках і пагінації</h3>
+<script type="text/plain" data-code="js">
+refs.grid.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-add]');
+  if (!button) return;
+  const id = button.dataset.add;
+  cart.addItem(id);
+  state.cartPage = 1;
+  renderAll();
+  const { name } = state.catalog.find((item) => item.id === id);
+  toast(`«${name}» додано до кошика`);
+});
+
+refs.cartList.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-action]');
+  if (!button) return;
+  const { id } = button.closest('.cart-line').dataset;
+  const qty = cart.getQuantity(id);
+  const actions = {
+    inc: () => cart.setQuantity(id, qty + 1),
+    dec: () => cart.setQuantity(id, qty - 1),
+    remove: () => cart.removeItem(id),
+  };
+  actions[button.dataset.action]();
+  renderAll();
+});
+
+refs.cartList.addEventListener('change', (event) => {
+  if (event.target.dataset.action !== 'set') return;
+  const { id } = event.target.closest('.cart-line').dataset;
+  const qty = Math.round(Number(event.target.value));
+  cart.setQuantity(id, Number.isFinite(qty) ? qty : 1);
+  renderAll();
+});
+
+onPageChange(refs.catalogPages, (page) => {
+  state.catalogPage = page;
+  renderCatalog();
+  refs.grid.scrollIntoView({ block: 'nearest' });
+});
+
+onPageChange(refs.cartPages, (page) => {
+  state.cartPage = page;
+  renderCart();
+});
+</script>
+            <h3>Асинхронне завантаження з обробкою помилки</h3>
+<script type="text/plain" data-code="js">
+/* --------------------------- Завантаження --------------------------- */
+const start = async () => {
+  refs.status.textContent = 'Завантаження каталогу…';
+  try {
+    state.catalog = await fetchCatalog();
+    renderAll();
+  } catch (error) {
+    refs.status.innerHTML = `Не вдалося завантажити каталог (${error.message}).
+      <button type="button" class="btn btn--ghost btn--small" id="shop-retry">Спробувати ще</button>`;
+    $('#shop-retry').addEventListener('click', start, { once: true });
+  }
+};
+
+start();
+</script>
+            <h3>Розмітка сторінки (pages/shop.html)</h3>
+<script type="text/plain" data-code="html">
+    <div class="container shop section" style="padding-top:1rem">
+      <section class="shop__catalog" aria-labelledby="catalog-title">
+        <h2 id="catalog-title" class="sr-only">Каталог</h2>
+        <div class="shop__tools">
+          <div class="filters" id="shop-filters" role="group" aria-label="Категорія товарів">
+            <button type="button" class="filter-btn is-active" data-category="all" aria-pressed="true">Усе</button>
+            <button type="button" class="filter-btn" data-category="weapon" aria-pressed="false">Зброя</button>
+            <button type="button" class="filter-btn" data-category="armor" aria-pressed="false">Обладунки</button>
+            <button type="button" class="filter-btn" data-category="gear" aria-pressed="false">Спорядження</button>
+          </div>
+          <label class="shop__search">
+            <span class="sr-only">Пошук у каталозі</span>
+            <input type="search" id="shop-search" placeholder="Пошук: меч, КЗ 14, зілля…" autocomplete="off">
+          </label>
+        </div>
+
+        <p class="note" id="shop-status" aria-live="polite"></p>
+        <ul class="shop__grid" id="shop-grid"></ul>
+        <nav class="pagination" id="shop-pages" aria-label="Сторінки каталогу" hidden></nav>
+        <noscript><p>Увімкніть JavaScript, щоб переглянути каталог.</p></noscript>
+      </section>
+
+      <aside class="cart panel" aria-labelledby="cart-title">
+        <h2 id="cart-title" class="cart__title">Кошик <span class="cart__badge" id="cart-count">0</span></h2>
+        <p class="note" id="cart-empty">Кошик порожній. Оберіть щось у каталозі.</p>
+        <ul class="cart__list" id="cart-list" aria-live="polite"></ul>
+        <p class="note cart__range" id="cart-range"></p>
+        <nav class="pagination pagination--small" id="cart-pages" aria-label="Сторінки кошика" hidden></nav>
+        <p class="cart__total">Разом: <b id="cart-total">0 зм</b></p>
+        <div class="cart__actions">
+          <button type="button" class="btn btn--primary" id="cart-checkout" disabled>Оформити</button>
+          <button type="button" class="btn btn--ghost" id="cart-clear" disabled>Очистити</button>
+        </div>
+      </aside>
+</script>
+          </article>
+          <article class="panel output" id="lab7-gallery">
+            <span class="label">ЛР №7 · Завдання №1, п.2–13</span>
+            <h2>Галерея зображень із модальним вікном basicLightbox</h2>
+            <p>Створено окремий репозиторій із живою сторінкою на GitHub Pages. Структура відповідає умові: <code>index.html</code>,
+            папки <code>css</code> (<code>style.css</code>) і <code>js</code> (<code>gallery.js</code>).</p>
+<script type="text/plain" data-code="text">
+IO-45_appGALLERY-KarpetsMyroslav-FIOT-2026/
+├── index.html        — завдання №1: галерея (ul.gallery)
+├── 2-form.html       — завдання №2: форма зворотного зв’язку
+├── css/
+│   └── style.css     — стилі галереї, вікна та форми
+└── js/
+    ├── gallery.js    — масив images, розмітка, делегування, basicLightbox
+    └── 2-form.js     — formData, localStorage, input / submit
+</script>
+            <h3>Макет</h3>
+            <p>Макет галереї побудовано за зразком: сітка з трьох колонок карток 360×200 px із проміжком 24 px, тінь і заокруглення 8 px,
+            збільшення зображення при наведенні; на вузьких екранах колонок стає менше (<code>auto-fill</code>). Модальне вікно —
+            велике зображення з підписом.</p>
+            <div class="callout callout--todo">
+              <strong>Макет у Figma</strong>
+              Додайте сюди посилання на власний макет у Figma (п.6 завдання).
+            </div>
+            <div class="shots-row">
+              <figure class="shot"><a href="images/screens/lr7-gallery.png" target="_blank"><img src="images/screens/lr7-gallery.png" alt="Галерея зображень" loading="lazy" width="1280" height="800"></a><figcaption>Рис. 7.4 — Галерея: 9 зображень, створених у JS з масиву images</figcaption></figure>
+              <figure class="shot"><a href="images/screens/lr7-lightbox.png" target="_blank"><img src="images/screens/lr7-lightbox.png" alt="Модальне вікно basicLightbox" loading="lazy" width="1280" height="800"></a><figcaption>Рис. 7.5 — Клік по зображенню відкриває basicLightbox з оригіналом і підписом</figcaption></figure>
+            </div>
+            <h3>HTML: контейнер галереї та підключення бібліотеки з CDN jsdelivr</h3>
+<script type="text/plain" data-code="html">
+  <!-- basicLightbox з CDN jsdelivr: мініфіковані CSS і JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basiclightbox@5.0.4/dist/basicLightbox.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/basiclightbox@5.0.4/dist/basicLightbox.min.js" defer><\/script>
+  <script src="js/gallery.js" defer><\/script>
+</script>
+<script type="text/plain" data-code="html">
+<ul class="gallery"></ul>
+</script>
+            <h3>JS: масив зображень (preview, original, description)</h3>
+<script type="text/plain" data-code="js">
+const images = [
+  {
+    preview: 'https://cdn.pixabay.com/photo/2019/05/14/16/43/rchids-4202820__340.jpg',
+    original: 'https://cdn.pixabay.com/photo/2019/05/14/16/43/rchids-4202820_1280.jpg',
+    description: 'Квіти орхідеї на Хоккайдо',
+  },
+  {
+    preview: 'https://cdn.pixabay.com/photo/2019/05/14/22/05/container-4203677__340.jpg',
+    original: 'https://cdn.pixabay.com/photo/2019/05/14/22/05/container-4203677_1280.jpg',
+    description: 'Контейнери у вантажному порту',
+  },  // … ще 7 зображень
+];
+</script>
+            <h3>JS: розмітка, делегування на ul.gallery, модальне вікно</h3>
+<script type="text/plain" data-code="js">
+const gallery = document.querySelector('.gallery');
+
+/* ---------- 1. Розмітка галереї ---------- */
+const createGalleryMarkup = (items) => items
+  .map(({ preview, original, description }) => `
+    <li class="gallery-item">
+      <a class="gallery-link" href="${original}">
+        <img
+          class="gallery-image"
+          src="${preview}"
+          data-source="${original}"
+          alt="${description}"
+          width="360"
+          height="200"
+          loading="lazy"
+        />
+      </a>
+    </li>`)
+  .join('');
+
+gallery.insertAdjacentHTML('beforeend', createGalleryMarkup(images));
+
+/* ---------- 2–3. Делегування + модальне вікно ---------- */
+const onGalleryClick = (event) => {
+  // Посилання не повинно відкривати/завантажувати файл
+  event.preventDefault();
+
+  // Клік між елементами галереї (по самому ul) — нічого не робимо
+  if (event.target.nodeName !== 'IMG') return;
+
+  const { source } = event.target.dataset;
+  const description = event.target.alt;
+  console.log(source);
+
+  const onEscape = (e) => {
+    if (e.code === 'Escape') instance.close();
+  };
+
+  const instance = basicLightbox.create(`
+    <figure class="lightbox">
+      <img class="lightbox__image" src="${source}" alt="${description}">
+      <figcaption class="lightbox__caption">${description}</figcaption>
+    </figure>`, {
+    onShow: () => document.addEventListener('keydown', onEscape),
+    onClose: () => document.removeEventListener('keydown', onEscape),
+  });
+
+  instance.show();
+};
+
+gallery.addEventListener('click', onGalleryClick);
+</script>
+            <p>Вивід у Console після кліку по зображенню «Альпійські гори» (п.11 — посилання на велике зображення):</p>
+<script type="text/plain" data-code="text">
+https://cdn.pixabay.com/photo/2018/09/13/10/36/mountains-3674334_1280.jpg
+</script>
+            <h3>CSS галереї</h3>
+<script type="text/plain" data-code="css">
+/* ---------- Галерея ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 336px), 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery-item {
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.gallery-link { display: block; }
+
+.gallery-image {
+  width: 100%;
+  aspect-ratio: 360 / 200;
+  object-fit: cover;
+  background: #dfe2ec;
+  transition: transform var(--transition);
+}
+
+.gallery-link:hover .gallery-image,
+.gallery-link:focus-visible .gallery-image { transform: scale(1.04); }
+
+/* Вміст модального вікна basicLightbox */
+.lightbox {
+  margin: 0;
+  overflow: hidden;
+  background: var(--card);
+  border-radius: var(--radius);
+}
+
+.lightbox__image {
+  width: auto;
+  max-width: min(1112px, 90vw);
+  height: auto;
+  max-height: 80vh;
+}
+
+.lightbox__caption {
+  padding: 12px 16px;
+  font-weight: 500;
+  text-align: center;
+}
+</script>
+            <h3>Перевірка вимог</h3>
+            <ul>
+              <li>Розмітка галереї створюється динамічно з масиву <code>images</code> і додається в <code>ul.gallery</code> одним <code>insertAdjacentHTML</code>.</li>
+              <li>Клік прослуховується одним слухачем на <code>ul.gallery</code> (делегування); посилання не відкриває файл — <code>preventDefault()</code>.</li>
+              <li>Клік між елементами галереї нічого не робить: перевірка <code>event.target.nodeName !== 'IMG'</code>.</li>
+              <li>Бібліотека basicLightbox підключена з CDN (мініфіковані <code>.min.css</code> і <code>.min.js</code>); вікно містить оригінал зображення, закривається кліком по фону та клавішею Escape (слухач <code>keydown</code> додається в <code>onShow</code> і знімається в <code>onClose</code>).</li>
+            </ul>
+          </article>
+          <article class="panel output" id="lab7-form">
+            <span class="label">ЛР №7 · Завдання №2</span>
+            <h2>Форма зворотного зв’язку (Web Storage API)</h2>
+            <p>Виконано у файлах <code>2-form.html</code> і <code>js/2-form.js</code>. Об’єкт <code>formData</code> оголошено поза функціями;
+            подія <code>input</code> відстежується делегуванням на самій формі, дані без пробілів по краях записуються в <code>localStorage</code> під
+            ключем <code>"feedback-form-state"</code>. Після перезавантаження сторінки поля заповнюються зі сховища.</p>
+            <figure class="shot"><a href="images/screens/lr7-form.png" target="_blank"><img src="images/screens/lr7-form.png" alt="Форма зворотного зв’язку після перезавантаження" loading="lazy" width="1280" height="800"></a><figcaption>Рис. 7.6 — Після оновлення сторінки поля відновлено з localStorage</figcaption></figure>
+            <p>Вміст сховища для рис. 7.6 (введено з пробілами на початку й у кінці — збережено без них):</p>
+<script type="text/plain" data-code="json">
+feedback-form-state = {"email":"student@lll.kpi.ua","message":"Дякую за галерею! Додайте, будь ласка, ще кілька фото гір."}
+</script>
+            <p>Після натискання Submit у Console виведено об’єкт <code>formData</code>, а сховище й поля очищено
+            (<code>localStorage.getItem("feedback-form-state")</code> → <code>null</code>). Якщо будь-яке поле порожнє — <code>alert("Fill please all fields")</code>.</p>
+            <h3>HTML-розмітка форми</h3>
+<script type="text/plain" data-code="html">
+      <form class="feedback-form" autocomplete="off">
+        <label>
+          Email
+          <input type="email" name="email" autofocus />
+        </label>
+        <label>
+          Message
+          <textarea name="message" rows="8"></textarea>
+        </label>
+        <button type="submit">Submit</button>
+      </form>
+</script>
+            <h3>JS (js/2-form.js)</h3>
+<script type="text/plain" data-code="js">
+'use strict';
+/* =====================================================================
+   2-form.js — ЛР №7, завдання №2. Форма зворотного зв'язку
+   • formData оголошено поза функціями: { email: "", message: "" }
+   • подія input (делегування на формі) → formData → localStorage
+   • при завантаженні — відновлення полів зі сховища
+   • submit: перевірка заповненості, вивід у консоль, очищення
+   ===================================================================== */
+
+const STORAGE_KEY = 'feedback-form-state';
+
+const formData = { email: '', message: '' };
+
+const form = document.querySelector('.feedback-form');
+
+/* ---------- Відновлення даних при завантаженні сторінки ---------- */
+const restoreForm = () => {
+  let saved = null;
+  try {
+    saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  } catch {
+    localStorage.removeItem(STORAGE_KEY); // пошкоджені дані
+  }
+  if (!saved) return;
+
+  // ?? '' — щоб у полях ніколи не з'являвся undefined
+  formData.email = saved.email ?? '';
+  formData.message = saved.message ?? '';
+  form.elements.email.value = formData.email;
+  form.elements.message.value = formData.message;
+};
+
+/* ---------- input: делегування — один слухач на всю форму ---------- */
+const onFormInput = (event) => {
+  const { name, value } = event.target;
+  if (!(name in formData)) return;
+
+  formData[name] = value.trim();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
+};
+
+/* ---------- submit ---------- */
+const onFormSubmit = (event) => {
+  event.preventDefault();
+
+  if (!formData.email || !formData.message) {
+    alert('Fill please all fields');
+    return;
+  }
+
+  console.log(formData);
+
+  localStorage.removeItem(STORAGE_KEY);
+  formData.email = '';
+  formData.message = '';
+  form.reset();
+};
+
+restoreForm();
+form.addEventListener('input', onFormInput);
+form.addEventListener('submit', onFormSubmit);
+
+</script>
+            <h3>CSS форми</h3>
+<script type="text/plain" data-code="css">
+/* ---------- Форма зворотного зв'язку ---------- */
+.section--form { display: grid; justify-items: start; }
+
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(100%, 408px);
+  padding: 24px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.feedback-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.feedback-form input,
+.feedback-form textarea {
+  width: 100%;
+  padding: 8px 16px;
+  font: inherit;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.feedback-form input { height: 40px; }
+.feedback-form textarea { resize: vertical; }
+
+.feedback-form input:hover,
+.feedback-form textarea:hover { border-color: #000; }
+
+.feedback-form input:focus,
+.feedback-form textarea:focus { border-color: var(--accent); }
+
+.feedback-form button {
+  align-self: flex-start;
+  min-width: 112px;
+  padding: 8px 16px;
+  font: inherit;
+  font-weight: 500;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.feedback-form button:hover,
+.feedback-form button:focus-visible { background: var(--accent-hover); }
+</script>
+            <h3>Перевірка вимог</h3>
+            <ul>
+              <li>Прослуховуються події <code>input</code> і <code>submit</code>; збережені дані не містять пробілів по краях (<code>trim()</code>).</li>
+              <li>Введення в одне поле не видаляє дані іншого: у сховище записується весь об’єкт <code>formData</code>.</li>
+              <li>У полях після оновлення немає <code>undefined</code>: значення зі сховища підставляються через <code>?? ''</code>.</li>
+              <li>Після сабміту <code>formData</code> обнуляється, тому нове введення не повертає дані попереднього сабміту.</li>
+            </ul>
+          </article>
+          <article class="panel output" id="lab7-conclusions">
+            <span class="label">ЛР №7</span>
+            <h2>Висновки</h2>
+            <p>
+              Web Storage API застосовано двічі: кошик крамниці та стан форми зворотного зв’язку зберігаються в <code>localStorage</code> у форматі
+              JSON (<code>JSON.stringify</code> / <code>JSON.parse</code>), а обгортки з <code>try/catch</code> захищають від пошкоджених даних
+              і недоступного сховища.
+            </p>
+            <p>
+              Код крамниці розбито на ES-модулі (<code>import</code>/<code>export</code>, <code>type="module"</code>): окремо HTTP-запит,
+              сховище, CRUD-операції кошика та пагінація. Каталог отримується асинхронно — <code>fetch</code> повертає проміс, <code>async/await</code>
+              чекає на відповідь, помилку мережі перехоплює <code>try/catch</code> з кнопкою повторного запиту. Пагінація розбиває каталог
+              і кошик на сторінки визначеного розміру.
+            </p>
+            <p>
+              Галерею створено динамічно з масиву об’єктів; один делегований слухач на <code>ul.gallery</code> відкриває модальне вікно
+              сторонньої бібліотеки basicLightbox, підключеної з CDN jsdelivr. Опрацьовано повний цикл: макет, верстка, стилізація,
+              делегування, бібліотека, публікація на GitHub Pages.
+            </p>
+          </article>
+        </div>
+      </div>
     </section>
+
+    <!-- ЛР №8–№9 -->
     <section class="lab" data-lab="8" aria-label="Лабораторна робота №8" hidden>
       <div class="lab-layout"><nav class="lab-menu"><button type="button" data-panel="lab8-empty">Лабораторна робота №8</button></nav>
         <div><article class="panel output" id="lab8-empty"><span class="label">ЛР №8</span><h2>Лабораторна робота №8</h2><p>Буде додано після виконання.</p></article></div></div>

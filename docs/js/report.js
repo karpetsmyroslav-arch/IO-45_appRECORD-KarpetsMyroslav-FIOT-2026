@@ -18,10 +18,12 @@
     { title: 'Самостійні роботи', name: 'IO-45_appINDEPENDENT-KarpetsMyroslav-FIOT-2026' },
   ];
 
-  const TASKS_PROJECT = { title: 'WEB-застосунок із завданнями (ЛР №4–№5)', name: 'LR_IO-45_Karpets' };
+  const TASKS_PROJECT = { title: 'WEB-застосунок із завданнями (ЛР №4–№6)', name: 'LR_IO-45_Karpets' };
+  const GALLERY_PROJECT = { title: 'Галерея та форма (ЛР №7)', name: 'IO-45_appGALLERY-KarpetsMyroslav-FIOT-2026' };
+  const EXTRA_LINKS = { 'with-tasks': [TASKS_PROJECT], 'with-gallery': [GALLERY_PROJECT] };
 
   document.querySelectorAll('[data-links]').forEach((box) => {
-    const list = box.dataset.links === 'with-tasks' ? [...PROJECTS, TASKS_PROJECT] : PROJECTS;
+    const list = [...PROJECTS, ...(EXTRA_LINKS[box.dataset.links] || [])];
     box.innerHTML = list.map(({ title, name }) => `
       <article>
         <h4>${title}</h4>
@@ -47,7 +49,8 @@
     lang.textContent = source.dataset.code;
     const pre = document.createElement('pre');
     const code = document.createElement('code');
-    code.textContent = dedent(source.textContent);
+    // <\/script> у коді HTML екрановано, щоб не закрити сам блок <script type="text/plain">
+    code.textContent = dedent(source.textContent).replaceAll('<\\/script>', '</script>');
     pre.append(code);
     figure.append(lang, pre);
     source.replaceWith(figure);
