@@ -30,8 +30,8 @@
       <li><button type="button" role="tab" data-lab="5">Лабораторна<br>робота №5</button></li>
       <li><button type="button" role="tab" data-lab="6">Лабораторна<br>робота №6</button></li>
       <li><button type="button" role="tab" data-lab="7">Лабораторна<br>робота №7</button></li>
-      <li><button type="button" role="tab" data-lab="8" class="is-empty">Лабораторна<br>робота №8</button></li>
-      <li><button type="button" role="tab" data-lab="9" class="is-empty">Лабораторна<br>робота №9</button></li>
+      <li><button type="button" role="tab" data-lab="8">Представлення<br>проєкту</button></li>
+      <li><button type="button" role="tab" data-lab="9">Командний<br>проєкт</button></li>
     </ul>
   </nav>
 
@@ -4331,14 +4331,538 @@ form.addEventListener('submit', onFormSubmit);
       </div>
     </section>
 
-    <!-- ЛР №8–№9 -->
-    <section class="lab" data-lab="8" aria-label="Лабораторна робота №8" hidden>
-      <div class="lab-layout"><nav class="lab-menu"><button type="button" data-panel="lab8-empty">Лабораторна робота №8</button></nav>
-        <div><article class="panel output" id="lab8-empty"><span class="label">ЛР №8</span><h2>Лабораторна робота №8</h2><p>Буде додано після виконання.</p></article></div></div>
+    <!-- =============================================================
+         ПРЕДСТАВЛЕННЯ ПРОЄКТУ «D20 ХРОНІКИ»
+         ============================================================= -->
+    <section class="lab" data-lab="8" aria-label="Представлення проєкту" hidden>
+      <div class="lab-layout">
+        <nav class="lab-menu" aria-label="Розділи представлення проєкту">
+          <button type="button" data-panel="lab8-tema">Назва, мета, місце розташування проєкту</button>
+          <button type="button" data-panel="lab8-about">Опис застосунку. Сторінки</button>
+          <button type="button" data-panel="lab8-evolution">Розвиток проєкту за лабораторними роботами</button>
+          <button type="button" data-panel="lab8-structure">Файлова структура</button>
+          <button type="button" data-panel="lab8-tech">Технології та підходи</button>
+          <button type="button" data-panel="lab8-adaptive">Адаптивність</button>
+          <button type="button" data-panel="lab8-conclusions">ВИСНОВКИ</button>
+        </nav>
+
+        <div>
+          <article class="panel output" id="lab8-tema">
+            <span class="label">Проєкт</span>
+            <h2>WEB-застосунок «D20 Хроніки»</h2>
+            <ul class="meta-list">
+              <li><b>Назва:</b> «D20 Хроніки» — цифровий помічник гравця настільної рольової гри Dungeons &amp; Dragons за правилами 2024 року.</li>
+              <li><b>Мета:</b> представити власний WEB-застосунок як цілісний результат лабораторних робіт №1–№7: від семантичної HTML-розмітки через CSS-оформлення й адаптивну верстку до інтерактивності на JavaScript, роботи з DOM, Web Storage API та HTTP-запитами.</li>
+              <li><b>Виконавець:</b> студент групи ІО-45 Карпець Мирослав.</li>
+            </ul>
+            <h3>Місце розташування</h3>
+            <div class="links" data-links="with-gallery"></div>
+            <p>Жива сторінка застосунку:
+              <a href="https://karpetsmyroslav-arch.github.io/IO-45_appWEB-KarpetsMyroslav-FIOT-2026/" target="_blank" rel="noopener">karpetsmyroslav-arch.github.io/IO-45_appWEB-KarpetsMyroslav-FIOT-2026</a>.</p>
+            <figure class="shot">
+              <a href="images/screens/home.png" target="_blank"><img src="images/screens/home.png" alt="Головна сторінка D20 Хроніки" loading="lazy" width="1440" height="900"></a>
+              <figcaption>Рис. 8.1 — Головна сторінка «D20 Хроніки»</figcaption>
+            </figure>
+          </article>
+
+          <article class="panel output" id="lab8-about">
+            <span class="label">Проєкт</span>
+            <h2>Опис застосунку. Сторінки</h2>
+            <p>
+              Застосунок замінює паперовий аркуш персонажа: містить довідку про класи, характеристики, заклинання та зброю,
+              симулятор кидків кубиків, конструктор героя з автоматичними розрахунками (хіти, клас захисту, ініціатива,
+              швидкість, бонус майстерності), вікно авторизації та крамницю спорядження з кошиком.
+            </p>
+            <h3>Сценарій користувача</h3>
+            <ol>
+              <li>Відкрити головну сторінку та ознайомитися з кроками «Як почати гру».</li>
+              <li>Переглянути картки класів, відфільтрувати їх за роллю, відкрити модальне вікно з описом класу.</li>
+              <li>Кинути кубики з модифікатором, перевагою чи завадою й переглянути історію кидків.</li>
+              <li>Створити героя у конструкторі; коректний герой зберігається у «Мій загін».</li>
+              <li>Зареєструватися або увійти через вікно авторизації з валідацією.</li>
+              <li>Знайти заклинання у довіднику, переглянути зброю, підкласи та стани.</li>
+              <li>Підібрати спорядження у крамниці та сформувати кошик.</li>
+            </ol>
+            <div class="table-wrap">
+              <table>
+                <caption>Сторінки застосунку</caption>
+                <thead><tr><th scope="col">Сторінка</th><th scope="col">Файл</th><th scope="col">Вміст</th></tr></thead>
+                <tbody>
+                  <tr><td>Головна</td><td><code>index.html</code></td><td>Банер, кроки гри, картки класів із фільтром, таблиці характеристик, кубики, конструктор героя, «Мій загін».</td></tr>
+                  <tr><td>Довідник</td><td><code>pages/compendium.html</code></td><td>Пошук і фільтр заклинань за рівнем, таблиця зброї, підкласи, стани.</td></tr>
+                  <tr><td>Крамниця</td><td><code>pages/shop.html</code></td><td>Каталог із <code>data/equipment.json</code>, пагінація, кошик у <code>localStorage</code>.</td></tr>
+                  <tr><td>Про застосунок</td><td><code>pages/description.html</code></td><td>Опис предметної галузі, бізнес-логіки, функціональних і нефункціональних вимог.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="shots-row">
+              <figure class="shot">
+                <a href="images/screens/classes.png" target="_blank"><img src="images/screens/classes.png" alt="Картки класів" loading="lazy" width="1280" height="1250"></a>
+                <figcaption>Рис. 8.2 — Картки класів</figcaption>
+              </figure>
+              <figure class="shot">
+                <a href="images/screens/form.png" target="_blank"><img src="images/screens/form.png" alt="Конструктор героя" loading="lazy" width="1280" height="1450"></a>
+                <figcaption>Рис. 8.3 — Конструктор героя</figcaption>
+              </figure>
+            </div>
+            <div class="shots-row">
+              <figure class="shot">
+                <a href="images/screens/spells.png" target="_blank"><img src="images/screens/spells.png" alt="Довідник заклинань" loading="lazy" width="1280" height="1250"></a>
+                <figcaption>Рис. 8.4 — Довідник: пошук заклинань</figcaption>
+              </figure>
+              <figure class="shot">
+                <a href="images/screens/lr7-shop.png" target="_blank"><img src="images/screens/lr7-shop.png" alt="Крамниця спорядження" loading="lazy" width="1280" height="800"></a>
+                <figcaption>Рис. 8.5 — Крамниця спорядження</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="panel output" id="lab8-evolution">
+            <span class="label">Проєкт</span>
+            <h2>Розвиток проєкту за лабораторними роботами</h2>
+            <p>Кожна лабораторна робота додавала до застосунку новий шар: спочатку структуру, потім оформлення, верстку й поведінку.</p>
+            <div class="table-wrap">
+              <table>
+                <caption>Внесок лабораторних робіт у WEB-застосунок</caption>
+                <thead><tr><th scope="col">ЛР</th><th scope="col">Тема</th><th scope="col">Що з’явилося у застосунку</th></tr></thead>
+                <tbody>
+                  <tr><td><a href="#lab1-tema">№1</a></td><td>HTML, Git, GitHub</td><td>Семантична розмітка головної сторінки, таблиці, зображення, списки, форма створення героя; репозиторії й GitHub Pages.</td></tr>
+                  <tr><td><a href="#lab2-tema">№2</a></td><td>CSS, селектори</td><td>Зовнішня таблиця стилів, змінні CSS, оформлення тексту, таблиць, списків і форм.</td></tr>
+                  <tr><td><a href="#lab3-tema">№3</a></td><td>Верстка, Flexbox, медіа-запити</td><td>Сітка карток на Flexbox, адаптивна шапка з бургер-меню, файл <code>responsive.css</code>.</td></tr>
+                  <tr><td><a href="#lab4-tema">№4</a></td><td>Основи JavaScript</td><td>Симулятор кубиків, розрахунки конструктора героя, вікно авторизації з валідацією (<code>auth.js</code>).</td></tr>
+                  <tr><td><a href="#lab5-tema">№5</a></td><td>Об’єкти, колбеки, методи масивів</td><td>Дані класів як масив об’єктів (<code>data.js</code>), фільтрація та рендер через <code>filter</code>/<code>map</code>.</td></tr>
+                  <tr><td><a href="#lab6-tema">№6</a></td><td>DOM, події, делегування</td><td>Один делегований слухач на <code>#class-grid</code> відкриває модальне вікно з описом класу.</td></tr>
+                  <tr><td><a href="#lab7-tema">№7</a></td><td>Web Storage, модулі, fetch, пагінація</td><td>Сторінка «Крамниця»: каталог через <code>fetch</code>, кошик із CRUD у <code>localStorage</code>, пагінація.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="shots-row">
+              <figure class="shot">
+                <a href="images/screens/dice.png" target="_blank"><img src="images/screens/dice.png" alt="Кидок кубиків" loading="lazy" width="1280" height="760"></a>
+                <figcaption>Рис. 8.6 — Симулятор кубиків (ЛР №4)</figcaption>
+              </figure>
+              <figure class="shot">
+                <a href="images/screens/lr6-modal.png" target="_blank"><img src="images/screens/lr6-modal.png" alt="Модальне вікно з описом класу" loading="lazy" width="1280" height="800"></a>
+                <figcaption>Рис. 8.7 — Модальне вікно класу (ЛР №6)</figcaption>
+              </figure>
+            </div>
+            <div class="shots-row">
+              <figure class="shot">
+                <a href="images/screens/auth.png" target="_blank"><img src="images/screens/auth.png" alt="Вікно авторизації" loading="lazy" width="1280" height="820"></a>
+                <figcaption>Рис. 8.8 — Вікно авторизації (ЛР №4)</figcaption>
+              </figure>
+              <figure class="shot">
+                <a href="images/screens/lr7-cart.png" target="_blank"><img src="images/screens/lr7-cart.png" alt="Кошик із пагінацією" loading="lazy" width="1280" height="800"></a>
+                <figcaption>Рис. 8.9 — Кошик із пагінацією (ЛР №7)</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="panel output" id="lab8-structure">
+            <span class="label">Проєкт</span>
+            <h2>Файлова структура</h2>
+<script type="text/plain" data-code="text">
+IO-45_appWEB-KarpetsMyroslav-FIOT-2026/
+├── index.html             — головна сторінка
+├── pages/
+│   ├── compendium.html    — довідник
+│   ├── shop.html          — крамниця спорядження
+│   └── description.html   — опис предметної галузі
+├── css/
+│   ├── style.css          — основні стилі, змінні CSS
+│   └── responsive.css     — медіа-запити
+├── js/
+│   ├── main.js            — спільне: бургер-меню, шапка, кнопка «вгору»
+│   ├── data.js            — дані класів (масив об’єктів)
+│   ├── home.js            — класи, кубики, конструктор героя, модальне вікно
+│   ├── auth.js            — реєстрація та вхід із валідацією
+│   ├── compendium.js      — пошук і фільтр заклинань
+│   └── shop/              — ES-модулі крамниці
+│       ├── shop.js, api.js, cart.js, storage.js, pagination.js
+├── data/
+│   └── equipment.json     — каталог спорядження
+└── images/                — логотип, іконки класів (SVG)
+</script>
+            <div class="table-wrap">
+              <table>
+                <caption>Обсяг коду (кількість рядків)</caption>
+                <thead><tr><th scope="col">Частина</th><th scope="col">Файли</th><th scope="col">Рядків</th></tr></thead>
+                <tbody>
+                  <tr><td>HTML</td><td>4 сторінки</td><td>≈ 1 300</td></tr>
+                  <tr><td>CSS</td><td><code>style.css</code>, <code>responsive.css</code></td><td>≈ 1 960</td></tr>
+                  <tr><td>JavaScript</td><td>11 файлів, з них 5 модулів крамниці</td><td>≈ 1 570</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel output" id="lab8-tech">
+            <span class="label">Проєкт</span>
+            <h2>Технології та підходи</h2>
+            <p>Застосунок написано без фреймворків і збирачів: HTML5, CSS3 та сучасний JavaScript (ES2020+) працюють безпосередньо в браузері.</p>
+            <div class="table-wrap">
+              <table>
+                <caption>Технології застосунку</caption>
+                <thead><tr><th scope="col">Технологія</th><th scope="col">Застосування</th></tr></thead>
+                <tbody>
+                  <tr><td>Семантичний HTML5</td><td><code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>footer</code>; підписи полів, атрибути ARIA.</td></tr>
+                  <tr><td>CSS3</td><td>Змінні (custom properties), Flexbox і Grid, відносні одиниці, <code>clamp()</code>, переходи.</td></tr>
+                  <tr><td>Медіа-запити</td><td>Три контрольні точки: десктоп, планшет, смартфон; бургер-меню.</td></tr>
+                  <tr><td>JavaScript</td><td>Стрілочні функції, деструктуризація, методи масивів, шаблонні рядки, делегування подій.</td></tr>
+                  <tr><td>ES-модулі</td><td><code>import</code>/<code>export</code> у крамниці, <code>type="module"</code>.</td></tr>
+                  <tr><td>Web Storage API</td><td>Акаунти, сесія, загін героїв і кошик у <code>localStorage</code> (JSON).</td></tr>
+                  <tr><td>Fetch API</td><td>Асинхронне завантаження каталогу з <code>async/await</code> та обробкою помилок.</td></tr>
+                  <tr><td>Git, GitHub Pages</td><td>Контроль версій і публікація живої сторінки.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h3>Делегування подій (фрагмент <code>home.js</code>)</h3>
+<script type="text/plain" data-code="js">
+// Один слухач на контейнері обслуговує всі картки, навіть після перерендеру
+grid.addEventListener('click', (event) => {
+  const card = event.target.closest('.class-card');
+  if (!card || !grid.contains(card)) return;
+  open(card.dataset.id);
+});
+</script>
+          </article>
+
+          <article class="panel output" id="lab8-adaptive">
+            <span class="label">Проєкт</span>
+            <h2>Адаптивність</h2>
+            <p>Макет перебудовується під ширину екрана: сітка карток змінює кількість колонок, навігація згортається в бургер-меню, форма стає одноколонковою.</p>
+            <div class="shots-row">
+              <figure class="shot">
+                <a href="images/screens/tablet.png" target="_blank"><img src="images/screens/tablet.png" alt="Планшетна версія" loading="lazy" width="820" height="1180"></a>
+                <figcaption>Рис. 8.10 — Планшет</figcaption>
+              </figure>
+              <figure class="shot">
+                <a href="images/screens/mobile.png" target="_blank"><img src="images/screens/mobile.png" alt="Мобільна версія" loading="lazy" width="390" height="844"></a>
+                <figcaption>Рис. 8.11 — Смартфон</figcaption>
+              </figure>
+              <figure class="shot">
+                <a href="images/screens/mobile-classes.png" target="_blank"><img src="images/screens/mobile-classes.png" alt="Картки класів на смартфоні" loading="lazy" width="390" height="1250"></a>
+                <figcaption>Рис. 8.12 — Класи на смартфоні</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="panel output" id="lab8-conclusions">
+            <span class="label">Проєкт</span>
+            <h2>Висновки</h2>
+            <p>
+              Упродовж лабораторних робіт №1–№7 створено повноцінний WEB-застосунок «D20 Хроніки» з чотирма сторінками. Проєкт
+              розвивався поступово: семантична розмітка (ЛР №1) отримала оформлення (ЛР №2) та адаптивну верстку на Flexbox
+              з медіа-запитами (ЛР №3), а потім — інтерактивність на JavaScript: розрахунки, валідацію та авторизацію (ЛР №4),
+              роботу з масивами об’єктів (ЛР №5), делегування подій і модальні вікна (ЛР №6), збереження даних у <code>localStorage</code>,
+              ES-модулі, HTTP-запити та пагінацію (ЛР №7).
+            </p>
+            <p>
+              Застосунок не використовує фреймворків, має логічну файлову структуру, працює на десктопі, планшеті й смартфоні
+              та опублікований на GitHub Pages. Набуті навички стали основою для командного проєкту на React.
+            </p>
+          </article>
+        </div>
+      </div>
     </section>
-    <section class="lab" data-lab="9" aria-label="Лабораторна робота №9" hidden>
-      <div class="lab-layout"><nav class="lab-menu"><button type="button" data-panel="lab9-empty">Лабораторна робота №9</button></nav>
-        <div><article class="panel output" id="lab9-empty"><span class="label">ЛР №9</span><h2>Лабораторна робота №9</h2><p>Буде додано після виконання.</p></article></div></div>
+
+    <!-- =============================================================
+         КОМАНДНИЙ ПРОЄКТ HOTELBOOKING
+         ============================================================= -->
+    <section class="lab" data-lab="9" aria-label="Командний проєкт" hidden>
+      <div class="lab-layout">
+        <nav class="lab-menu" aria-label="Розділи командного проєкту">
+          <button type="button" data-panel="lab9-team">Назва команди. Тема, мета, посилання</button>
+          <button type="button" data-panel="lab9-stack">Стек технологій</button>
+          <button type="button" data-panel="lab9-members">Склад команди. Ролі учасників</button>
+          <button type="button" data-panel="lab9-business">Опис бізнес-логіки</button>
+          <button type="button" data-panel="lab9-usecase">Use-case діаграма</button>
+          <button type="button" data-panel="lab9-requirements">Функціональні та нефункціональні вимоги</button>
+          <button type="button" data-panel="lab9-structure">Файлова структура</button>
+          <button type="button" data-panel="lab9-modules">Опис модулів кодової бази</button>
+          <button type="button" class="sub" data-panel="lab9-ui">Модулі інтерфейсу</button>
+          <button type="button" class="sub" data-panel="lab9-testing">Перевірка функціоналу</button>
+          <button type="button" data-panel="lab9-conclusions">ВИСНОВКИ</button>
+        </nav>
+
+        <div>
+          <article class="panel output" id="lab9-team">
+            <span class="label">Командний проєкт</span>
+            <h2>HotelBooking: назва команди, тема, посилання</h2>
+            <ul class="meta-list">
+              <li><b>Назва команди:</b> HotelBooking Team (робоча назва).</li>
+              <li><b>Тема:</b> розроблення клієнтської частини вебзастосунку для бронювання готелів HotelBooking.</li>
+              <li><b>Мета:</b> створення інтерфейсу для пошуку житла, бронювання номерів та керування заявками з використанням React.</li>
+            </ul>
+            <h3>Посилання</h3>
+            <div class="links">
+              <article>
+                <h4>HotelBooking</h4>
+                <ul>
+                  <li><a href="https://github.com/AntonUniatitskyi/Hotel_Booking" target="_blank" rel="noopener">Репозиторій</a></li>
+                </ul>
+              </article>
+            </div>
+            <div class="callout callout--todo">
+              <strong>Жива сторінка</strong>
+              Посилання на розгорнутий застосунок необхідно додати.
+            </div>
+          </article>
+
+          <article class="panel output" id="lab9-stack">
+            <span class="label">Командний проєкт</span>
+            <h2>Стек технологій</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Технологія</th><th scope="col">Призначення</th></tr></thead>
+                <tbody>
+                  <tr><td>React.js</td><td>Побудова компонентного користувацького інтерфейсу.</td></tr>
+                  <tr><td>React Router DOM</td><td>Маршрутизація між сторінками SPA.</td></tr>
+                  <tr><td>Material UI v5 + Emotion</td><td>UI-компоненти та стилізація.</td></tr>
+                  <tr><td>Material Icons</td><td>Іконки інтерфейсу.</td></tr>
+                  <tr><td>Axios</td><td>HTTP-запити до REST API; підтримка інтерсепторів.</td></tr>
+                  <tr><td>Vite</td><td>Середовище розробки та збірка Frontend.</td></tr>
+                  <tr><td>Django + DRF, PostgreSQL</td><td>Серверна бізнес-логіка та збереження даних.</td></tr>
+                  <tr><td>SimpleJWT, Django Channels, Redis</td><td>Автентифікація та доставка сповіщень через WebSocket.</td></tr>
+                  <tr><td>Docker Compose</td><td>Розгортання серверних сервісів.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel output" id="lab9-members">
+            <span class="label">Командний проєкт</span>
+            <h2>Склад команди. Ролі учасників</h2>
+            <h3>Склад команди</h3>
+            <p>Студенти групи ІО-45:</p>
+            <ul>
+              <li>Карпець М. А.</li>
+              <li>Сизоненко А. О.</li>
+              <li>Унятицький А. Д.</li>
+            </ul>
+            <h3>Ролі учасників</h3>
+            <p>Нижче наведено функціональні напрями роботи.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Напрям</th><th scope="col">Зміст роботи</th></tr></thead>
+                <tbody>
+                  <tr><td>Frontend-розробка</td><td>Компоненти React, сторінки, форми, маршрутизація та інтеграція з API.</td></tr>
+                  <tr><td>Backend-розробка</td><td>REST API, моделі даних, автентифікація, бронювання та сповіщення.</td></tr>
+                  <tr><td>UI/UX, тестування та документація</td><td>Оформлення інтерфейсу, перевірка сценаріїв і підготовка звіту.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout callout--todo">
+              <strong>Розподіл ролей</strong>
+              Персональний розподіл напрямів між учасниками необхідно узгодити з командою.
+            </div>
+          </article>
+
+          <article class="panel output" id="lab9-business">
+            <span class="label">Командний проєкт</span>
+            <h2>Опис бізнес-логіки</h2>
+            <p>Система об’єднує клієнтів, які шукають житло, та адміністраторів готелів, які керують номерним фондом і заявками. До публічного каталогу потрапляють активні об’єкти розміщення.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Бізнес-логіка</th><th scope="col">Функціональні вимоги і сценарії</th></tr></thead>
+                <tbody>
+                  <tr><td>Пошук житла</td><td>Перегляд каталогу, інформації про готель і доступності номерів на обрані дати.</td></tr>
+                  <tr><td>Бронювання</td><td>Клієнт обирає номер і період проживання; сервер перевіряє дані та створює заявку.</td></tr>
+                  <tr><td>Обробка заявки</td><td>Адміністратор переглядає заявки та змінює статус. Статуси: очікує рішення, підтверджено, відхилено.</td></tr>
+                  <tr><td>Зворотний зв’язок</td><td>Клієнт залишає коментар та оцінку готелю.</td></tr>
+                  <tr><td>Керування номерним фондом</td><td>Адміністратор додає та редагує готелі й номери.</td></tr>
+                  <tr><td>Сповіщення</td><td>Користувач отримує повідомлення про події та може позначити їх прочитаними.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h3>Шлях бронювання</h3>
+            <ol class="flow">
+              <li>Вибір готелю</li>
+              <li>Вибір номера та дат</li>
+              <li>Заявка</li>
+              <li>Рішення адміністратора</li>
+            </ol>
+          </article>
+
+          <article class="panel output" id="lab9-usecase">
+            <span class="label">Командний проєкт</span>
+            <h2>Use-case діаграма</h2>
+            <p>Клієнт шукає готелі та номери, бронює номер і залишає коментарі. Адміністратор керує номерним фондом та підтверджує бронювання.</p>
+            <figure class="shot">
+              <a href="images/screens/lr9-usecase.png" target="_blank"><img src="images/screens/lr9-usecase.png" alt="Діаграма прецедентів HotelBooking" loading="lazy" width="1192" height="304"></a>
+              <figcaption>Рис. 9.1 — Діаграма прецедентів з технічної записки</figcaption>
+            </figure>
+          </article>
+
+          <article class="panel output" id="lab9-requirements">
+            <span class="label">Командний проєкт</span>
+            <h2>Функціональні та нефункціональні вимоги</h2>
+            <h3>Функціональні вимоги</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">ID</th><th scope="col">Роль</th><th scope="col">Вимога</th></tr></thead>
+                <tbody>
+                  <tr><td>FR-01</td><td>Відвідувач</td><td>Перегляд каталогу та деталей готелю.</td></tr>
+                  <tr><td>FR-02</td><td>Відвідувач</td><td>Реєстрація та вхід до системи.</td></tr>
+                  <tr><td>FR-03</td><td>Клієнт</td><td>Перевірка доступності номерів за датами.</td></tr>
+                  <tr><td>FR-04</td><td>Клієнт</td><td>Створення та перегляд власних бронювань.</td></tr>
+                  <tr><td>FR-05</td><td>Клієнт</td><td>Перегляд і редагування особистих даних.</td></tr>
+                  <tr><td>FR-06</td><td>Клієнт</td><td>Додавання коментарів та оцінок.</td></tr>
+                  <tr><td>FR-07</td><td>Адміністратор</td><td>Вхід до адміністративного інтерфейсу.</td></tr>
+                  <tr><td>FR-08</td><td>Адміністратор</td><td>Керування готелями та номерами.</td></tr>
+                  <tr><td>FR-09</td><td>Адміністратор</td><td>Перегляд, фільтрація та обробка заявок.</td></tr>
+                  <tr><td>FR-10</td><td>Авторизований користувач</td><td>Перегляд сповіщень та позначення їх прочитаними.</td></tr>
+                  <tr><td>FR-11</td><td>Клієнт</td><td>Завантаження рахунку PDF (передбачено API; наявність кнопки в UI не підтверджена).</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h3>Нефункціональні вимоги</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Категорія</th><th scope="col">Вимога</th></tr></thead>
+                <tbody>
+                  <tr><td>Зручність</td><td>Зрозуміла навігація, послідовне оформлення форм і повідомлень.</td></tr>
+                  <tr><td>Безпека</td><td>JWT-автентифікація та розмежування доступу на сервері відповідно до ролей.</td></tr>
+                  <tr><td>Продуктивність</td><td>Оновлення даних через API без повного перезавантаження сторінки.</td></tr>
+                  <tr><td>Супроводжуваність</td><td>Розділення клієнтської та серверної логіки, компонентний підхід React.</td></tr>
+                  <tr><td>Надійність</td><td>Обробка помилок запитів і некоректних даних форм як вимога до інтерфейсу.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Вимоги сформульовано на основі опису системи; окремі метрики продуктивності та результати перевірки безпеки не наведені.</p>
+          </article>
+
+          <article class="panel output" id="lab9-structure">
+            <span class="label">Командний проєкт</span>
+            <h2>Файлова структура</h2>
+            <p>У технічній записці підтверджено такі серверні модулі:</p>
+<script type="text/plain" data-code="text">
+core/       # налаштування та маршрутизація Django
+booking/    # предметна логіка бронювання
+</script>
+            <p>Логічна структура Frontend (не буквальне дерево файлів):</p>
+<script type="text/plain" data-code="text">
+Frontend (React + Vite)
+├── Сторінки та маршрути
+├── Компоненти інтерфейсу
+├── Форми автентифікації
+├── Каталог і бронювання
+├── Особистий кабінет
+├── Панель адміністратора
+└── Взаємодія з API та сповіщеннями
+</script>
+            <div class="callout callout--todo">
+              <strong>Потребує звірення</strong>
+              Точне дерево клієнтської частини необхідно звірити з репозиторієм.
+            </div>
+          </article>
+
+          <article class="panel output" id="lab9-modules">
+            <span class="label">Командний проєкт</span>
+            <h2>Опис модулів кодової бази</h2>
+            <p>Клієнтська частина звертається до серверної через REST API з обміном даними у форматі JSON. React відповідає за відображення даних і взаємодію з користувачем; перевірка доступності та збереження бронювань виконуються сервером.</p>
+            <ol class="flow flow--both">
+              <li>React / MUI</li>
+              <li>Axios / REST API</li>
+              <li>Django / DRF</li>
+              <li>PostgreSQL</li>
+            </ol>
+            <div class="table-wrap">
+              <table>
+                <caption>Запити до API</caption>
+                <thead><tr><th scope="col">Запит</th><th scope="col">Призначення</th></tr></thead>
+                <tbody>
+                  <tr><td><code>POST /api/register/client/</code></td><td>Реєстрація</td></tr>
+                  <tr><td><code>POST /api/login/client/</code></td><td>Вхід клієнта</td></tr>
+                  <tr><td><code>POST /api/login/admin/</code></td><td>Вхід адміністратора</td></tr>
+                  <tr><td><code>POST /api/token/refresh/</code></td><td>Оновлення токена</td></tr>
+                  <tr><td><code>GET /api/hostels/</code></td><td>Каталог готелів</td></tr>
+                  <tr><td><code>GET /api/hostels/{id}/availability/</code></td><td>Доступність номерів</td></tr>
+                  <tr><td><code>GET, POST /api/bookings/</code></td><td>Перегляд і створення бронювань</td></tr>
+                  <tr><td><code>PATCH /api/bookings/{id}/</code></td><td>Оновлення статусу</td></tr>
+                  <tr><td><code>GET /api/notifications/</code></td><td>Історія сповіщень</td></tr>
+                  <tr><td><code>POST /api/notifications/{id}/read/</code></td><td>Позначення прочитаним</td></tr>
+                  <tr><td><code>WS /ws/notifications/</code></td><td>Сповіщення в реальному часі</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>WebSocket-з’єднання потребує JWT-автентифікації. Повідомлення містить ідентифікатор, заголовок, текст та час створення.</p>
+          </article>
+
+          <article class="panel output" id="lab9-ui">
+            <span class="label">Командний проєкт</span>
+            <h2>Модулі інтерфейсу</h2>
+            <h3>Вхід до системи та реєстрація</h3>
+            <p>Форма введення логіна та пароля; форма створення облікового запису клієнта.</p>
+            <div class="shots-row">
+              <figure class="shot">
+                <a href="images/screens/lr9-login.jpg" target="_blank"><img src="images/screens/lr9-login.jpg" alt="Вхід до системи" loading="lazy" width="1338" height="699"></a>
+                <figcaption>Рис. 9.2 — Вхід до системи</figcaption>
+              </figure>
+              <figure class="shot">
+                <a href="images/screens/lr9-register.jpg" target="_blank"><img src="images/screens/lr9-register.jpg" alt="Реєстрація" loading="lazy" width="1338" height="703"></a>
+                <figcaption>Рис. 9.3 — Реєстрація</figcaption>
+              </figure>
+            </div>
+            <h3>Каталог готелів</h3>
+            <p>Картки готелів із фотографіями, адресами та діями перегляду і бронювання.</p>
+            <figure class="shot">
+              <a href="images/screens/lr9-catalog.png" target="_blank"><img src="images/screens/lr9-catalog.png" alt="Каталог готелів" loading="lazy" width="1338" height="701"></a>
+              <figcaption>Рис. 9.4 — Каталог готелів</figcaption>
+            </figure>
+            <h3>Деталі готелю та відгуки</h3>
+            <p>Інформація про готель, оцінка та форма відгуку.</p>
+            <figure class="shot">
+              <a href="images/screens/lr9-hotel.png" target="_blank"><img src="images/screens/lr9-hotel.png" alt="Деталі готелю та відгуки" loading="lazy" width="1338" height="703"></a>
+              <figcaption>Рис. 9.5 — Деталі готелю та відгуки</figcaption>
+            </figure>
+            <h3>Особистий кабінет</h3>
+            <p>Вкладки профілю, бронювань і сповіщень.</p>
+            <figure class="shot">
+              <a href="images/screens/lr9-cabinet.png" target="_blank"><img src="images/screens/lr9-cabinet.png" alt="Особистий кабінет" loading="lazy" width="1164" height="614"></a>
+              <figcaption>Рис. 9.6 — Особистий кабінет</figcaption>
+            </figure>
+            <h3>Панель адміністратора</h3>
+            <p>Показники, фільтри заявок, таблиця бронювань і керування номерним фондом.</p>
+            <figure class="shot">
+              <a href="images/screens/lr9-admin.png" target="_blank"><img src="images/screens/lr9-admin.png" alt="Панель адміністратора" loading="lazy" width="1338" height="707"></a>
+              <figcaption>Рис. 9.7 — Панель адміністратора</figcaption>
+            </figure>
+          </article>
+
+          <article class="panel output" id="lab9-testing">
+            <span class="label">Командний проєкт</span>
+            <h2>Перевірка функціоналу</h2>
+            <p>У технічній записці описано перевірку основних функцій клієнта та адміністратора. Нижче наведено сценарії для демонстрації під час захисту; детальний протокол проходження тестів відсутній.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Сценарій</th><th scope="col">Очікуваний результат</th></tr></thead>
+                <tbody>
+                  <tr><td>Вхід та реєстрація</td><td>Користувач може створити обліковий запис і увійти.</td></tr>
+                  <tr><td>Перегляд каталогу</td><td>Відображаються картки доступних готелів.</td></tr>
+                  <tr><td>Бронювання</td><td>Коректна заявка створюється після перевірки доступності.</td></tr>
+                  <tr><td>Відгук</td><td>Коментар та оцінка відображаються на сторінці готелю.</td></tr>
+                  <tr><td>Особистий кабінет</td><td>Доступні дані профілю, бронювання та сповіщення.</td></tr>
+                  <tr><td>Панель адміністратора</td><td>Доступні заявки, фільтри та керування статусами.</td></tr>
+                  <tr><td>Сповіщення</td><td>Нове повідомлення надходить без перезавантаження сторінки.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel output" id="lab9-conclusions">
+            <span class="label">Командний проєкт</span>
+            <h2>Висновки</h2>
+            <p>
+              У межах проєкту створено вебінтерфейс системи бронювання готелів із використанням React та Material UI.
+              Клієнтська частина забезпечує взаємодію з REST API, підтримує сценарії роботи клієнта й адміністратора
+              та інтеграцію зі сповіщеннями в реальному часі. Проєкт демонструє застосування компонентного підходу,
+              маршрутизації та клієнт-серверної взаємодії.
+            </p>
+            <p><b>Репозиторій:</b> <a href="https://github.com/AntonUniatitskyi/Hotel_Booking" target="_blank" rel="noopener">github.com/AntonUniatitskyi/Hotel_Booking</a></p>
+          </article>
+        </div>
+      </div>
     </section>
 
   </main>

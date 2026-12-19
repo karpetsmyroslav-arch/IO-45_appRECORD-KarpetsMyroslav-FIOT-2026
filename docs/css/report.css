@@ -407,6 +407,38 @@ tbody tr:nth-child(even) { background: #faf9f5; }
   .student-photo { position: static; margin: 1rem auto 0; }
 }
 
+/* Ланцюжок кроків (бізнес-процес, взаємодія модулів) */
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.8rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow li {
+  position: relative;
+  padding: 0.55rem 0.9rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 0.4rem;
+}
+
+.flow li + li::before {
+  content: "→";
+  position: absolute;
+  left: -1.35rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.flow--both li + li::before { content: "↔"; }
+
 @media print {
   .lab-tabs, .lab-menu { display: none; }
   .lab-layout { display: block; }
